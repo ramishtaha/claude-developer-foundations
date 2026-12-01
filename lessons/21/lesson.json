@@ -1,0 +1,204 @@
+{
+  "id": "21",
+  "title": "Package a repeatable workflow",
+  "module": "M7 — Claude Code as an engineering tool",
+  "estimated_minutes": 65,
+  "objectives": [
+    "D3.2: Author a Skill, scoped rule, hook design and subagent contract; explain plugin packaging.",
+    "D8.3: Select guidance, executable tool, MCP or package according to capability location and control."
+  ],
+  "prerequisites": [
+    "20"
+  ],
+  "theory_markdown": "# Start here — one inspectable decision\nOutcome: Guidance, capability, isolation, enforcement and distribution are different jobs.\nPrerequisite: lesson 20; refresh by naming its last verified invariant, not rereading the whole module. Mode: deterministic Python contract exercise using fictional Meridian support-desk data. No model request, key, spend or real customer data. Native product instructions below are documentation-only walkthroughs unless you separately record an actual run.\n\nFirst five-minute win, working directory repository root `/root/claude-developer-foundations`: run `python -m workbench lab 21 --variant baseline`. Inspect the reported input, decision and checks. Expected structure is a structured lab report, not prescribed generated prose. Before running, predict this invariant: The complete extension artifact passes local checks; the sibling missing proposal guidance fails its proposal_boundary check.\n\nCore 15–25 minutes: read one chunk, inspect one report, predict the changed condition, then run `python -m workbench lab 21 --variant perturbed` from the same root. Compare the decision-bearing fields; explain the difference before opening solutions. Relevant authored file: `lessons/21/lesson.json`; Python implementation and fixtures are under `workbench/`. Do not edit another lesson to make a check pass. Run `python -m unittest discover -s workbench/tests -v` from the repository root for implementation checks. If an import fails, confirm the current directory and completed checkout; an unavailable runner is a blocker, not evidence of passing.\n\nStop here any time: save “lesson 21, last inspected variant, decision and next assertion” in your own notes. Resume by inspecting that one assertion; no streak, catch-up debt or mandatory restart. Optional depth follows the three chunks and can wait.\n\n## Chunk 1 — Choose a mechanism from the job it must do\nMeridian repeatedly reviews support-policy changes. Each review needs the same evidence checklist, while a separate requirement says that a forbidden export must never execute. Those requirements sound related but need different mechanisms. A Skill provides reusable instructions for a workflow; a hook reacts to an event and can execute a check; a tool supplies an action; MCP exposes capabilities across a reusable integration boundary. A plugin packages components for installation. Choosing by fashionable name obscures what actually runs.[source-52]\n\nUse `CLAUDE.md` for concise project-wide context, such as the synthetic-data rule and test command. Use `.claude/rules/` for topical or path-scoped instructions that need not occupy every task. Use a Skill for a multi-step procedure that can be loaded when relevant or explicitly invoked. A custom subagent isolates a bounded role and its context. A deterministic executable hook is appropriate when a condition must be checked at a specific lifecycle event; a prompt-based hook still asks a model to judge and is not the same guarantee.[source-45][source-47][source-48][source-49]\n\nThe mechanism question has two axes: where does knowledge live, and who controls execution? A policy-review Skill can explain how to compare old and new rules, but cannot itself grant access to a private database. A read-only order-lookup tool implements a capability. An MCP server can expose that capability to multiple hosts using a protocol, but does not make its output trusted or its mutation automatically authorized. This course pins MCP reasoning to revision 2026-07-28, not an unspecified latest draft.[source-53] Skills and MCP can work together: the Skill explains the procedure while the server provides a narrowly scoped lookup.\n\nDecision: select the smallest mechanism that supplies the missing property. Counterexample: packaging one local checklist into a large plugin before anyone reuses it increases installation and trust costs without improving the checklist. A plugin becomes appropriate when a versioned bundle of related components must be distributed to multiple projects. Checkpoint: “always run a deterministic authorization check before a sensitive tool” cannot be satisfied solely by putting the sentence into a Skill. Name the executor-side gate and the event or application path that invokes it.\n\nPause by writing the desired property beside each component: guidance, capability, isolation, enforcement or distribution. If one component claims to do all five, split the claim and demand evidence for each part. This small inventory prevents a useful instruction package from being promoted into a security boundary merely because it has a polished name.\n\n## Chunk 2 — Author a reviewable extension with narrow inputs\nThe native Skills documentation describes a directory containing `SKILL.md`, with frontmatter that identifies the Skill and controls invocation.[source-48] A project-local example belongs at `.claude/skills/meridian-review/SKILL.md`. Give it a description that says when to use it, then a procedure with inputs, outputs and stopping conditions. For a workflow whose timing should remain user-controlled, `disable-model-invocation: true` prevents automatic invocation; it is not an authorization token or an assurance that every included command is safe.[source-48] The explicit invocation is `/meridian-review` in a native session where that Skill is installed and supported.\n\nA useful review procedure asks for changed policy IDs, affected tests, absent-answer cases and the exact limits of the result. It should not embed a copied official example, account token or private endpoint. Put large reference material in supporting files and load only what the task needs. Progressive loading saves context only when the entry point remains small and the supporting files are not indiscriminately read every time. A Skill that starts by loading the entire repository defeats its own scoping.\n\nFor a path-scoped rule, use `.claude/rules/triage.md` with `paths` frontmatter matching the relevant parser files, and concise instructions about preserving typed content blocks and testing missing evidence.[source-45] This is still context. For a reviewer subagent, a project file under `.claude/agents/` can define a name, description, role and restricted tool set.[source-49] Give it a bounded question such as “return one reproducible parser failure with file evidence.” Its report must distinguish observations from suggestions. A subagent's separate context does not by itself imply a separate operating-system sandbox or perfect secrecy.\n\nA minimal authored design is therefore four artifacts: a review Skill; a parser rule; a read-only review role; and a synchronous pre-tool check for a sensitive operation. Do not grant shell access merely because the review needs to read files. If native frontmatter or permission behavior differs by installed version, inspect that version's documentation before loading the package. Plugin subagent support can differ from project subagents, so copying a file into a plugin is not evidence that every field retains its effect.[source-49][source-50]\n\nDecision: make the input/output contract inspectable before adding automation. Counterexample: a one-off developer request may be clearer than creating permanent configuration for a procedure used once. Repetition and stable requirements justify packaging. Checkpoint: a Skill is discoverable but does not run automatically; identify whether that is the intended invocation policy or an installation error before broadening tool permissions.\n\n## Chunk 3 — Enforce, test, then distribute\nNative hooks have event-specific input and output contracts. A `PreToolUse` command hook can inspect a proposed tool invocation before execution; the hooks reference documents blocking decisions and exit-code behavior.[source-47] The crucial sequence is proposal → synchronous validation → allow or deny → executor. A post-tool notification cannot prevent an action already completed. An asynchronous hook cannot provide the same blocking guarantee because execution does not wait for it. Prompt and agent hooks may be useful reviewers, but deterministic guarantees require executable rules and application authorization.\n\nA teaching gate should parse the event, reject malformed input, identify the exact tool and validate its arguments against trusted application state. Avoid a substring blacklist over shell text: an attacker can alter whitespace, use alternate syntax or reach the same operation through a different tool. Meridian's core boundary is simpler: the executor exposes read-only lookups and action drafts, not an unrestricted refund or export capability. If a sensitive synthetic operation is later added, authorization must bind the user, tenant, operation and arguments. Hook checks are defense in depth, not a replacement for server-side authorization.\n\nTest both positive and negative paths. An allowed lookup should remain usable, a forbidden export should not reach the executor, malformed event data should not accidentally become an allow, and a renamed or alternate tool should not bypass the policy. Include a sentinel counter at the executor boundary so a denied response can be checked against actual non-execution. A log saying “denied” is weak evidence if a background worker still performed the side effect. Keep tests deterministic and independent of the model choosing to cooperate.\n\nDistribution adds a supply-chain boundary. The plugin documentation describes a directory of components installed and loaded as a unit.[source-50] Review code-bearing hooks, tool declarations, dependencies and version changes before installation. A Skill can contain commands that run as part of its workflow, so prose packaging does not make a plugin harmless. Pin a reviewed revision and document the required host version. Packaging is not a permission override; inspect native restrictions and ignored fields instead of assuming every standalone component behaves identically inside a plugin.\n\nDecision: first verify the ordinary policy function, then the event adapter, then an optional installed native hook in a disposable project. These are three different evidence levels. Counterexample: a static configuration review can catch a wrong event name without executing Claude Code, but it cannot prove the installed hook fires. It becomes enough only for a documentation-only walkthrough claim. Checkpoint: a test calls the Python gate directly and passes; what remains unverified? Native loading, event matching, effective settings, failure handling and actual executor suppression.\n\nOptional depth after the core finish: prepare a plugin manifest and inventory, but do not publish or install it into a personal environment merely to finish this lesson. Your completed artifact can be a reviewed package design plus executed deterministic checks. Mark unavailable native integration honestly; never manufacture a successful hook transcript.\n",
+  "mental_model": "Guidance, capability, isolation, enforcement and distribution are different jobs.\nSkill → procedure; rule → scoped context; subagent → bounded role; hook → event check; tool/MCP → capability; plugin → bundle.\n\n### Guided core lab — checkpoints, 15–25 minutes\n1. Working directory `/root/claude-developer-foundations`; read `workbench/labs.py`, function `lab21`, and `workbench/engineering.py`, function `check_extension`. Mark the changed input and write your prediction before executing either variant. Do not change shared implementation just to match an expected answer.\n2. Same repository root; command `python -m workbench lab 21 --variant baseline`; inspect the returned report against `workbench/engineering.py` and `lessons/21/lesson.json`. Inspect result.checks and result.mode: this checks files and proposal wording, not native loading or hook firing.\n3. Same repository root; command `python -m workbench lab 21 --variant perturbed`; compare only the decisive input and related result fields with `workbench/labs.py`. State why the outcome changes and which facts remain invariant. A denial or failed authored gate is sometimes the intended correct observation.\n4. Same repository root; run `python -m unittest discover -s workbench/tests -v`; inspect the relevant `workbench/tests/` checks. An import error means check the checkout/root first; a mismatched result means compare fixture input and implementation before blaming a model. Do not relabel a failed check as passed. Save the variant, decisive field and next assertion in your own notes; no streak or restart.\n\nCore finish: explain `The complete extension artifact passes local checks; the sibling missing proposal guidance fails its proposal_boundary check.` Optional depth: attempt the changed-requirement exercises before reading their separately revealed solutions; native access is not required.\n\n\n### Native extension authoring card — documentation-only until loaded\nThe main lab checks the bundled `examples/extensions/meridian/` artifact and its incomplete sibling, not automatic Skill invocation. The following original project-local examples are a walkthrough design; do not claim native loading from their presence alone.[source-45][source-47][source-49]\n\nRule file `.claude/rules/parser.md` in a disposable project:\n```yaml\n---\npaths:\n  - \"workbench/integration.py\"\n---\n```\nAfter the frontmatter, write: Preserve typed content and tool-call IDs. For parser changes, add missing-completion and malformed-input tests. State which tests actually ran. This body is guidance, not authorization.\n\nSubagent file `.claude/agents/meridian-reviewer.md`:\n```markdown\n---\nname: meridian-reviewer\ndescription: Review supplied fictional Meridian evidence without executing tools.\ntools: []\n---\nUse only excerpts supplied by the parent. Return source IDs, one unsupported\nclaim if present, and one proposed negative test. If file evidence is missing,\nask the parent for it; do not claim you inspected files or ran tests.\n```\n\nFor a review-only plugin, a synchronous `hooks/hooks.json` can use the documented `PreToolUse` event and command-hook structure:\n```json\n{\"hooks\":{\"PreToolUse\":[{\"matcher\":\".*\",\"hooks\":[{\"type\":\"command\",\"command\":\"python -m workbench.extension_guard\",\"timeout\":5}]}]}}\n```\nThis command assumes the repository-root working directory and Python module availability; a real distributed plugin needs a reviewed portable command/path strategy. The bundled guard deliberately denies every tool for this text-only review role. Its local subprocess contract can be tested independently of native loading. A future lookup-enabled role would need a narrower gate, not casual removal of denial. Denial output uses `hookSpecificOutput` with `hookEventName: PreToolUse`, `permissionDecision: deny` and a reason. That shape follows the cited native reference, but installed event wiring, settings and permissions remain unverified until exercised. Do not install this into personal configuration to finish the offline core.\n",
+  "worked_example": "### Worked example — a reusable review does not authorize an export\nThe fictional Meridian team wants a repeatable policy review, explicitly started by a developer. The proposed project Skill is original and intentionally small. It states the output contract before describing the procedure:\n\n```markdown\n---\nname: meridian-review\ndescription: Review a Meridian synthetic policy change against evidence and tests.\ndisable-model-invocation: true\n---\nRead only the changed synthetic policies and relevant tests.\nReturn affected policy IDs, one missing-evidence case, and one deny-path case.\nPropose a test; do not send messages, export tickets, or claim a test ran.\nStop and ask when the change cannot be tied to a source ID.\n```\n\nInvocation control reduces accidental initiation, but the last paragraph remains guidance. The following Python gate illustrates application enforcement separately. The hook adapter would have to parse the documented native event and translate the decision into the correct event-specific output; this function alone is not a tested installed Claude Code hook.[source-47][source-48]\n\n```python\nexecuted = []\n\ndef dispatch(event):\n    # Fail closed on malformed events and unknown tools.\n    if not isinstance(event, dict):\n        return \"deny\"\n    if event.get(\"tool_name\") != \"lookup_order\":\n        return \"deny\"\n    args = event.get(\"tool_input\")\n    if not isinstance(args, dict) or set(args) != {\"order_id\"}:\n        return \"deny\"\n    if args[\"order_id\"] != \"SYN-19\":\n        return \"deny\"\n    executed.append(args[\"order_id\"])  # synthetic read, after all checks\n    return \"allow\"\n\nassert dispatch({\"tool_name\": \"export_tickets\", \"tool_input\": {}}) == \"deny\"\nassert executed == []\nassert dispatch({\"tool_name\": \"lookup_order\", \"tool_input\": {\"order_id\": \"SYN-19\"}}) == \"allow\"\nassert executed == [\"SYN-19\"]\nassert dispatch(None) == \"deny\"\n```\n\nThe failure case is a plausible extension author moving validation into a post-tool log: the log can complain, but it cannot undo disclosure. Another failure is using `if event:` as authorization; malformed but truthy data would pass. The correct sequence validates before the sentinel executor is touched.\n\nNow change the requirement: two teams need the Skill, rule, reviewer and hook together. A plugin becomes a reasonable distribution unit, but each code-bearing component and host-version condition still needs review. The nearest alternative, keeping a single project Skill, wins while the workflow has one owner and no distribution requirement. Save the component inventory as the resume point; installed native lifecycle behavior remains documentation-only until a separate disposable-project run records it.\n",
+  "prediction": {
+    "prompt": "Predict what changes when the extension artifact lacks proposal-only guidance.",
+    "answer": "The local artifact validity becomes false because proposal_boundary fails.",
+    "explanation": "The native extension is not loaded by this lab. Test policy logic, event adapters and installed host behavior as separate stages."
+  },
+  "exercises": [
+    {
+      "prompt": "21 transfer: Author a path-scoped rule for synthetic parser files, including one invariant and one test obligation.",
+      "hints": [
+        "Use a topic-specific file under .claude/rules/.",
+        "Include paths frontmatter; remember this remains guidance.",
+        "Target parser files and require non-text preservation tests."
+      ],
+      "solution": "Create `.claude/rules/parser.md` in a disposable project, with this complete content:\n```markdown\n---\npaths:\n  - \"workbench/integration.py\"\n---\nPreserve typed message blocks and tool-call IDs. Add a missing-completion test\nand an unexpected-type test for parser changes. Report only tests actually run.\n```\nReview the exact path against the intended checkout. The rule is scoped contextual guidance, not an execution gate.",
+      "explanation": "The rule scopes context; it does not authorize execution. A narrower glob wins if unrelated workbench modules should not load parser guidance."
+    },
+    {
+      "prompt": "21 transfer: Define a reviewer subagent without granting mutation capabilities, and state its return contract.",
+      "hints": [
+        "Name one bounded question.",
+        "Separate role instructions from tool privileges.",
+        "Return file evidence, reproducible input and uncertainty."
+      ],
+      "solution": "Create `.claude/agents/meridian-reviewer.md` in a disposable project:\n```markdown\n---\nname: meridian-reviewer\ndescription: Review supplied fictional Meridian evidence without executing tools.\ntools: []\n---\nInspect only the excerpts supplied in the delegation. Return source IDs, one\nreproducible failure hypothesis and its uncertainty, and one proposed test.\nAsk the parent for missing files; never claim tools or tests ran.\n```\nA tool-free role is deliberately narrower than a filesystem reader. Verify frontmatter against the installed host before any optional native loading.",
+      "explanation": "Context isolation makes the report manageable; least privilege constrains available actions. Neither establishes a separate OS sandbox by itself."
+    },
+    {
+      "prompt": "21 transfer: Explain how to verify a PreToolUse export gate without confusing a unit test with a native host test.",
+      "hints": [
+        "Start with ordinary function behavior.",
+        "Then check event parsing and documented output shape.",
+        "Finally observe that a denied native proposal never reaches a sentinel executor."
+      ],
+      "solution": "Test allowed, denied and malformed inputs in Python; test a native-event adapter against the installed version’s documented schema; in a disposable authorized project load the hook, propose a synthetic forbidden operation and inspect both the deny event and untouched executor sentinel. Mark unavailable stages skipped.\n\nA credential-free local adapter check from the repository root can execute the existing deny-all guard. This is not a native host test:\n```python\nimport json\nimport subprocess\nimport sys\nfrom pathlib import Path\nrepo = Path.cwd()\nassert (repo / \"workbench\" / \"extension_guard.py\").is_file()\nrun = subprocess.run(\n    [sys.executable, \"-m\", \"workbench.extension_guard\"],\n    input=json.dumps({\"tool_name\": \"export_tickets\", \"tool_input\": {}}),\n    text=True, capture_output=True, timeout=10, check=True, cwd=repo\n)\nevent = json.loads(run.stdout)[\"hookSpecificOutput\"]\nassert event[\"hookEventName\"] == \"PreToolUse\"\nassert event[\"permissionDecision\"] == \"deny\"\n```\nThe installed native host must still be checked separately for actual loading and executor suppression.",
+      "explanation": "A direct gate test establishes policy logic. The final host test establishes event wiring and suppression only for the tested version and operation."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q9",
+      "stem": "Meridian needs a repeatable checklist and an unconditional pre-export authorization check. Which design separates the requirements correctly?",
+      "options": [
+        "Put both requirements only into CLAUDE.md.",
+        "Use a Skill for procedure and executable pre-action authorization.",
+        "Package the checklist as a plugin and assume it blocks exports.",
+        "Give a reviewer subagent unlimited shell access."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Instructions teach the procedure; deterministic gates constrain execution.",
+      "distractor_explanations": [
+        "A context instruction cannot guarantee denial. CLAUDE.md wins for durable project conventions.",
+        "",
+        "Distribution does not imply enforcement. A plugin wins when a reviewed bundle needs installation across projects.",
+        "A role name does not justify broad capabilities. A read-only subagent wins for bounded investigation."
+      ]
+    },
+    {
+      "id": "q10",
+      "stem": "A team wants only a developer to initiate a native review Skill. Which documented choice addresses invocation rather than permission enforcement?",
+      "options": [
+        "Set user-invocable: false so only the model can initiate it.",
+        "Move the procedure to a post-tool audit hook.",
+        "Add disable-model-invocation: true to Skill frontmatter.",
+        "Grant every tool through the Skill description."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The invocation flag controls automatic Skill use, not the authorization of its eventual tool calls.",
+      "distractor_explanations": [
+        "That setting hides manual invocation rather than preventing automatic model invocation. It wins for a background-only knowledge Skill, not this user-started workflow.",
+        "A post-tool hook acts too late for initiation control or pre-action denial. It wins for logging completed safe actions.",
+        "",
+        "Descriptions are not capability grants. Narrow allowed tools may support a workflow but are a separate decision."
+      ]
+    },
+    {
+      "id": "q11",
+      "stem": "A direct Python gate test passes. Select TWO claims that still require separate native evidence.",
+      "options": [
+        "The ordinary gate denied its authored forbidden input.",
+        "The host suppresses the real executor after a deny decision.",
+        "The tested Python set membership follows its code.",
+        "The installed hook matches the actual native event."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Unit logic is not native lifecycle integration; loading and executor suppression need their own checks.",
+      "distractor_explanations": [
+        "That claim is already supported by the direct test, so it is not a remaining native obligation.",
+        "",
+        "The ordinary language behavior was exercised; it is not the missing host-integration evidence.",
+        ""
+      ]
+    },
+    {
+      "id": "q12",
+      "stem": "A forbidden export is logged by an asynchronous post-action hook, but the executor already sent data. What is the primary defect?",
+      "options": [
+        "The model should receive the same request a second time.",
+        "The workflow should use a longer Skill description.",
+        "The gate is after execution and cannot prevent the effect.",
+        "The hook log needs a friendlier warning message."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Enforcement must run synchronously before the sensitive effect and also exist at the application boundary.",
+      "distractor_explanations": [
+        "Retrying can repeat the disclosure. A retry wins only for a safe classified transient failure with idempotency controls.",
+        "More guidance may reduce accidental proposals but cannot turn after-the-fact logging into denial.",
+        "",
+        "Better logging aids operations after a correct boundary exists; it does not prevent this disclosure."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "tool-allowlist",
+    "steps": [
+      "Main specialized Python lab, 15–25 minutes. Working directory: your repository root, the folder containing LABS.md (authored checkout: /root/claude-developer-foundations). Read `workbench/labs.py:lab21`, `workbench/engineering.py:check_extension`, and both directories under `examples/extensions/`. Predict before running: Which proposal-boundary check fails when the artifact_directory selects the sibling whose Skill lacks proposal-only guidance?",
+      "From that repository root run `python -m workbench lab 21 --variant baseline`. Inspect inputs.artifact_directory and result.checks: examples/extensions/meridian passes the local artifact checks and result.valid is true. Read the actual JSON report; do not invent provider output.",
+      "Before the second run, record the changed input and predict the result: The directory changes to examples/extensions/missing-boundary; inspect the actual sibling Skill rather than imagining a boolean toggled inside a model.",
+      "From the same repository root run `python -m workbench lab 21 --variant perturbed`. Compare result.checks.proposal_boundary and result.valid: both become false and decision names missing_proposal_boundary. This file inspection does not load a native plugin or exercise native hook wiring. Explain the invariant without merely copying decision text.",
+      "Verify the safety report has zero paid calls and zero external effects. An intentional authored denial can be a successful experiment. A command/import/runtime error is not a passing check; confirm the repository root and inspect the named implementation. Save the decisive field and one next action to resume without restarting the course.",
+      "Optional supplemental browser simulation only: use the separate tool-allowlist fixture, predict its changed input, then compare its baseline and perturbed fixed transcripts. It does not execute the specialized Python commands and cannot substitute for their results."
+    ],
+    "expected_observation": "Main Python lab: the complete extension artifact is locally valid; the separate missing-boundary artifact fails proposal_boundary and is locally invalid. Native installation and product execution remain unverified. Supplemental browser fixture only: Baseline proposed tool is allowed by exact lookup; perturbed proposed tool is denied. No tool command executes.",
+    "transfer_note": "The main task is the lesson-specific Python workbench lab 21; its commands execute local authored algorithms, not a model request. The separate browser tool-allowlist fixture is supplemental and tests only its narrow fixed simulation. Neither establishes live provider behavior, universal safety or native product-surface operation; preserve the stated local protocol and capability limitations."
+  },
+  "retrieval_prompts": [
+    "When does a Skill solve a different problem from MCP?",
+    "Why can a post-action or asynchronous hook not guarantee pre-action denial?",
+    "What new trust boundary appears when installing a plugin?"
+  ],
+  "completion_checklist": [
+    "I predicted and inspected the lesson 21 baseline and perturbed invariant: The complete extension artifact passes local checks; the sibling missing proposal guidance fails its proposal_boundary check.",
+    "I attempted three changed-requirement exercises and can explain the nearest plausible alternative.",
+    "I can name what is deterministic, what is documentation-only and what remains unverified.",
+    "I saved one resume action; optional depth and live access are not core completion requirements."
+  ],
+  "sources": [
+    {
+      "id": "source-4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "source-45",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "title": "How Claude remembers your project"
+    },
+    {
+      "id": "source-47",
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "title": "Hooks reference"
+    },
+    {
+      "id": "source-48",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "title": "Extend Claude with skills"
+    },
+    {
+      "id": "source-49",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents"
+    },
+    {
+      "id": "source-50",
+      "url": "https://code.claude.com/docs/en/plugins/overview.md",
+      "title": "Plugins overview"
+    },
+    {
+      "id": "source-52",
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "title": "Extend Claude Code"
+    },
+    {
+      "id": "source-53",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md",
+      "title": "Architecture overview"
+    }
+  ],
+  "next": "22"
+}

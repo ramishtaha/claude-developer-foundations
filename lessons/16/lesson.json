@@ -1,0 +1,185 @@
+{
+  "id": "16",
+  "title": "Understand host, client, server and transport",
+  "module": "M6 — MCP as a reusable boundary",
+  "estimated_minutes": 40,
+  "objectives": [
+    "D8.2 — Trace host/client/server roles, tools/resources/prompts and transport framing under an explicit protocol revision.",
+    "D8.3 — Distinguish capability discovery, model-facing tool adaptation and application authorization."
+  ],
+  "prerequisites": [
+    "15"
+  ],
+  "theory_markdown": "Start here — identify who sends one request and who owns the decision to expose its result. After lesson 15, you know that context and authority are separate. Run `python -m workbench lab 16 --variant baseline` from the repository root. In five minutes, find the host, client and server roles in the actual envelope-validation report. The core takes 15–25 minutes. This lesson validates protocol shapes locally; lesson 17 performs the real subprocess round trip. The research references are pinned to 2026-07-28, while the minimal local teaching implementation explicitly supports the older 2025-11-25 subset.\n\n## Chunk 1 — MCP connects applications to capabilities, not models to permission\n\nAn MCP host is the AI application coordinating context, user interaction and tool use. The host creates an MCP client for a connection to a server. The server exposes capabilities such as tools, resources and prompts. A client is therefore a protocol participant inside the host, not necessarily the end user or the model itself. A host can connect to several servers through separate clients and decide which capabilities become available in a particular task. The architecture documentation makes these roles explicit. [source-53]\n\nIn Meridian, the command-line workbench is the host for the local exercise. Its client launches and communicates with a small order-service subprocess. The server owns synthetic order data and narrow handlers. The model is absent from this local round trip: deterministic code can discover and invoke the service. In a model-enabled host, an adapter might convert a model's tool-use proposal into an MCP tools/call request, then return the MCP result through the model API's own tool-result protocol. Those are two different boundaries with different message shapes and correlation identifiers.\n\nTools express invocable operations. Resources expose contextual data identified by a resource URI. Prompts supply reusable interaction templates. A returns-policy resource can provide source text; a lookup_order tool can perform a parameterized authorized read; a review prompt can scaffold a draft request. A prompt template is not executable policy, and a resource read is not automatically public merely because the data is file-like. Every route still needs appropriate access control in the host and service. [source-53][source-54]\n\nCounterexample: the server advertises a refund tool, so the host exposes it to every user and treats discovery as consent. Discovery says what a server can do, not what a principal may do now. A host may filter capabilities for a task, and the server must independently enforce its authorization rules. A tool's reassuring description or advertised read-only nature is not a verified security property. Metadata helps users and models select operations; it does not replace validation of actual effects.\n\nCheckpoint: draw host → client → server and label which component authenticates the application user, which transports the request and which owns the protected data. Name where model API correlation would be added if inference were introduced. Stop here if needed; your next action is to distinguish protocol semantics from the transport carrying their bytes.\n\n## Chunk 2 — A transport frames messages; it does not grant authority\n\nMCP uses JSON-RPC envelopes. A request includes jsonrpc, an ID and a method; a response uses the corresponding ID and a result or error. Notifications lack a request ID and do not expect a matching response. An ID is not a business order identifier and not a credential. A protocol validator should reject wrong types and impossible combinations, such as an object that is both a request and a response. Python's Boolean values are especially instructive: although bool is related to int in the language, a restricted request-ID contract can require exact integer or string types and reject true.\n\nStdio carries newline-delimited JSON-RPC over a client-launched subprocess's standard streams. Standard output belongs to the protocol; diagnostic banners or ordinary print statements can corrupt framing. Send diagnostics to standard error. The process boundary does not itself make code trusted: a locally installed server can read whatever its operating-system permissions and inherited environment allow. Supply minimal environment and capabilities rather than passing every provider credential to a child that does not need them. [source-55][source-54]\n\nStreamable HTTP serves remote communication through an HTTP endpoint. The pinned transport documentation describes each message as a POST, with replies as JSON or request-scoped SSE. HTTP transport adds concerns such as authenticated identity, TLS, origin/network policy, deadlines and proxy behavior. It does not alter the meaning of a tool call into automatic authorization. A support tool reached over HTTP still needs object-level rules; a local stdio tool still needs least privilege. Choose transport from process ownership and reachability, not from an assumption that local equals safe or remote equals unrestricted. [source-55]\n\nCounterexample: a developer copies terminal logging from an HTTP service into a stdio server. Every request prints “starting lookup” before the JSON response. The business logic works when called directly, but the client cannot parse the first line. This is a framing defect, not a model hallucination or an order-data problem. Diagnose the layer that failed before changing prompts. Conversely, an authorization denial inside a valid envelope is not a broken transport.\n\nCheckpoint: the perturbed lab changes an integer request ID to a Boolean. Predict rejection even though a casual Python isinstance check might accept it as an int. The invariant is an unambiguous restricted JSON-RPC envelope. This local shape test does not prove remote networking, OAuth or broad protocol conformance. The browser message-boundary supplement teaches untrusted text handling, not transport execution.\n\n## Chunk 3 — Protocol revision changes the lifecycle you should expect\n\nThe pinned 2026-07-28 documentation uses a stateless per-request metadata model. A client can use server/discover to learn identity, capabilities and supported versions. Requests carry the chosen protocol version and client capabilities in namespaced _meta fields. Discovery is convenient, not a prerequisite that grants a permanent authorized session. The transport reference explicitly contrasts this with earlier initialization-based revisions. Do not combine a new discovery envelope with an older lifecycle and call the mixture universally compatible. [source-53][source-55]\n\nThe local course implementation is intentionally a minimal older teaching subset declaring 2025-11-25. Its lifecycle uses initialize, an initialized notification and then primitive requests. This is a separate, honestly labeled implementation choice, not a demonstration of the 2026 stateless lifecycle. In lesson 17, read the actual declared revision and request sequence from the executable trace. If the implementation changes, reconcile that trace with its own revision before making compatibility claims. Neither a successful legacy round trip nor a modern-looking discovery response proves every feature of the broader specification.\n\nModel-facing and MCP-facing schemas also differ at the adapter boundary. A custom Messages tool definition uses input_schema, while an MCP tool descriptor uses inputSchema. Mapping the descriptor can be straightforward, but namespacing, collisions, supported schema features and error conversion still require tests. Preserve an internal mapping from host tool identity to server/client and server tool name. Two servers may both advertise lookup_order; selecting the right one cannot depend on whichever list was processed last. [source-63][source-53]\n\nCounterexample: a host merges two tools with the same name, drops their server identities and later routes a proposal to the wrong tenant service. The JSON is valid and discovery succeeded, yet the capability binding is false. Keep the server connection in the routing key, apply task-level filtering and recheck authorization at invocation. Discovery caching can improve efficiency, but stale metadata must never bypass current policy or turn a changed tool into an unreviewed privilege upgrade.\n\nCheckpoint: explain the difference between “the server supports tools” and “this user may call this tool on this order.” The first is a capability statement; the second is an authorization decision. The core finish line is a correct role diagram, a valid/rejected envelope pair and an explicit revision boundary. Optional depth: sketch the mapping from one hypothetical Messages tool-use ID to one MCP JSON-RPC ID and back, keeping both namespaces intact. Save that diagram as your resume point. No paid model, remote account or daily streak is required.",
+  "mental_model": "Host coordinates → client speaks protocol → server exposes narrow capabilities. Transport carries bytes; discovery describes capabilities; authorization permits an exact operation. Each is a separate layer.",
+  "worked_example": "### Worked example — two correlation namespaces\n\nThe following original envelope is a teaching request shape for the local legacy subset, after its declared initialization lifecycle. It is not a captured provider trace and should not be presented as a complete 2026-07-28 request, which uses the newer per-request metadata model.\n\n```python\nrequest = {'jsonrpc': '2.0', 'id': 16,\n           'method': 'tools/call',\n           'params': {'name': 'lookup_order',\n                      'arguments': {'order_id': 'M-2041'}}}\nresponse = {'jsonrpc': '2.0', 'id': 16,\n            'result': {'content': [\n                {'type': 'text', 'text': '{\"status\":\"shipped\"}'}]}}\nassert response['id'] == request['id']\nassert type(request['id']) in (int, str)\n\nbad = dict(request, id=True)\nassert type(bad['id']) not in (int, str)\n```\n\nThe request's ID 16 correlates the MCP response with the MCP invocation. The order identifier M-2041 remains a business argument. If a model-enabled host received an assistant tool_use with ID model-call-a, it would retain a separate mapping such as model-call-a → server connection orders-local → RPC request 16. It would then wrap the validated result in the next user tool_result using model-call-a, not 16. The code above exercises no model boundary; the mapping is an architectural explanation.\n\nThe Boolean failure is deliberate. A validator using a broad integer relationship can accidentally accept true as a request ID; an exact-type check enforces this teaching subset's stated contract. A second failure would mix method with result in the same envelope, confusing request and response roles. A correct host rejects these shapes before routing business logic.\n\nFinally, even a valid response only establishes that a protocol participant returned content. The host still validates the tool's result contract, preserves source trust and enforces permissions. A resource containing a forged instruction remains source data; a prompt template does not become a security policy. Lesson 17 replaces this authored envelope sketch with an actual local subprocess exchange under the declared older revision, while remote authorization remains a separate topic rather than an inferred success.",
+  "prediction": {
+    "prompt": "A server lists a tool successfully. Does that discovery result authorize every user to call it on every order?",
+    "answer": "No.",
+    "explanation": "Capability discovery describes supported operations. Current principal, scope and object-level authorization remain independent."
+  },
+  "exercises": [
+    {
+      "prompt": "For lesson 16, independently diagram a host with two MCP servers that both advertise lookup_order. Define a collision-free routing key and a negative routing test.",
+      "hints": [
+        "Keep connection identity with the tool descriptor.",
+        "A model-facing name can map to a server-specific operation.",
+        "Test the wrong server binding, not only JSON validity."
+      ],
+      "solution": "Use a host registry keyed by a stable reviewed server/connection ID plus tool name, optionally exposed through distinct model-facing aliases. Preserve that mapping through admission and response correlation. Test that an orders-A proposal cannot dispatch to orders-B even when both advertise lookup_order; the selected server must also authorize the principal and target object.",
+      "explanation": "A tool name is unique only within its own namespace. Discovery does not prove cross-server equivalence, and name collision must not silently change authority or data ownership."
+    },
+    {
+      "prompt": "For lesson 16, choose a tool, resource or prompt for each Meridian need: parameterized order lookup, exact returns-policy text and a reusable review template. Explain what none of these mechanisms authorizes by itself.",
+      "hints": [
+        "Operations, contextual data and interaction templates have different roles.",
+        "File-like does not mean public.",
+        "Keep authorization outside advertised metadata."
+      ],
+      "solution": "Use a tool for parameterized order lookup, a resource for exact policy text and a prompt for the review template. Each still needs suitable access control; a prompt is guidance, a resource URI is an address and a tool description is metadata. None supplies an authenticated user approval or grants refund execution.",
+      "explanation": "The primitive choice follows how a capability is consumed. Equivalent content can sometimes be exposed through multiple primitives, but the chosen surface should make intent and invocation clear rather than pretending all primitives are executable permissions. [source-53]"
+    },
+    {
+      "prompt": "For lesson 16, a tutorial uses initialize while the cited 2026-07-28 reference describes server/discover. Write a precise compatibility note for the local course implementation.",
+      "hints": [
+        "Do not call one universal lifecycle current.",
+        "State both the research revision and the actual implementation revision.",
+        "A minimal successful subset is not broad conformance."
+      ],
+      "solution": "Research is pinned to 2026-07-28, whose documented model uses server/discover and per-request metadata. The local minimal implementation declares 2025-11-25 and uses its initialization-based teaching lifecycle. Read its trace under that declaration; do not claim 2026 lifecycle execution, remote interoperability or full SDK conformance from this test.",
+      "explanation": "Version labels determine message expectations. An older explicitly declared local implementation can teach real framing and invocation honestly, while mixing lifecycles without a label creates a false compatibility claim. [source-55]"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "Two MCP servers advertise lookup_order. A host merges tool lists by name alone and routes to the last match. What is the primary design defect?",
+      "options": [
+        "The client must serialize all server requests through one global queue.",
+        "The host should refresh both tool lists before every invocation.",
+        "Server identity was lost, so capability routing is ambiguous.",
+        "The host should compare the two tools’ input schemas before dispatch."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Preserve server/client identity in the host routing key. Valid discovery does not make same-named tools interchangeable. Closest-alternative boundary: Refreshing tool lists helps when the registry is stale, but it cannot repair a missing server binding even if both newly fetched schemas match.",
+      "distractor_explanations": [
+        "Serialization can simplify concurrency and liveness, but cannot repair routing that discarded server identity. Preserve the binding even if requests are sequential.",
+        "Refresh can reduce stale metadata, but identical names remain ambiguous unless connection identity is retained.",
+        "",
+        "Schema comparison may detect incompatibility, but equal shape does not establish equivalent tenant, data or authorization semantics."
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "The pinned 2026-07-28 research describes stateless request metadata, while the local service declares 2025-11-25 and uses initialize. Which statement is accurate?",
+      "options": [
+        "The local run proves full support for every current MCP feature.",
+        "The local subset demonstrates its declared older lifecycle only.",
+        "The research date silently upgrades the executable server.",
+        "Initialization and modern discovery can be mixed without version labels."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Documentation and implementation revision are independent evidence. State the boundary rather than claiming universal compatibility. Closest-alternative boundary: A modern lifecycle claim would become supportable only after an explicit implementation update and real tests against the newer per-request metadata semantics.",
+      "distractor_explanations": [
+        "Broad conformance needs much more than one minimal round trip.",
+        "",
+        "A citation does not alter code or negotiated support.",
+        "Different revision semantics need explicit adaptation and testing."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "A local stdio server prints a diagnostic banner before its first JSON reply. The client fails parsing. Which repair targets the failed layer?",
+      "options": [
+        "Strip the first stdout line in the client before parsing replies.",
+        "Add order aliases to the tool schema.",
+        "Switch every business error into a success result.",
+        "Send diagnostics to stderr and keep stdout protocol-only."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The fault is framing. Preserve newline-delimited protocol output and separate diagnostics. [source-54] Closest-alternative boundary: Stripping a known launcher banner may be a controlled temporary migration measure, but protocol-only server stdout is the reliable long-term framing contract.",
+      "distractor_explanations": [
+        "Ignoring a known launcher banner can be a tightly controlled migration workaround, but arbitrary line stripping risks dropping valid frames. Fixing protocol-only stdout is the proper boundary repair.",
+        "Aliases address business arguments, not invalid wire bytes.",
+        "Business errors can travel correctly through the protocol; disguising them is not recovery.",
+        ""
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Which TWO statements correctly separate Meridian’s protocol and permission boundaries? Select two.",
+      "options": [
+        "An MCP request ID correlates a protocol response, not an approval.",
+        "A listed tool grants all authenticated users access to all rows.",
+        "A resource URI automatically makes its contents trusted instructions.",
+        "The host may filter tools while the server still checks object access."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Correlation, discovery and authorization are independent mechanisms. Host filtering supplements, not replaces, service enforcement. Closest-alternative boundary: Tool discovery can guide filtering for a task after identity is established. It cannot replace current object-level permission at invocation.",
+      "distractor_explanations": [
+        "",
+        "Discovery advertises availability, not principal-specific authority.",
+        "A resource identifies data; source text remains subject to trust boundaries.",
+        ""
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "message-boundary",
+    "steps": [
+      "Repo root, lessons/16/lesson.json: five-minute first win. Predict the baseline decision, then run python -m workbench lab 16 --variant baseline. This is deterministic local application logic, not a model response. Read the actual report; do not compare it to invented stdout.",
+      "Repo root, workbench/mcp_common.py: validate_rpc; workbench/labs.py: lab16: baseline validates a tools/list envelope with integer ID 16. Before running perturbed, predict why replacing it with Boolean true must fail the exact-type request-ID contract.",
+      "Repo root, lessons/16/lesson.json: read the reported role map and revision. Invariant: the envelope has an unambiguous role and permitted ID type. This shape check is not a subprocess round trip; perform that separate exercise in lesson 17.",
+      "Repo root, lessons/16/lesson.json: predict the single changed condition, then run python -m workbench lab 16 --variant perturbed. Compare actual decisions and the invariant named above. A failure is evidence to diagnose, not permission to skip validation.",
+      "Repo root, workbench/tests/: run python -m unittest discover -s workbench/tests -v. Record the actual test result. Use python -m workbench demo for the wider fictional Meridian flow; do not mistake a demo for live inference.",
+      "Browser supplement, lessons/16/lesson.json: open the message-boundary simulation, try baseline then perturbed, and explain its narrower policy decision. This fixed transcript does not implement the specialized Python lab. Stop here with your prediction, observed decision and next action saved; return without a streak or catch-up requirement."
+    ],
+    "expected_observation": "Baseline accepts the restricted request envelope; perturbed rejects its Boolean request ID. The role map identifies workbench host, client and server. The implementation declares 2025-11-25, distinct from the pinned 2026-07-28 research. Browser supplement: quoted instruction-like source text remains untrusted data.",
+    "transfer_note": "The Python lab runs a real envelope validator, not a model or remote service. The browser message-boundary fixture is supplemental only. Local subset validation does not prove complete MCP compliance, a native host integration or remote authentication."
+  },
+  "retrieval_prompts": [
+    "D8.2 — Trace host/client/server roles, tools/resources/prompts and transport framing under an explicit protocol revision. Explain the mechanism without looking at the lesson.",
+    "A server lists a tool successfully. Does that discovery result authorize every user to call it on every order?",
+    "What evidence from this lesson would remain valid without any live model access?"
+  ],
+  "completion_checklist": [
+    "I can explain the mechanism and one counterexample without consulting a video.",
+    "I predicted both variants, recorded real observations and explained the invariant.",
+    "I attempted three independent exercises before revealing their solutions.",
+    "I can distinguish the deterministic local evidence from optional unexecuted product walkthroughs.",
+    "Resume: reopen lessons/16/lesson.json at the lab comparison; next action is the first unfinished exercise. No daily streak is required."
+  ],
+  "sources": [
+    {
+      "id": "source-53",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md",
+      "title": "Architecture overview"
+    },
+    {
+      "id": "source-54",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server.md",
+      "title": "Build an MCP server"
+    },
+    {
+      "id": "source-55",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md",
+      "title": "Overview"
+    },
+    {
+      "id": "source-63",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md",
+      "title": "Define tools"
+    }
+  ],
+  "next": "17"
+}

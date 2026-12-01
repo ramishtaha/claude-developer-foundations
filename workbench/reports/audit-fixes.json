@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-01T02:03:10.188195+00:00",
+  "report_type": "implementer-red-green-fix-evidence; not independent release approval",
+  "reviewed_inputs": [
+    "review/workbench-audit.md",
+    "review/workbench-verification.json"
+  ],
+  "findings": [
+    {
+      "id": "WB-01",
+      "severity": "medium",
+      "status": "FIXED",
+      "red": {
+        "tests": 10,
+        "actual_result": "FAILED (failures=18, errors=20)",
+        "log": "workbench/reports/audit-red-stream.log",
+        "sha256": "124030043cdff2aa2ea3715a76b2c96faf9e357a7a2fb3d40e00d4b75f4a00b1"
+      },
+      "changes": [
+        "Validate supported start-block field types and unique tool IDs; object tool input is required even without JSON fragments",
+        "Require exact nonnegative integer index on every indexed event before set/dict access",
+        "Validate delta/usage/error containers and use controlled Fault rejections",
+        "Reject unusable/conflicting terminal reasons and later content; preserve good multi-block UTF-8/tool JSON and cumulative usage"
+      ],
+      "regression_file": "workbench/tests/test_audit_stream.py",
+      "regression_tests": 10
+    },
+    {
+      "id": "WB-02",
+      "severity": "medium",
+      "status": "FIXED",
+      "red": {
+        "tests": 3,
+        "actual_result": "FAILED (failures=1, errors=2)",
+        "log": "workbench/reports/audit-red-agent.log",
+        "sha256": "b4996131b8efe469bdeade7ba864c85630e7dd57c6fb50e6f3506bab6371e278"
+      },
+      "changes": [
+        "Launch SDK only in a Python -I child with allowlisted environment; SDK env overlay is not treated as replacement",
+        "Relocate HOME/USERPROFILE, CLAUDE_CONFIG_DIR, config/data/cache/runtime/temp and cwd under cleaned disposable root",
+        "Explicit mcp_servers={}, strict_mcp_config=True, no settings sources/plugins/agents/tools; disabled auto memory and connectors",
+        "Add actual credential-free clean-child preflight; document managed-policy/account/OS and cost/context residual limits"
+      ],
+      "regression_file": "workbench/tests/test_audit_agent_isolation.py",
+      "regression_tests": 3,
+      "verification_scope": "Exact pinned public wheel source and real clean Python child preflight; no SDK/CLI session started",
+      "remaining_limits": [
+        "Not an OS sandbox or promise of complete managed-policy/account isolation",
+        "SDK dollar/output thresholds are not hard pre-billing or total-context guarantees",
+        "Live MCP connector exclusion, account/model/provider compatibility and startup behavior unverified"
+      ]
+    },
+    {
+      "id": "WB-03",
+      "severity": "low",
+      "status": "FIXED",
+      "red": {
+        "tests": 3,
+        "actual_result": "FAILED (failures=2, errors=9)",
+        "log": "workbench/reports/audit-red-tools.log",
+        "sha256": "ef1a13989655a7d10e3259528846471f86acc4387db076eb74b753c9f70cd2d1"
+      },
+      "changes": [
+        "Validate schedule, turn and every call container before access/execution; reject ambiguous finish/calls envelopes",
+        "Return invalid_turn consistently with no effects while preserving ordinary recoverable argument errors"
+      ],
+      "regression_file": "workbench/tests/test_audit_tool_containers.py",
+      "regression_tests": 3
+    },
+    {
+      "id": "WB-04",
+      "severity": "low",
+      "status": "FIXED",
+      "red": {
+        "tests": 2,
+        "actual_result": "FAILED (errors=2)",
+        "log": "workbench/reports/audit-red-rpc.log",
+        "sha256": "8a1f159db91bd7ad64d676a84010ed1e537fd8849fd7287fcda54b7723657b31"
+      },
+      "changes": [
+        "Allow null ID only on well-formed error response; validate integer error code/string message",
+        "Keep null request/success and boolean IDs rejected; shared validator consumes actual subprocess parse-error envelope"
+      ],
+      "regression_file": "workbench/tests/test_audit_rpc.py",
+      "regression_tests": 2
+    }
+  ],
+  "finding_counts": {
+    "fixed": 4,
+    "remaining": 0,
+    "medium_fixed": 2,
+    "low_fixed": 2
+  },
+  "new_regression_tests": 18,
+  "actual_checks": [
+    {
+      "python": "Python 3.12.3",
+      "suite": {
+        "command": [
+          "/root/.hermes/cache/scratch/claude-workbench-independent/venv312/bin/python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "workbench/tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "tests": 60,
+        "result": "OK",
+        "log": "/root/.hermes/cache/scratch/workbench-fix-verification/tests312.log",
+        "log_sha256": "972a727cb4ecf7c4f2769d1e113ced9ff7cb9dc802c7cdbdd26f5836dea9cbeb"
+      },
+      "lab_runs": 54,
+      "changed_pairs": 27,
+      "repairs": {
+        "exercise_count": 9,
+        "reference_case_passes": 46,
+        "starter_assertion_misses": 28,
+        "runtime_errors": 0
+      },
+      "capstone": {
+        "passed": 10,
+        "total": 10,
+        "mcp_revision": "2025-11-25"
+      },
+      "independent_audit_probes": {
+        "total": 91,
+        "passed": 91,
+        "failed": 0,
+        "interpretation": "Failing probes are independently reproduced findings, not shipped suite failures."
+      },
+      "agent_isolation": {
+        "checks": {
+          "auto_memory_disabled": true,
+          "config_directory_initially_empty": true,
+          "cwd_is_temporary": true,
+          "home_config_runtime_relocated": true,
+          "isolated_python": true,
+          "native_endpoint_only": true,
+          "no_ambient_global_config": true,
+          "no_ambient_provider_auth_proxy_or_python": true,
+          "no_credential_in_preflight": true,
+          "no_settings_sources_or_plugins": true,
+          "no_tools": true,
+          "strict_empty_mcp": true
+        },
+        "paid_calls": 0,
+        "scope": "configuration preflight, not live SDK or host sandbox proof",
+        "sdk_executed": false,
+        "sdk_imported": false,
+        "status": "ISOLATION_PREFLIGHT",
+        "temporary_state_removed": true
+      }
+    },
+    {
+      "python": "Python 3.14.9",
+      "suite": {
+        "command": [
+          "/root/.hermes/cache/scratch/claude-workbench-independent/venv314/bin/python",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "workbench/tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "tests": 60,
+        "result": "OK",
+        "log": "/root/.hermes/cache/scratch/workbench-fix-verification/tests314.log",
+        "log_sha256": "f37ec04014df831adcc99cfabb0dd54f4626192016cbafde4dee24eb43a4229f"
+      },
+      "lab_runs": 54,
+      "changed_pairs": 27,
+      "repairs": {
+        "exercise_count": 9,
+        "reference_case_passes": 46,
+        "starter_assertion_misses": 28,
+        "runtime_errors": 0
+      },
+      "capstone": {
+        "passed": 10,
+        "total": 10,
+        "mcp_revision": "2025-11-25"
+      },
+      "independent_audit_probes": {
+        "total": 91,
+        "passed": 91,
+        "failed": 0,
+        "interpretation": "Failing probes are independently reproduced findings, not shipped suite failures."
+      },
+      "agent_isolation": {
+        "checks": {
+          "auto_memory_disabled": true,
+          "config_directory_initially_empty": true,
+          "cwd_is_temporary": true,
+          "home_config_runtime_relocated": true,
+          "isolated_python": true,
+          "native_endpoint_only": true,
+          "no_ambient_global_config": true,
+          "no_ambient_provider_auth_proxy_or_python": true,
+          "no_credential_in_preflight": true,
+          "no_settings_sources_or_plugins": true,
+          "no_tools": true,
+          "strict_empty_mcp": true
+        },
+        "paid_calls": 0,
+        "scope": "configuration preflight, not live SDK or host sandbox proof",
+        "sdk_executed": false,
+        "sdk_imported": false,
+        "status": "ISOLATION_PREFLIGHT",
+        "temporary_state_removed": true
+      }
+    }
+  ],
+  "pinned_sdk_source_verification": {
+    "package": {
+      "version": "0.2.189",
+      "url": "https://files.pythonhosted.org/packages/94/d4/860af1e681d1521941072f37c44d1d0547ecd8629c586ec4db36f60f4ab2/claude_agent_sdk-0.2.189-py3-none-manylinux_2_17_aarch64.whl",
+      "wheel_sha256": "7e89e56f968a2f2b09e1a86cb66a937f004fc33948faad66425df847b07c5769",
+      "sources": {
+        "claude_agent_sdk/types.py": "dab3138aec01d85723b51864bab77c973755fa2c9af652bcd238c426bc747a9c",
+        "claude_agent_sdk/_internal/transport/subprocess_cli.py": "c532d7a6421854cc09f51b64750a998b4542ab08e3195a1fee88c5e669d4318e"
+      }
+    },
+    "checks": {
+      "version_pin_matches_public_package": true,
+      "all_options_exist_in_real_dataclass": true,
+      "strict_mcp_bool_field": true,
+      "strict_mcp_maps_to_cli_flag": true,
+      "empty_setting_sources_maps_to_explicit_flag": true,
+      "settings_json_passed_to_cli": true,
+      "empty_tools_maps_to_empty_cli_registry": true,
+      "sdk_env_is_merge_not_replacement": true,
+      "real_hookmatcher_class_exists": true,
+      "real_query_result_type_exists": true
+    },
+    "checked_option_fields": {
+      "agents": "dict[str, AgentDefinition] | None",
+      "allowed_tools": "list[str]",
+      "cwd": "str | Path | None",
+      "disallowed_tools": "list[str]",
+      "env": "dict[str, str]",
+      "hooks": "dict[HookEvent, list[HookMatcher]] | None",
+      "max_budget_usd": "float | None",
+      "max_turns": "int | None",
+      "mcp_servers": "dict[str, McpServerConfig] | str | Path",
+      "model": "str | None",
+      "permission_mode": "PermissionMode | None",
+      "plugins": "list[SdkPluginConfig]",
+      "setting_sources": "list[SettingSource] | None",
+      "settings": "str | None",
+      "strict_mcp_config": "bool",
+      "system_prompt": "str | SystemPromptPreset | SystemPromptCustom | SystemPromptFile | None",
+      "thinking": "ThinkingConfig | None",
+      "tools": "list[str] | ToolsPreset | None"
+    },
+    "missing_fields": [],
+    "sdk_imported": false,
+    "sdk_or_cli_started": false,
+    "live_calls": 0,
+    "mode": "AST/source inspection of exact hash-verified public wheel, not SDK execution"
+  },
+  "default_path_import_network_instrumentation": [
+    {
+      "module": "native_messages",
+      "exit_code": 0,
+      "report": {
+        "status": "SKIP_LIVE",
+        "sdk_executed": false,
+        "paid_calls": 0,
+        "reason": "opt in with --live, --model and server-side ANTHROPIC_API_KEY; live behavior unverified"
+      },
+      "instrumentation": {
+        "instrumented_exit_code": 0,
+        "network_events": []
+      }
+    },
+    {
+      "module": "agent_worker",
+      "exit_code": 0,
+      "report": {
+        "status": "SKIP_LIVE",
+        "sdk_executed": false,
+        "paid_calls": 0,
+        "reason": "SDK/CLI not invoked; --live explicitly opts into API spend"
+      },
+      "instrumentation": {
+        "instrumented_exit_code": 0,
+        "network_events": []
+      }
+    }
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "source_change_manifest": {
+      "changed_since_audit": [
+        "LABS.md",
+        "examples/agent_worker.py",
+        "workbench/integration.py",
+        "workbench/mcp_common.py",
+        "workbench/reports/summary.json",
+        "workbench/reports/tests-python312.log",
+        "workbench/reports/tests-python314.log"
+      ],
+      "before": {
+        "LABS.md": "7af02467ad096cf040c8a27fb34203a10fafe6256b66f94efdac7cc3232c0700",
+        "examples/agent_worker.py": "9265347ef7b9ca715392085ad08817935096999164bd9457082d4f6bfb12ae77",
+        "workbench/integration.py": "2f8f9b1e35923efa2381531bcad003d922e1006f0683088b9c629a828b3018e2",
+        "workbench/mcp_common.py": "19add61d100030106f39856668002005cd05cf5801bc361d35b65481688eacc5",
+        "workbench/reports/summary.json": "af7de56fcc2ea2513805b1e6e7d2f4930493b9ea05af8f75c8dec712b1e14ecb",
+        "workbench/reports/tests-python312.log": "ab0dd2a2cc51d4151c2bae9167db54bf91d960b47d3c27372afc011bf9aff345",
+        "workbench/reports/tests-python314.log": "ca4c387f4f30f41e8fd636c41c3728823a037e727be39d0ff787b50f3ef3ea4a"
+      },
+      "after": {
+        "LABS.md": "b24e9e1ccafefbcf3c4d3920f1f74717b8d6e3eea5d1b2322a560a31852007ba",
+        "examples/agent_worker.py": "e5326640010f35bd2690bbf987d86279e5442b895cd501d8618822606d2639d0",
+        "workbench/integration.py": "2362c6540d52025c8a981c1d0757331349f0d998cfa9e585146ac57938a7d8a7",
+        "workbench/mcp_common.py": "c54cfbfb435eac1ec72a9348a0e9120fcd7b1d3e44351a7fea4187e84871aa1b",
+        "workbench/reports/summary.json": "b2bce399c4201beefe96ede3b6f8c14e58dabc856054c7ed7f7cafd740d7ed00",
+        "workbench/reports/tests-python312.log": "972a727cb4ecf7c4f2769d1e113ced9ff7cb9dc802c7cdbdd26f5836dea9cbeb",
+        "workbench/reports/tests-python314.log": "f37ec04014df831adcc99cfabb0dd54f4626192016cbafde4dee24eb43a4229f",
+        "workbench/tests/test_audit_tool_containers.py": "906d654b1e8bcd7d5a2bdc0e4425c04fa6e92a327779984a47159c9518dd24cc",
+        "workbench/tests/test_audit_stream.py": "176fc73e297b0a2239a1748ee7f5a654dae2b0bdd85433858140bf180102fa90",
+        "workbench/tests/test_audit_rpc.py": "d4f7a6daea8a807e57e7cb792687ad8118f5285e35983228b9b1d2e8f9de4bf5",
+        "workbench/tests/test_audit_agent_isolation.py": "b1bf84635b9e75624228d99f5dc2b32d77a029f9e162fcc7bc8f1b5d0229c2a8"
+      },
+      "unchanged_original_files": 58,
+      "original_files": 65
+    },
+    "evidence": {
+      "workbench/reports/audit-green-regressions.log": "8e4d1e94b3e1e3ebbb9f5993500d613d65402da79abecc1ab97d3c1282170c95",
+      "workbench/reports/tests-python312.log": "972a727cb4ecf7c4f2769d1e113ced9ff7cb9dc802c7cdbdd26f5836dea9cbeb",
+      "workbench/reports/tests-python314.log": "f37ec04014df831adcc99cfabb0dd54f4626192016cbafde4dee24eb43a4229f"
+    }
+  },
+  "independent_probe_reuse": {
+    "original_script": "/root/.hermes/cache/scratch/claude-workbench-independent/independent_probes.py",
+    "rerun_script": "/root/.hermes/cache/scratch/workbench-fix-verification/independent_probes.py",
+    "adaptation": "Only ROOT assignment changed from reviewer scratch snapshot to current owned source; all 91 expectations preserved",
+    "environment_note": "Initial nonisolated 3.14 probe had optional-anthropic-not-installed assertion miss because the ambient interpreter has that package. Reused dependency-free reviewer venvs; clean 3.12.3 and 3.14.9 each pass 91/91. No SDK installs were performed."
+  },
+  "safety": {
+    "paid_calls": 0,
+    "live_inference_calls": 0,
+    "sdk_or_cli_session_started": false,
+    "credential_search_or_access_for_verification": false,
+    "git_or_publication": false,
+    "repository_writes_within_original_ownership": true,
+    "research_platform_lessons_review_files_modified": false
+  },
+  "protocol": {
+    "executed_revision": "2025-11-25",
+    "scope": "minimal local stdio initialize/list/call/resource/prompt teaching subset",
+    "newer_documentation_revision": "2026-07-28",
+    "revisions_not_conflated": true,
+    "remote_oauth_or_broad_compliance_claim": false
+  },
+  "limitations": [
+    "No live SDK or provider execution; package verification was hash-verified public source inspection only",
+    "No host/managed-policy isolation, strict spend/context guarantee or full MCP compliance implied",
+    "Only Linux/Python 3.12.3 and 3.14.9 executed; platform final audit remains a separate gate"
+  ],
+  "external_full_artifacts": "/root/.hermes/cache/scratch/workbench-fix-verification/"
+}

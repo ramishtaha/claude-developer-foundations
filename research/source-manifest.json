@@ -1,0 +1,2398 @@
+{
+  "snapshot_date": "2026-12-01",
+  "raw_storage": "outside repository: /root/.hermes/cache/scratch/claude-course-research",
+  "objective_namespace": "D1.1–D8.3 are course-local, not official numbers",
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://yu-wenhao.com/en/blog/anthropic-claude-certifications",
+      "resolved_url": "https://yu-wenhao.com/en/blog/anthropic-claude-certifications/",
+      "title": "Claude Certified Architect & Anthropic's 5 Certifications: Cost, Format, and How to Register (2026) | WenHao Yu",
+      "accessed_date": "2026-12-01",
+      "source_type": "secondary-discovery",
+      "supported_objectives": [
+        "discovery-only"
+      ],
+      "evidence_snippets": [
+        "Anthropic's Claude certifications now come in five: CCAO-F, CCDV-F, CCDV-P, CCAR-F and CCAR-P, $99 to $175, proctored by Pearson VUE. Three switch to new exams on December 7. Domain weights and recommended experience for each, from the official Exam Guides, plus a flowchart for picking one and how registration works today."
+      ],
+      "limitations": "Discovery only; no exam claim relies on this secondary article.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "04b0c7161e73947a427c958dda86afe3c4dded6997ce671d14d71373c6983620",
+        "text_sha256": "a2b888d7867681662fd249e3e1584550cfa89e564da6a726c54189c63db9d367",
+        "private_raw_basename": "source-001.raw",
+        "private_text_basename": "source-001.txt"
+      }
+    },
+    {
+      "id": 2,
+      "url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
+      "resolved_url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
+      "title": "Partner Certifications",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "program/versioning"
+      ],
+      "evidence_snippets": [
+        "Claude Certified Developer – Foundations\nFoundations\n$125 USD\nPrep courses"
+      ],
+      "limitations": "Some catalog/policy landing-page text is older than the Nov/Dec guide; reconcile conflicts against effective-dated guide and FAQ.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "c270e20e02b4d2da1208ff5f50e6ca0f11b480821f8a9c38ba3b6f03a95725ee",
+        "text_sha256": "ddcd21f8b16cb4326bae381d4b22214c912470fd465f604c3926b9fbdc5e61b7",
+        "private_raw_basename": "source-002.raw",
+        "private_text_basename": "source-002.txt"
+      }
+    },
+    {
+      "id": 3,
+      "url": "https://www.pearsonvue.com/us/en/anthropic.html",
+      "resolved_url": "https://www.pearsonvue.com/us/en/anthropic.html",
+      "title": "Claude Certification Program | AI, Machine Learning & LLM Development",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "program/versioning"
+      ],
+      "evidence_snippets": [
+        "Certification exams update on December 7, 2026\nThe Associate – Foundations, Developer – Foundations, and Architect – Professional exams will include updated content starting on this date. Updated exam guides will be available on November 17, 2026. If you plan to test on December 7 or later, use the updated guide to prepare.",
+        "The Associate – Foundations, Developer – Foundations, and Architect – Professional exams will include updated content starting on this date. Updated exam guides will be available on November 17, 2026. If you plan to test on December 7 or later, use the updated guide to prepare."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "e709f0fb696fae5d7d5ae49507f46c584809a3b65d85fbaff18071ab4abcaa1e",
+        "text_sha256": "4449473dd7ba848580ee1640c231fd56ecc781cc91e71cf48d2936d803a4916a",
+        "private_raw_basename": "source-003.raw",
+        "private_text_basename": "source-003.txt"
+      }
+    },
+    {
+      "id": 4,
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "resolved_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "all"
+      ],
+      "evidence_snippets": [
+        "Version 1.1 · Effective December 7, 2026 · Exam code: CCDV-F · This guide is subject to change without notice.",
+        "70, of which 60 are scored and 10 are unscored items. Unscored items are not\nidentified and do not affect your score.",
+        "Scaled score of 720 on a scale of 100–1,000\nExam fee\n$125 USD\nValidity period",
+        "Constructing an evaluation that measures a stated quality goal for a Claude application or\ncomponent, including LLM-as-judge harnesses calibrated against human-labeled data, golden sets,\nregression tests, and behavioral checks, and selecting defensible metrics.",
+        "Applying guardrail layering, least privilege, and hooks as deterministic enforcement so that\ndestructive actions cannot execute even under adversarial instruction.",
+        "Constructing a request that grounds answers in the supplied documents, cites their source, and\nreturns ‘not found’ when the documents do not contain the answer. This includes deciding, based on\ncorpus size, cost, and freshness, whether to supply the full document set in context or retrieve only\nthe relevant passages."
+      ],
+      "limitations": "Public blueprint, not the live item bank; subject to change; printed version overlaps the November guide.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "4e1dc064795d19cc4a495bfb81089f259eaa324fa662a364198817cbc2bc9200",
+        "text_sha256": "5f11b383096d5304e496f5da0b7f6cab36563a1f036b2f5f5e251f00e0e37682",
+        "private_raw_basename": "source-004.pdf",
+        "private_text_basename": "source-004.txt"
+      }
+    },
+    {
+      "id": 5,
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf",
+      "resolved_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "legacy-only"
+      ],
+      "evidence_snippets": [
+        "Version 1.1 · Effective November 2026 · Exam code: CCDV-F · This guide is subject to change without notice.",
+        "Number of items\n53\nItem format\nMultiple-choice and multiple-response items; each item states how many",
+        "the knowledge and competencies measured. Skill weights show each skill's share of the overall\nexam."
+      ],
+      "limitations": "Historical effective-November guide only; do not apply its item count or skill weights to Dec 7 onward.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "7d5f7a28304978261dcf396cf1c7b43f92a9bf417256799b015686e424db9f29",
+        "text_sha256": "4a8763564250f05ba9d76b162624a3e2b553d9e8e91aecb29924535d68213f5e",
+        "private_raw_basename": "source-005.pdf",
+        "private_text_basename": "source-005.txt"
+      }
+    },
+    {
+      "id": 6,
+      "url": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
+      "resolved_url": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
+      "title": "Claude Certified Developer – Foundations Certification",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "program/registration"
+      ],
+      "evidence_snippets": [
+        "Thank you for registering for the Claude Certified Developer – Foundations Certification exam."
+      ],
+      "limitations": "Public page inspected, not enrolled/login-gated lesson content or account eligibility.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "c93c7d1cd1f10fd12b4e1d200b54e06f7bfccde360f413259d2dbce4d61997df",
+        "text_sha256": "6de6edc68c1a32f015b78da0ff92f73a06ab352ac9651902349c7d796ca33b64",
+        "private_raw_basename": "source-006.raw",
+        "private_text_basename": "source-006.txt"
+      }
+    },
+    {
+      "id": 7,
+      "url": "https://anthropic-partners.skilljar.com/page/faq-certifications",
+      "resolved_url": "https://anthropic-partners.skilljar.com/page/faq-certifications",
+      "title": "FAQ - Certifications",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "program/eligibility"
+      ],
+      "evidence_snippets": [
+        "Yes. Certification is available to people at Claude Partner Network organizations. Registration requires a partner email address on a recognized company domain — personal email addresses will not work.",
+        "Five: Claude Certified Associate ($99), Claude Certified Developer – Foundations ($125), Claude Certified Developer – Professional ($175), Claude Certified Architect – Foundations ($125), and Claude Certified Architect – Professional ($175). Prices are in USD before any partner-tier discount."
+      ],
+      "limitations": "Public page inspected, not enrolled/login-gated lesson content or account eligibility.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "85b6c1de08a0878037eaf821efa5210426a151d83e805dd0e4d027ae399b8101",
+        "text_sha256": "9bcf5a31bd2c1cd56a3f1b17ee51478346eb5ee2b25965452fd6acc8966fdb66",
+        "private_raw_basename": "source-007.raw",
+        "private_text_basename": "source-007.txt"
+      }
+    },
+    {
+      "id": 8,
+      "url": "https://platform.claude.com/docs/en/api/messages.md",
+      "resolved_url": "https://platform.claude.com/docs/en/api/messages.md",
+      "title": "Messages",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1"
+      ],
+      "evidence_snippets": [
+        "The Messages API can be used for either single queries or stateless multi-turn conversations."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "5eb44906e3f07558033647ee30e3d8b3e81297cdf402193c0de405d2010b332a",
+        "text_sha256": "5eb44906e3f07558033647ee30e3d8b3e81297cdf402193c0de405d2010b332a",
+        "private_raw_basename": "source-008.raw",
+        "private_text_basename": "source-008.txt"
+      }
+    },
+    {
+      "id": 9,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/tool-use/overview.md",
+      "resolved_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md",
+      "title": "Tool use with Claude",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D8.1"
+      ],
+      "evidence_snippets": [
+        "Tool use (also called function calling) lets Claude call functions that you define or that Anthropic provides. Claude determines when to call a tool based on the user’s request and the tool’s description. It then returns a structured call that your application runs (client tools) or that Anthropic runs (server tools)."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "268b824a8b7fc1e863904f40cdc2bd5cf693e59ee431ea9808addc529cc82a14",
+        "text_sha256": "268b824a8b7fc1e863904f40cdc2bd5cf693e59ee431ea9808addc529cc82a14",
+        "private_raw_basename": "source-009.raw",
+        "private_text_basename": "source-009.txt"
+      },
+      "cited_url_aliases": [
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://github.com/ed-donner/llm_engineering",
+      "resolved_url": "https://github.com/ed-donner/llm_engineering",
+      "title": "GitHub - ed-donner/llm_engineering: Repo to accompany my mastering LLM engineering course · GitHub",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "There are folders for each of the \"weeks\", representing modules of the class, culminating in a powerful autonomous Agentic AI solution in Week 8 that draws on many of the prior weeks."
+      ],
+      "limitations": "Structure inspiration only; no lesson content or code imported.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "8cab638f8acfb0d38c1dd2b048020122c6ece757c22ee65b2b7899e6ddc1bddf",
+        "text_sha256": "f4523f0ea7eb899e1102b8fd450ab31e21b8ea876743452ba1055bbe981f32f3",
+        "private_raw_basename": "source-010.raw",
+        "private_text_basename": "source-010.txt"
+      }
+    },
+    {
+      "id": 11,
+      "url": "https://github.com/ed-donner/agents",
+      "resolved_url": "https://github.com/ed-donner/agents",
+      "title": "GitHub - ed-donner/agents: Repo for the Complete Agentic AI Engineering Course · GitHub",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "6 week journey to code and deploy AI Agents with OpenAI Agents SDK, CrewAI, LangGraph, Google ADK, Pydantic AI and MCP"
+      ],
+      "limitations": "Structure inspiration only; no lesson content or code imported.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "b99011b75d8eaa60ff1aa8b69070dea9bee9df1a5438d9ee337cbd48e73e2c2b",
+        "text_sha256": "a8e5611a96362ba250f6f04b692da595fcbfe7f7abdd92b91f724bb35e471213",
+        "private_raw_basename": "source-011.raw",
+        "private_text_basename": "source-011.txt"
+      }
+    },
+    {
+      "id": 12,
+      "url": "https://github.com/ed-donner/production",
+      "resolved_url": "https://github.com/ed-donner/production",
+      "title": "GitHub - ed-donner/production: Repo for my course on Generative AI and Agentic AI in Production · GitHub",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "Each week of the course gets its own folder; start in the week1 folder and pick day1.md"
+      ],
+      "limitations": "Structure inspiration only; no lesson content or code imported.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "a22fceac065285bc01bbcf2ac2ebe63d1d89fdc8a193c1af67d9f4cfac0d4082",
+        "text_sha256": "a401e4e8e9f093fd5f3a73c32182f4b406a7d3918ded990c1c78f94c4e6ebe38",
+        "private_raw_basename": "source-012.raw",
+        "private_text_basename": "source-012.txt"
+      }
+    },
+    {
+      "id": 13,
+      "url": "https://platform.claude.com/docs/llms.txt",
+      "resolved_url": "https://platform.claude.com/llms.txt",
+      "title": "Anthropic Developer Documentation",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-doc-index",
+      "supported_objectives": [
+        "discovery-only"
+      ],
+      "evidence_snippets": [
+        "- [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws.md)"
+      ],
+      "limitations": "Navigation index only, not a substantive learning source.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "f081a6e820641cbb720f137f1df08195c6a79e387c00329c4902c8b24baf29b3",
+        "text_sha256": "f081a6e820641cbb720f137f1df08195c6a79e387c00329c4902c8b24baf29b3",
+        "private_raw_basename": "source-013.raw",
+        "private_text_basename": "source-013.txt"
+      }
+    },
+    {
+      "id": 14,
+      "url": "https://code.claude.com/docs/llms.txt",
+      "resolved_url": "https://code.claude.com/docs/llms.txt",
+      "title": "Claude Code Docs",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-doc-index",
+      "supported_objectives": [
+        "discovery-only"
+      ],
+      "evidence_snippets": [
+        "> Official documentation for Claude Code, Anthropic's agentic coding tool available in the terminal, IDE, desktop app, and browser. Covers installation, configuration, skills, subagents, hooks, MCP, the Agent SDK, and reference material."
+      ],
+      "limitations": "Navigation index only, not a substantive learning source.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "3aec1e0d8a22c3ad5df5b35462b3ed48d4fb0945fd8236b074011811160f7d1f",
+        "text_sha256": "3aec1e0d8a22c3ad5df5b35462b3ed48d4fb0945fd8236b074011811160f7d1f",
+        "private_raw_basename": "source-014.raw",
+        "private_text_basename": "source-014.txt"
+      }
+    },
+    {
+      "id": 15,
+      "url": "https://modelcontextprotocol.io/llms.txt",
+      "resolved_url": "https://modelcontextprotocol.io/llms.txt",
+      "title": "Model Context Protocol",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-doc-index",
+      "supported_objectives": [
+        "discovery-only"
+      ],
+      "evidence_snippets": [
+        "- [Architecture overview](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md)"
+      ],
+      "limitations": "Navigation index only, not a substantive learning source.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "87ccba8222b01edc2e3f052844c75195a517f57366c2643afe01789c0c4f2f40",
+        "text_sha256": "87ccba8222b01edc2e3f052844c75195a517f57366c2643afe01789c0c4f2f40",
+        "private_raw_basename": "source-015.raw",
+        "private_text_basename": "source-015.txt"
+      }
+    },
+    {
+      "id": 16,
+      "url": "https://anthropic.skilljar.com/",
+      "resolved_url": "https://anthropic.skilljar.com/",
+      "title": "Anthropic Courses",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "program/completion"
+      ],
+      "evidence_snippets": [
+        "This course teaches developers to build on the Claude Platform from the ground up, whether you've made a few API calls or have only used Claude through a chat window."
+      ],
+      "limitations": "Public page inspected, not enrolled/login-gated lesson content or account eligibility.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "8e69aacc540fcde44a01557f20ac07daed6f0f538b37068c57e6d80c897e392c",
+        "text_sha256": "818caede9481e2e7eb552edb9805c912e6c89a017cb29e6c20fb757f14e365fc",
+        "private_raw_basename": "source-016.raw",
+        "private_text_basename": "source-016.txt"
+      }
+    },
+    {
+      "id": 17,
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "resolved_url": "https://www.anthropic.com/research/building-effective-agents",
+      "title": "Building effective AI agents \\ Anthropic",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D1.1",
+        "D1.3"
+      ],
+      "evidence_snippets": [
+        "are systems where LLMs and tools are orchestrated through predefined code paths.",
+        "Note: Much of the tooling landscape described in this post has changed since December 2024. For our current approach, see"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "94a6e1162d9bf71bc550c4f203d852df405ce8f78b97823b84dc2994816b414c",
+        "text_sha256": "041b06a5f243c02dd465598a1fcd88022e22664eb589e9af806abf59d2919379",
+        "private_raw_basename": "source-017.raw",
+        "private_text_basename": "source-017.txt"
+      }
+    },
+    {
+      "id": 18,
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "resolved_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "title": "Effective context engineering for AI agents \\ Anthropic",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D6.1",
+        "D6.2"
+      ],
+      "evidence_snippets": [
+        "While some models exhibit more gentle degradation than others, this characteristic emerges across all models. Context, therefore, must be treated as a finite resource with diminishing marginal returns. Like humans, who have"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "0187fb2c3f89c8b70c1ad654ed441b26fa4fce7e5d736d89a086305cea5df6c3",
+        "text_sha256": "f60f763b925fd28f50525088f464beca507fee5f56a6acc98bc6c33407b08ed8",
+        "private_raw_basename": "source-018.raw",
+        "private_text_basename": "source-018.txt"
+      }
+    },
+    {
+      "id": 19,
+      "url": "https://platform.claude.com/docs/en/api/errors.md",
+      "resolved_url": "https://platform.claude.com/docs/en/api/errors.md",
+      "title": "Claude API errors",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.4",
+        "D4.2"
+      ],
+      "evidence_snippets": [
+        "429 - `rate_limit_error`: Your organization has hit a [rate limit](https://platform.claude.com/docs/en/api/rate-limits), reached its usage tier’s monthly spend cap, or reached a spend limit on the Claude Code workspace."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "f90701918e64bd88d227e523e951a86793fc57f1bb3f15ae56a1691fd38bd2e3",
+        "text_sha256": "f90701918e64bd88d227e523e951a86793fc57f1bb3f15ae56a1691fd38bd2e3",
+        "private_raw_basename": "source-019.raw",
+        "private_text_basename": "source-019.txt"
+      },
+      "cited_url_aliases": [
+        "https://platform.claude.com/docs/en/api/errors"
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+      "title": "Streaming messages",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D2.4"
+      ],
+      "evidence_snippets": [
+        "4. A final `message_stop` event.\n\n<Warning>\n  The token counts shown in the `usage` field of the `message_delta` event are *cumulative*.",
+        "A series of content blocks, each of which has a `content_block_start`, any number of `content_block_delta` events, and a `content_block_stop` event."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "bb7a68d8ced46a15cdca4d240f13a5cbdef85610922247072ac733bc6ad91d3c",
+        "text_sha256": "bb7a68d8ced46a15cdca4d240f13a5cbdef85610922247072ac733bc6ad91d3c",
+        "private_raw_basename": "source-020.raw",
+        "private_text_basename": "source-020.txt"
+      }
+    },
+    {
+      "id": 21,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+      "title": "Prompt caching",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D5.3"
+      ],
+      "evidence_snippets": [
+        "Place `cache_control` on the last block whose prefix is identical across the requests you want to share a cache.",
+        "#### When to use multiple breakpoints\n\nYou can define up to 4 cache breakpoints if you want to:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "2ade8f3e7cf2ede51023f206530caf31fba64c15c0da92be55e6796504e3145d",
+        "text_sha256": "2ade8f3e7cf2ede51023f206530caf31fba64c15c0da92be55e6796504e3145d",
+        "private_raw_basename": "source-021.raw",
+        "private_text_basename": "source-021.txt"
+      },
+      "cited_url_aliases": [
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+      "title": "Batch processing",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D5.3"
+      ],
+      "evidence_snippets": [
+        "Batch processing is a powerful approach for handling large volumes of requests efficiently. Instead of processing requests one at a time with immediate responses, batch processing allows you to submit multiple requests together for asynchronous processing. This pattern is particularly useful when:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "a4a2cc62e6cf0b091b9620a7b886a8af446ad2c932a18758a3d0c156376193fd",
+        "text_sha256": "a4a2cc62e6cf0b091b9620a7b886a8af446ad2c932a18758a3d0c156376193fd",
+        "private_raw_basename": "source-022.raw",
+        "private_text_basename": "source-022.txt"
+      }
+    },
+    {
+      "id": 23,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "title": "Structured outputs",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D6.3"
+      ],
+      "evidence_snippets": [
+        "Structured outputs constrain Claude’s responses to follow a specific schema, ensuring valid, parseable output for downstream processing. Structured outputs provide two complementary features:",
+        "### JSON Schema limitations\n\nStructured outputs support standard JSON Schema with some limitations. Both JSON outputs and strict tool use share these limitations."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "480c97f5799fd0549689027e519e3691875f3f43852c85ceb81ae8cc66336c7d",
+        "text_sha256": "480c97f5799fd0549689027e519e3691875f3f43852c85ceb81ae8cc66336c7d",
+        "private_raw_basename": "source-023.raw",
+        "private_text_basename": "source-023.txt"
+      },
+      "cited_url_aliases": [
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+      ]
+    },
+    {
+      "id": 24,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+      "title": "Citations",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D6.4",
+        "D2.1"
+      ],
+      "evidence_snippets": [
+        "Citations cannot be used together with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). If you enable citations on any user-provided document (`document` blocks or `search_result` blocks) and also include the `output_config.format` parameter (or the deprecated `output_format` parameter), the API returns a 400 error.",
+        "Citations and structured outputs are incompatible**\n\n  Citations cannot be used together with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "4f72806f1f2ecdd111e728d5591f93ee86675e641f19a967abce3abe2fe30842",
+        "text_sha256": "4f72806f1f2ecdd111e728d5591f93ee86675e641f19a967abce3abe2fe30842",
+        "private_raw_basename": "source-024.raw",
+        "private_text_basename": "source-024.txt"
+      }
+    },
+    {
+      "id": 25,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md",
+      "title": "Prompt engineering overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D6.2",
+        "D4.1"
+      ],
+      "evidence_snippets": [
+        "1. A clear definition of the success criteria for your use case\n2. Some ways to empirically test against those criteria"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "0dcdf2155778c9ace8ab0f2db4a9515c0a0df9b04ee32f82108cd93a6b42e318",
+        "text_sha256": "0dcdf2155778c9ace8ab0f2db4a9515c0a0df9b04ee32f82108cd93a6b42e318",
+        "private_raw_basename": "source-025.raw",
+        "private_text_basename": "source-025.txt"
+      }
+    },
+    {
+      "id": 26,
+      "url": "https://platform.claude.com/docs/en/agent-sdk/overview.md",
+      "resolved_url": "https://code.claude.com/docs/en/agent-sdk/overview",
+      "title": "Agent SDK overview - Claude Code Docs",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official-alias",
+      "supported_objectives": [
+        "D1.1",
+        "D1.2"
+      ],
+      "evidence_snippets": [
+        "The Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs the agent, what comes built in, and how you reach it. Find the row that matches how you want to build and run yours."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "f10c6c21a36cac8c0b55409978f407f36941997ea1f8eebf6a583703968018e3",
+        "text_sha256": "e547960938a57e78c63ea49b423696f4708d6af61056499d8656699ee2c35e32",
+        "private_raw_basename": "source-026.raw",
+        "private_text_basename": "source-026.txt"
+      }
+    },
+    {
+      "id": 27,
+      "url": "https://platform.claude.com/docs/en/agent-sdk/hooks.md",
+      "resolved_url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+      "title": "Intercept and control agent behavior with hooks - Claude Code Docs",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official-alias",
+      "supported_objectives": [
+        "D1.2",
+        "D7.2"
+      ],
+      "evidence_snippets": [
+        "Hooks are callback functions that run your code in response to agent events, like a tool being called, a session starting, or execution stopping. With hooks, you can:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "a23753b223b5c34179bc623407f4898f4a4fac5e37fbe40c06a78f2453e8f09d",
+        "text_sha256": "071545aabe49eb9402a03030ff55b7abd3876cd4e105eb4fd2456695a665dcbc",
+        "private_raw_basename": "source-027.raw",
+        "private_text_basename": "source-027.txt"
+      }
+    },
+    {
+      "id": 28,
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+      "resolved_url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+      "title": "Claude Managed Agents overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D1.1",
+        "D1.2"
+      ],
+      "evidence_snippets": [
+        "Claude Managed Agents provides the harness and infrastructure for running Claude as an autonomous agent."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "92804ea6467ca3ec7781f38eec266418e155910db9ef3e6fbc21b58d3bf9ea42",
+        "text_sha256": "92804ea6467ca3ec7781f38eec266418e155910db9ef3e6fbc21b58d3bf9ea42",
+        "private_raw_basename": "source-028.raw",
+        "private_text_basename": "source-028.txt"
+      }
+    },
+    {
+      "id": 29,
+      "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+      "resolved_url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+      "title": "Choosing an agent environment",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D1.1"
+      ],
+      "evidence_snippets": [
+        "* **Self-hosted sandbox:** You run the sandbox on your own infrastructure. Claude still runs on Anthropic’s side and determines which tool to call next. A program that you run, called a worker, carries out the agent’s bash and file tool calls on your machines and sends each result back. It can also serve custom tools."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "8b64998ac7f0bf056e36f66466c8264a0c602b9366c8d054afee101c9062f834",
+        "text_sha256": "8b64998ac7f0bf056e36f66466c8264a0c602b9366c8d054afee101c9062f834",
+        "private_raw_basename": "source-029.raw",
+        "private_text_basename": "source-029.txt"
+      }
+    },
+    {
+      "id": 30,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+      "title": "Files API",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D2.4"
+      ],
+      "evidence_snippets": [
+        "The Files API lets you upload and manage files to use with the Claude API without re-uploading content with each request."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "705e66efff4082704a0f54033d3b654446ede8f311d1291c240bbef5f8f492f9",
+        "text_sha256": "705e66efff4082704a0f54033d3b654446ede8f311d1291c240bbef5f8f492f9",
+        "private_raw_basename": "source-030.raw",
+        "private_text_basename": "source-030.txt"
+      }
+    },
+    {
+      "id": 31,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
+      "title": "Vision",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D2.2"
+      ],
+      "evidence_snippets": [
+        "On the API, provide images to Claude as `image` content blocks using one of three source types:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "0c65067253121187c2534336c7e12699534e7a2ff66545046f9f71c36e2bd9c7",
+        "text_sha256": "0c65067253121187c2534336c7e12699534e7a2ff66545046f9f71c36e2bd9c7",
+        "private_raw_basename": "source-031.raw",
+        "private_text_basename": "source-031.txt"
+      }
+    },
+    {
+      "id": 32,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "title": "Stop reasons and fallback",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D2.4",
+        "D1.3"
+      ],
+      "evidence_snippets": [
+        "| [`end_turn`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#end-turn) | Claude completed its response naturally. | Use the response. |"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "e73bc3d6dcb8b8593f3fe4d192d2dd573ab0704df82f66fb7ad3d609acff0f4c",
+        "text_sha256": "e73bc3d6dcb8b8593f3fe4d192d2dd573ab0704df82f66fb7ad3d609acff0f4c",
+        "private_raw_basename": "source-032.raw",
+        "private_text_basename": "source-032.txt"
+      }
+    },
+    {
+      "id": 33,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+      "title": "Token counting",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D5.1",
+        "D5.3"
+      ],
+      "evidence_snippets": [
+        "Token counting lets you determine the number of tokens in a message before you send it to Claude. This helps you make informed decisions about your prompts and usage. With token counting, you can:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "629dc8aa98413558c03c32ec31025055945a1b12c34075c0c217a29f9f773f34",
+        "text_sha256": "629dc8aa98413558c03c32ec31025055945a1b12c34075c0c217a29f9f773f34",
+        "private_raw_basename": "source-033.raw",
+        "private_text_basename": "source-033.txt"
+      }
+    },
+    {
+      "id": 34,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+      "title": "Thinking",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D5.1",
+        "D2.1"
+      ],
+      "evidence_snippets": [
+        "You don’t always see this text, and what you see is never the raw chain of thought: the text in a thinking block is a [summary of Claude’s reasoning](https://platform.claude.com/docs/en/build-with-claude/thinking#summarized-thinking)."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "557640f145c6d78ef18eb897b1057c6c327ca3f4e4a5382a59049f0523c095dc",
+        "text_sha256": "557640f145c6d78ef18eb897b1057c6c327ca3f4e4a5382a59049f0523c095dc",
+        "private_raw_basename": "source-034.raw",
+        "private_text_basename": "source-034.txt"
+      }
+    },
+    {
+      "id": 35,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+      "title": "Effort",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D5.1",
+        "D5.2"
+      ],
+      "evidence_snippets": [
+        "The effort parameter lets you control how many tokens Claude spends when responding to requests. You can trade off between response thoroughness and token efficiency with a single model."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "97b187fef4549c13ccfe79465e9d70bd0f1820c6107a0bb4dabca4521fea1b5a",
+        "text_sha256": "97b187fef4549c13ccfe79465e9d70bd0f1820c6107a0bb4dabca4521fea1b5a",
+        "private_raw_basename": "source-035.raw",
+        "private_text_basename": "source-035.txt"
+      }
+    },
+    {
+      "id": 36,
+      "url": "https://platform.claude.com/docs/en/models/overview.md",
+      "resolved_url": "https://platform.claude.com/docs/en/models/overview.md",
+      "title": "Models overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D5.2"
+      ],
+      "evidence_snippets": [
+        "Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model's page for its full specs and resources."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "c4005cd86b6321bfa11ca7fecd6d969692efd30dacde398894dc6fa5848161ea",
+        "text_sha256": "c4005cd86b6321bfa11ca7fecd6d969692efd30dacde398894dc6fa5848161ea",
+        "private_raw_basename": "source-036.raw",
+        "private_text_basename": "source-036.txt"
+      }
+    },
+    {
+      "id": 37,
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+      "resolved_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+      "title": "Pricing",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D5.3",
+        "D5.2"
+      ],
+      "evidence_snippets": [
+        "This page provides detailed pricing information for Anthropic’s models and features. All prices are in USD."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "07b5df43b34efa361864324ca5366778060bd6eff36bb5540f3eb33ee856d566",
+        "text_sha256": "07b5df43b34efa361864324ca5366778060bd6eff36bb5540f3eb33ee856d566",
+        "private_raw_basename": "source-037.raw",
+        "private_text_basename": "source-037.txt"
+      }
+    },
+    {
+      "id": 38,
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "resolved_url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "title": "Define success criteria and build evaluations",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D4.1",
+        "D4.2"
+      ],
+      "evidence_snippets": [
+        "Building a successful LLM-based application starts with clearly defining your success criteria and then designing evaluations to measure performance against them. This cycle is central to prompt engineering.",
+        "description: Define measurable success criteria for your LLM application and build evaluations to test it, from exact match checks to LLM-based grading."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "2aea015e239606d595f4e02a942f95dc4187e3a9eec9f4150bf45fe040235f0a",
+        "text_sha256": "2aea015e239606d595f4e02a942f95dc4187e3a9eec9f4150bf45fe040235f0a",
+        "private_raw_basename": "source-038.raw",
+        "private_text_basename": "source-038.txt"
+      }
+    },
+    {
+      "id": 39,
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+      "resolved_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+      "title": "Mitigate jailbreaks and prompt injections",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D7.1",
+        "D7.2"
+      ],
+      "evidence_snippets": [
+        "* **Limit Claude’s access to sensitive data and actions.** Apply the principle of least privilege so that a successful injection can do minimal damage: don’t give Claude access to secrets it doesn’t need, run tools in sandboxed environments, and scope permissions as narrowly as possible."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "6cc36ea7cd1429c61fae7b5fc922ef2b0a5da82f1ce631f04b806c7c4c6e596e",
+        "text_sha256": "6cc36ea7cd1429c61fae7b5fc922ef2b0a5da82f1ce631f04b806c7c4c6e596e",
+        "private_raw_basename": "source-039.raw",
+        "private_text_basename": "source-039.txt"
+      },
+      "cited_url_aliases": [
+        "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
+      ]
+    },
+    {
+      "id": 40,
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+      "resolved_url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+      "title": "Developer API keys",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D7.3"
+      ],
+      "evidence_snippets": [
+        "A Developer API key is a secret that you create in the Claude Console and send with each request. Keys suit tools that need one and servers where no [identity provider](https://platform.claude.com/docs/en/manage-claude/authentication#workload-identity-federation) is available.",
+        "**Is this the key you need?** A Developer API key calls Claude, and an [Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys) manages an organization. To compare them, see the [two kinds of API key](https://platform.claude.com/docs/en/manage-claude/authentication#api-keys)."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "30d7ce45e0d894f03131f5c1c0063aa8ba3e12c303f81622c76ccbfb8a4046f5",
+        "text_sha256": "30d7ce45e0d894f03131f5c1c0063aa8ba3e12c303f81622c76ccbfb8a4046f5",
+        "private_raw_basename": "source-040.raw",
+        "private_text_basename": "source-040.txt"
+      }
+    },
+    {
+      "id": 41,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/compaction.md",
+      "title": "Compaction overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D6.1"
+      ],
+      "evidence_snippets": [
+        "Compaction replaces the older turns of a conversation with a summary that Claude writes on the server, so you need no summarization code of your own. It keeps a long conversation or agent task inside the context window, and it keeps the active context small, because response quality degrades as a conversation grows."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "d39e32abdef2a8e3faa8f63c648a9ac4007e203ff9e0cc3d30581ddbe9c57a40",
+        "text_sha256": "d39e32abdef2a8e3faa8f63c648a9ac4007e203ff9e0cc3d30581ddbe9c57a40",
+        "private_raw_basename": "source-041.raw",
+        "private_text_basename": "source-041.txt"
+      }
+    },
+    {
+      "id": 42,
+      "url": "https://github.com/decolua/9router",
+      "resolved_url": "https://github.com/decolua/9router",
+      "title": "GitHub - decolua/9router: Unlimited FREE AI coding. Connect Claude Code, Codex, Cursor, Cline, Copilot, Antigravity to FREE Claude/GPT/Gemini via 40+ providers. Auto-fallback, RTK -40% tokens, never hit limits. · GitHub",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-gateway-repository",
+      "supported_objectives": [
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "│  • Format translation (OpenAI ↔ Claude)     │\n│  • Quota tracking                           │"
+      ],
+      "limitations": "Compatibility assertions are maintainer documentation, not independent runtime verification; selected upstream/model not probed.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "d7e9365b6989a78c6c5f4c3b00f10aa2a788d19bad4a9efd401c3af47f79fe7c",
+        "text_sha256": "332de9da4085a88d577a96e39eb2769917ed2cb76c97da2b22188af7159b3cdd",
+        "private_raw_basename": "source-042.raw",
+        "private_text_basename": "source-042.txt"
+      }
+    },
+    {
+      "id": 43,
+      "url": "https://code.claude.com/docs/en/overview.md",
+      "resolved_url": "https://code.claude.com/docs/en/overview.md",
+      "title": "Overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.1",
+        "D2.2"
+      ],
+      "evidence_snippets": [
+        "> Claude Code is an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools. Available in your terminal, IDE, desktop app, and browser."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "c7a21c8546eabeca62c8650a6029aaaed7e60b749bdb9ce408a9898f5269ce2c",
+        "text_sha256": "c7a21c8546eabeca62c8650a6029aaaed7e60b749bdb9ce408a9898f5269ce2c",
+        "private_raw_basename": "source-043.raw",
+        "private_text_basename": "source-043.txt"
+      }
+    },
+    {
+      "id": 44,
+      "url": "https://code.claude.com/docs/en/settings.md",
+      "resolved_url": "https://code.claude.com/docs/en/settings.md",
+      "title": "Settings files and precedence",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.3",
+        "D3.1"
+      ],
+      "evidence_snippets": [
+        "Claude Code reads settings from four files, and an organization can also deliver managed settings from the claude.ai console. Each source has a scope: the set of people and projects a setting saved in it applies to, whether that's only you, everyone in a project, or everyone in your organization."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "9926b88d6dad03c37a82546981d83e35bc64f49ed6a650b6f7dbd098d410a527",
+        "text_sha256": "9926b88d6dad03c37a82546981d83e35bc64f49ed6a650b6f7dbd098d410a527",
+        "private_raw_basename": "source-044.raw",
+        "private_text_basename": "source-044.txt"
+      }
+    },
+    {
+      "id": 45,
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "resolved_url": "https://code.claude.com/docs/en/memory.md",
+      "title": "How Claude remembers your project",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.1",
+        "D6.1"
+      ],
+      "evidence_snippets": [
+        "Each Claude Code session begins with a fresh context window. CLAUDE.md files and auto memory carry knowledge across sessions:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "94d4ed02f1998e6e0b63e707e37b488cf58d93ac07eae448e1e5a0b6a638b4c4",
+        "text_sha256": "94d4ed02f1998e6e0b63e707e37b488cf58d93ac07eae448e1e5a0b6a638b4c4",
+        "private_raw_basename": "source-045.raw",
+        "private_text_basename": "source-045.txt"
+      }
+    },
+    {
+      "id": 46,
+      "url": "https://code.claude.com/docs/en/permissions.md",
+      "resolved_url": "https://code.claude.com/docs/en/permissions.md",
+      "title": "Configure permissions",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.1",
+        "D7.2"
+      ],
+      "evidence_snippets": [
+        "Claude Code supports fine-grained permissions so that you can specify exactly what the agent is allowed to do and what it can't. You can check permission settings into version control to share them with every developer in your organization, and each developer can customize their own."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "78c17f32b6e4726317da0280a2add7af98669091bdf7856adfe4fdc6fc90ff6f",
+        "text_sha256": "78c17f32b6e4726317da0280a2add7af98669091bdf7856adfe4fdc6fc90ff6f",
+        "private_raw_basename": "source-046.raw",
+        "private_text_basename": "source-046.txt"
+      }
+    },
+    {
+      "id": 47,
+      "url": "https://code.claude.com/docs/en/hooks.md",
+      "resolved_url": "https://code.claude.com/docs/en/hooks.md",
+      "title": "Hooks reference",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.2",
+        "D7.2"
+      ],
+      "evidence_snippets": [
+        "Hooks are user-defined shell commands, HTTP endpoints, MCP tool calls, LLM prompts, or subagents that execute automatically at specific points in Claude Code's lifecycle.",
+        "> Reference for Claude Code hook events, configuration schema, JSON input/output formats, exit codes, async hooks, HTTP hooks, prompt hooks, and MCP tool hooks."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "5ea319c1f0e79b08db031ba69e629720125d5378a7c318d855015633b4b76ca0",
+        "text_sha256": "5ea319c1f0e79b08db031ba69e629720125d5378a7c318d855015633b4b76ca0",
+        "private_raw_basename": "source-047.raw",
+        "private_text_basename": "source-047.txt"
+      }
+    },
+    {
+      "id": 48,
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "resolved_url": "https://code.claude.com/docs/en/skills.md",
+      "title": "Extend Claude with skills",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.2",
+        "D8.3"
+      ],
+      "evidence_snippets": [
+        "Skills extend what Claude can do. Create a `SKILL.md` file with instructions, and Claude adds it to its toolkit. Claude uses skills when relevant, or you can invoke one directly with `/skill-name`."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "3e6f064ad891ae44ab84197460861edc74ca3cfa052682bc621179661b10bf9a",
+        "text_sha256": "3e6f064ad891ae44ab84197460861edc74ca3cfa052682bc621179661b10bf9a",
+        "private_raw_basename": "source-048.raw",
+        "private_text_basename": "source-048.txt"
+      }
+    },
+    {
+      "id": 49,
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "resolved_url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.2",
+        "D6.1",
+        "D1.3"
+      ],
+      "evidence_snippets": [
+        "Each subagent runs in its own context window with a custom system prompt, specific tool access, and independent permissions."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "61643ff25371c2fc37c8445a34226e2b4a47cbb3065b5496f61c6752ba7a60ca",
+        "text_sha256": "61643ff25371c2fc37c8445a34226e2b4a47cbb3065b5496f61c6752ba7a60ca",
+        "private_raw_basename": "source-049.raw",
+        "private_text_basename": "source-049.txt"
+      }
+    },
+    {
+      "id": 50,
+      "url": "https://code.claude.com/docs/en/plugins/overview.md",
+      "resolved_url": "https://code.claude.com/docs/en/plugins/overview.md",
+      "title": "Plugins overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.2",
+        "D8.3"
+      ],
+      "evidence_snippets": [
+        "A Claude Code plugin is a directory of skills, agents, hooks, MCP servers, or other components that Claude Code installs and loads as one unit. Most plugins come from a marketplace, which is a catalog that lists plugins and where to fetch each one. You can also load a plugin from a folder someone gives you, or [build your own](https://code.claude.com/docs/en/plugins/create.md)."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "36825b056a315733a83b41da39b12c331cfe23f2f0bcd91ed1457ec5b0f8f9b1",
+        "text_sha256": "36825b056a315733a83b41da39b12c331cfe23f2f0bcd91ed1457ec5b0f8f9b1",
+        "private_raw_basename": "source-050.raw",
+        "private_text_basename": "source-050.txt"
+      }
+    },
+    {
+      "id": 51,
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "resolved_url": "https://code.claude.com/docs/en/headless.md",
+      "title": "Run Claude Code programmatically",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.1",
+        "D2.3"
+      ],
+      "evidence_snippets": [
+        "To run Claude Code in non-interactive mode, pass `-p` with your prompt and the [CLI options](https://code.claude.com/docs/en/cli-reference.md) you need:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "8c65fc9a7ef5a4436a90967e9dee9d0294d2f68dd491779f6f7f107146a08032",
+        "text_sha256": "8c65fc9a7ef5a4436a90967e9dee9d0294d2f68dd491779f6f7f107146a08032",
+        "private_raw_basename": "source-051.raw",
+        "private_text_basename": "source-051.txt"
+      }
+    },
+    {
+      "id": 52,
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "resolved_url": "https://code.claude.com/docs/en/features-overview.md",
+      "title": "Extend Claude Code",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D3.2",
+        "D8.3"
+      ],
+      "evidence_snippets": [
+        "> Understand when to use CLAUDE.md, Skills, subagents, hooks, MCP, and plugins."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "d7608d5adefaf75bc4c6479a18d883bb45d4aafb68b6a320f565ef0dfb8d7346",
+        "text_sha256": "d7608d5adefaf75bc4c6479a18d883bb45d4aafb68b6a320f565ef0dfb8d7346",
+        "private_raw_basename": "source-052.raw",
+        "private_text_basename": "source-052.txt"
+      }
+    },
+    {
+      "id": 53,
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md",
+      "resolved_url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md",
+      "title": "Architecture overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D8.2",
+        "D8.3"
+      ],
+      "evidence_snippets": [
+        "MCP follows a client-server architecture where an MCP host — an AI application like [Claude Code](https://www.anthropic.com/claude-code) or [Claude Desktop](https://www.claude.ai/download) — establishes connections to one or more MCP servers. The MCP host accomplishes this by creating one MCP client for each MCP server. Each MCP client maintains a dedicated connection with its corresponding MCP server.",
+        "* **Resources**: Data sources that provide contextual information to AI applications (e.g., file contents, database records, API responses)",
+        "* **Prompts**: Reusable templates that help structure interactions with language models (e.g., system prompts, few-shot examples)"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "61f78a1b4ffaefecf0e470700353fc0ceb0aa1f2f3cfb71bb0029592a0fc87e3",
+        "text_sha256": "61f78a1b4ffaefecf0e470700353fc0ceb0aa1f2f3cfb71bb0029592a0fc87e3",
+        "private_raw_basename": "source-053.raw",
+        "private_text_basename": "source-053.txt"
+      }
+    },
+    {
+      "id": 54,
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server.md",
+      "resolved_url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server.md",
+      "title": "Build an MCP server",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D8.2"
+      ],
+      "evidence_snippets": [
+        "We'll build a server that exposes two tools: `get_alerts` and `get_forecast`. Then we'll connect the server to an MCP host (in this case, Claude for Desktop):"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "356b77e89a73c8ffb91e919d1ee446bd924947d01aa56c65d116fffbf070e174",
+        "text_sha256": "356b77e89a73c8ffb91e919d1ee446bd924947d01aa56c65d116fffbf070e174",
+        "private_raw_basename": "source-054.raw",
+        "private_text_basename": "source-054.txt"
+      }
+    },
+    {
+      "id": 55,
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md",
+      "resolved_url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md",
+      "title": "Overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D8.2"
+      ],
+      "evidence_snippets": [
+        "Protocol semantics are identical on every transport. A transport is a\n**binding**: it defines how messages are framed and delivered, how request\nmetadata is carried, and how cancellation and termination are signaled. It\ndoes not define what the messages mean: the\n[message patterns](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns.md) are part of the core\nprotocol and are the same on every binding. The binding pages specify the\nstandard transports:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "128f18978b8a3f16bbde6e62bbaf2071e14441409d8dcf9944d434bba1cd4920",
+        "text_sha256": "128f18978b8a3f16bbde6e62bbaf2071e14441409d8dcf9944d434bba1cd4920",
+        "private_raw_basename": "source-055.raw",
+        "private_text_basename": "source-055.txt"
+      }
+    },
+    {
+      "id": 56,
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/index.md",
+      "resolved_url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/index.md",
+      "title": "Authorization",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D8.2",
+        "D7.3"
+      ],
+      "evidence_snippets": [
+        "owners. This specification defines the authorization flow for HTTP-based transports.",
+        "* Implementations using an STDIO transport **SHOULD NOT** follow this specification, and"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "aaa76e15c4955b3836db7739d6d3176439194a44fe2c36bbacbcb78c3ce2033e",
+        "text_sha256": "aaa76e15c4955b3836db7739d6d3176439194a44fe2c36bbacbcb78c3ce2033e",
+        "private_raw_basename": "source-056.raw",
+        "private_text_basename": "source-056.txt"
+      }
+    },
+    {
+      "id": 57,
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices.md",
+      "resolved_url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices.md",
+      "title": "Security Best Practices",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D8.2",
+        "D7.1",
+        "D7.3"
+      ],
+      "evidence_snippets": [
+        "Token passthrough is explicitly forbidden in the\n[authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization.md)"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "65dfe1b8774e47cb461fa706998a08aa8ae17b1baed5035f9e3be0489bc9c6e7",
+        "text_sha256": "65dfe1b8774e47cb461fa706998a08aa8ae17b1baed5035f9e3be0489bc9c6e7",
+        "private_raw_basename": "source-057.raw",
+        "private_text_basename": "source-057.txt"
+      }
+    },
+    {
+      "id": 58,
+      "url": "https://docs.vultr.com/public/doc-assets/pdfs/collection_item/products-serverless-inference-management.pdf",
+      "resolved_url": "https://docs.vultr.com/public/doc-assets/pdfs/collection_item/products-serverless-inference-management.pdf",
+      "title": "Vultr Serverless Inference — Management (historical product PDF)",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-provider-documentation",
+      "supported_objectives": [
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "$ curl \"https://api.vultrinference.com/v1/chat/completions\" \\\n-X POST \\",
+        "Tool calling is currently supported only on the kimi-k2-instruct model."
+      ],
+      "limitations": "Historical PDF marked © Vultr 2025; does not establish current model inventory or native Anthropic semantics.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "d788f22af23e6434f1f76a6b10afdd35c011c4ba434dee7b0eacad32deb6bea6",
+        "text_sha256": "002292ae0984b446a5200cc253046a6ea40aa4bde85be8553593dd4483a0f8a4",
+        "private_raw_basename": "source-058.pdf",
+        "private_text_basename": "source-058.txt"
+      }
+    },
+    {
+      "id": 59,
+      "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+      "resolved_url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+      "title": "Claude Certified Developer - Foundations Prep Course",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "program/preparation"
+      ],
+      "evidence_snippets": [
+        "Learn to build production-grade applications, agents, and workflows on Claude, and to make engineering decisions that determine whether code holds up when real users are depending on it."
+      ],
+      "limitations": "Public page inspected, not enrolled/login-gated lesson content or account eligibility.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "9a7d031112c9bdb9d6aca11d048d88d70a8b88fd3eaad9644ecb1eb16fa0eb51",
+        "text_sha256": "c13fc7d4722a6a12a457231b62ec4467511683dce1663465aabdc41152ee70f1",
+        "private_raw_basename": "source-059.raw",
+        "private_text_basename": "source-059.txt"
+      }
+    },
+    {
+      "id": 60,
+      "url": "https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses",
+      "resolved_url": "https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses",
+      "title": "Claude Certification Exam Prep Courses",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "program/preparation"
+      ],
+      "evidence_snippets": [
+        "Claude Certified Developer - Foundations Prep Course\nLearn to build production-grade applications, agents, and workflows on Claude, and to make engineering decisions that determine whether code holds up when real users are depending on it."
+      ],
+      "limitations": "Public page inspected, not enrolled/login-gated lesson content or account eligibility.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "2e08a813bab3de74ae9bf2e1ee5dc23d95df72a7d0de223bd3c58ed2350d108b",
+        "text_sha256": "a08ba25b00d4e60cbd5ad857bd7c2346fb2f4e0e6dcad488f8de768ce0189cb7",
+        "private_raw_basename": "source-060.raw",
+        "private_text_basename": "source-060.txt"
+      }
+    },
+    {
+      "id": 61,
+      "url": "https://anthropic-partners.skilljar.com/page/certification-eligibility",
+      "resolved_url": "https://anthropic-partners.skilljar.com/page/certification-eligibility",
+      "title": "Who can take a Claude certification exam",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "program/eligibility",
+        "program/completion"
+      ],
+      "evidence_snippets": [
+        "These are two different things, and the names are close enough that people mix them up. A Claude Academy certificate of completion records that you finished a course and passed its quiz. A Claude certification is a proctored exam delivered by Pearson VUE. It’s scored from 100 to 1,000, with 720 to pass, and passing earns a Credly badge you can share and a credential that’s valid for 12 months.",
+        "Claude certification exams are open to people who work at organizations in the Claude Partner Network."
+      ],
+      "limitations": "Some catalog/policy landing-page text is older than the Nov/Dec guide; reconcile conflicts against effective-dated guide and FAQ.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "8fc73a5a1ddc441a03081d3146af0c90838dd228788ec433fced7e0ffe00f7f1",
+        "text_sha256": "7968ab08c394b1eda81bc2d29f1f39c67b142dd9de76cd2f5fff2caf8948ee21",
+        "private_raw_basename": "source-061.raw",
+        "private_text_basename": "source-061.txt"
+      }
+    },
+    {
+      "id": 62,
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "title": "Using the Messages API",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D2.2"
+      ],
+      "evidence_snippets": [
+        "By default, the Messages API is stateless, so you send the full conversation history with each request. To continue a conversation, add the response’s `content` to `messages` as an `assistant` message. Keep it unchanged. It can hold `thinking` and `tool_use` blocks, and during tool use, those blocks must go back as they came. Then, add the next `user` message."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "a2d429b9a509f96ef7cee69169b88c61edb42e12ed617088dcc187195d9945df",
+        "text_sha256": "a2d429b9a509f96ef7cee69169b88c61edb42e12ed617088dcc187195d9945df",
+        "private_raw_basename": "source-062.raw",
+        "private_text_basename": "source-062.txt"
+      }
+    },
+    {
+      "id": 63,
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md",
+      "resolved_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "title": "Define tools",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D8.1",
+        "D2.1"
+      ],
+      "evidence_snippets": [
+        "Client tools are specified in the `tools` top-level parameter of the API request."
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "1c2c0cbf1b974fd6caf07df6e563fe57da5ef97d77bc66b3118d5e697081f4cb",
+        "text_sha256": "1c2c0cbf1b974fd6caf07df6e563fe57da5ef97d77bc66b3118d5e697081f4cb",
+        "private_raw_basename": "source-063.raw",
+        "private_text_basename": "source-063.txt"
+      }
+    },
+    {
+      "id": 64,
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+      "resolved_url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+      "title": "Agent SDK overview",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D1.1",
+        "D1.2"
+      ],
+      "evidence_snippets": [
+        "The Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs the agent, what comes built in, and how you reach it. Find the row that matches how you want to build and run yours.",
+        "| Embed Claude Code's agent in your own Python or TypeScript application, in a process you operate | **Agent SDK** | A library that runs the Claude Code binary, with Claude Code's [capabilities](#capabilities), such as built-in tools, permissions, sessions, and hooks. |"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "6bf994e5897cbf228f19e17b177036fe23cdbd02b790944f72a090f07e80258d",
+        "text_sha256": "6bf994e5897cbf228f19e17b177036fe23cdbd02b790944f72a090f07e80258d",
+        "private_raw_basename": "source-064.raw",
+        "private_text_basename": "source-064.txt"
+      }
+    },
+    {
+      "id": 65,
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "resolved_url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "title": "Intercept and control agent behavior with hooks",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D1.2",
+        "D7.2"
+      ],
+      "evidence_snippets": [
+        "Hooks are callback functions that run your code in response to agent events, like a tool being called, a session starting, or execution stopping. With hooks, you can:"
+      ],
+      "limitations": "Documentation snapshot, not live execution; models, options and availability can change.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "3bb9e043eee8ceabc27331e3f45b0f23ed556fe1f9ec87671e5955660d2824bd",
+        "text_sha256": "3bb9e043eee8ceabc27331e3f45b0f23ed556fe1f9ec87671e5955660d2824bd",
+        "private_raw_basename": "source-065.raw",
+        "private_text_basename": "source-065.txt"
+      }
+    },
+    {
+      "id": 66,
+      "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/README.md",
+      "title": "Ed Donner llm_engineering — README",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "The projects build on each other so you develop deeper and deeper expertise each week.",
+        "Follow the setup instructions above"
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "e1390dee6a837cf6f40128e27731d258d08d63e72c2d28d39d77e5f348f3ad42",
+        "text_sha256": "e1390dee6a837cf6f40128e27731d258d08d63e72c2d28d39d77e5f348f3ad42",
+        "private_raw_basename": "source-066.raw",
+        "private_text_basename": "source-066.txt"
+      }
+    },
+    {
+      "id": 67,
+      "url": "https://raw.githubusercontent.com/ed-donner/agents/main/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/ed-donner/agents/main/README.md",
+      "title": "Ed Donner agents — README",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "### 6 week journey to code and deploy AI Agents with OpenAI Agents SDK, CrewAI, LangGraph, Google ADK, Pydantic AI and MCP"
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "ced1d5f23638368093f0ca36585120b039e4a9e2652a5b398b0591d324e308cc",
+        "text_sha256": "ced1d5f23638368093f0ca36585120b039e4a9e2652a5b398b0591d324e308cc",
+        "private_raw_basename": "source-067.raw",
+        "private_text_basename": "source-067.txt"
+      }
+    },
+    {
+      "id": 68,
+      "url": "https://api.github.com/repos/ed-donner/llm_engineering/git/trees/main?recursive=1",
+      "resolved_url": "https://api.github.com/repos/ed-donner/llm_engineering/git/trees/main?recursive=1",
+      "title": "Ed Donner llm_engineering — recursive public tree",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "\"path\": \"week1\",\n      \"mode\": \"040000\"",
+        "\"path\": \"week8\",\n      \"mode\": \"040000\"",
+        "\"path\": \"guides\",\n      \"mode\": \"040000\""
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "d7d8d0ac9578a07275ff2d15b57eeb5180365fb50b99d4a3a3d19d78c1d5afcd",
+        "text_sha256": "e6a6cb966973a6acf80c7bcc29228c84b3a0077b86ffe898731ff3969c2b3026",
+        "private_raw_basename": "source-068.raw",
+        "private_text_basename": "source-068.txt"
+      },
+      "retrieved_tree_sha": "12c821c7f9efe2320472a89da7043af64ac6363a"
+    },
+    {
+      "id": 69,
+      "url": "https://api.github.com/repos/ed-donner/agents/git/trees/main?recursive=1",
+      "resolved_url": "https://api.github.com/repos/ed-donner/agents/git/trees/main?recursive=1",
+      "title": "Ed Donner agents — recursive public tree",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "\"path\": \"1_foundations\",\n      \"mode\": \"040000\"",
+        "\"path\": \"6_mcp\",\n      \"mode\": \"040000\""
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "ff92ca5f4a9e6eb46d2af7ad70da4817da31eba33a69afa23b0d4b26cb1bf0e5",
+        "text_sha256": "77e91d6ccb06c0363f4f100734bbfcb42ad3dc5a0eca1b3896cc292e61571c23",
+        "private_raw_basename": "source-069.raw",
+        "private_text_basename": "source-069.txt"
+      },
+      "retrieved_tree_sha": "7f5dbf30662f20919fcb43523b30794339e332b8"
+    },
+    {
+      "id": 70,
+      "url": "https://raw.githubusercontent.com/decolua/9router/master/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/README.md",
+      "title": "9router — README (moving master snapshot)",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-gateway-repository",
+      "supported_objectives": [
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "Format translation (OpenAI ↔ Claude)"
+      ],
+      "limitations": "Static code/test inspection only, not gateway execution or a deployed version. Mutable master snapshot; no guarantee for other paths, upstreams or future revisions.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "054c43a1a757f99e67024f720b0e3fe5cf0b28f46571cb58bd13c3ba650439b5",
+        "text_sha256": "054c43a1a757f99e67024f720b0e3fe5cf0b28f46571cb58bd13c3ba650439b5",
+        "private_raw_basename": "source-070.raw",
+        "private_text_basename": "source-070.txt"
+      }
+    },
+    {
+      "id": 71,
+      "url": "https://docs.vultr.com/how-to-use-vultr-serverless-inference-in-python",
+      "resolved_url": "https://docs.vultr.com/how-to-use-vultr-serverless-inference-in-python",
+      "title": "Vultr — Python inference tutorial (historical)",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-provider-documentation",
+      "supported_objectives": [
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "This guide demonstrates step-by-step process to start using Vultr Serverless Inference in Python.",
+        "Inference via OpenAI SDK"
+      ],
+      "limitations": "Historical tutorial published March 18, 2024; use current SDK/API reference for route inventory. Its sample code was not executed.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "89f44e1b5cccbb9f03a53dcd42acd7c413bed63555c210174b1a9f5a4720f10e",
+        "text_sha256": "765ac3c8fd4d3f298a182b764c8f84dba7d5372c22221f0a261e2dddc5bf8eae",
+        "private_raw_basename": "source-071.raw",
+        "private_text_basename": "source-071.txt"
+      }
+    },
+    {
+      "id": 72,
+      "url": "https://platform.claude.com/docs/en/api/openai-sdk",
+      "resolved_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk",
+      "title": "Anthropic — OpenAI SDK compatibility",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-official",
+      "supported_objectives": [
+        "D2.1",
+        "D2.2",
+        "D6.3",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "Anthropic provides a compatibility layer that lets you use the OpenAI SDK to test the Claude API.",
+        "This compatibility layer is primarily intended to test and compare model capabilities",
+        "The\nstrict\nparameter for function calling is ignored, which means the tool use JSON is not guaranteed to follow the supplied schema. For guaranteed schema conformance, use the native\nClaude API with structured outputs\n.",
+        "Prompt caching is not supported, but it is supported in the\nAnthropic SDKs\n.",
+        "System/developer messages are hoisted and concatenated into the top-level\nsystem\nfield, wherever they appear in the conversation. To add system instructions partway through a conversation, use\nmid-conversation system messages\nin the native Claude API.",
+        "Most unsupported fields are silently ignored rather than producing errors. These are all documented in the following sections."
+      ],
+      "limitations": "Public documentation snapshot, not a live inference test or account entitlement. Protocol compatibility does not establish native Claude model identity or feature parity.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "dffb707f287ee2beae935d0f9eb7a501f09e4393c45de2861f0ae51999fe63e6",
+        "text_sha256": "ba8bc810637a084bebb123b124d7ee6b60b9943346d07daee08136adfb126511",
+        "private_raw_basename": "source-072.raw",
+        "private_text_basename": "source-072.txt"
+      }
+    },
+    {
+      "id": 73,
+      "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/setup/SETUP-new.md",
+      "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/setup/SETUP-new.md",
+      "title": "Ed Donner llm_engineering — cross-platform setup guide",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "## Setup instructions for PC, Mac and Linux"
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "0f7e4ef38612895b117b5dad429b338b1fcb0db0e290cbb2cf8c47f9325c1475",
+        "text_sha256": "0f7e4ef38612895b117b5dad429b338b1fcb0db0e290cbb2cf8c47f9325c1475",
+        "private_raw_basename": "source-073.raw",
+        "private_text_basename": "source-073.txt"
+      }
+    },
+    {
+      "id": 74,
+      "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week1/week1%20EXERCISE.ipynb",
+      "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week1/week1%20EXERCISE.ipynb",
+      "title": "Ed Donner llm_engineering — Week 1 exercise notebook",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "To demonstrate your familiarity with OpenAI API, and also Ollama, build a tool that takes a technical question,  \nand responds with an explanation."
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "99db4d75bfc2be835baa9d513e2889e30bbde9789684f0056273f24a5d765593",
+        "text_sha256": "af518978b048cb97ca0dbe22ef16a241061c226da83cb857c6abe407d9e247e8",
+        "private_raw_basename": "source-074.raw",
+        "private_text_basename": "source-074.txt"
+      }
+    },
+    {
+      "id": 75,
+      "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week5/day1.ipynb",
+      "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week5/day1.ipynb",
+      "title": "Ed Donner llm_engineering — Week 5 Day 1 notebook",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "This first implementation will use a simplistic, brute-force type of RAG..",
+        "## Now we will bring this up in Gradio using the Chat interface -"
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "1407563853098e12056563e9f40d60fe33ae0de47ebabfbed60a764790a9daab",
+        "text_sha256": "92d017e295959d467ffbe3818898118d4750248a20af99cbf688e63d7fee6f7a",
+        "private_raw_basename": "source-075.raw",
+        "private_text_basename": "source-075.txt"
+      }
+    },
+    {
+      "id": 76,
+      "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week8/day1.ipynb",
+      "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week8/day1.ipynb",
+      "title": "Ed Donner llm_engineering — Week 8 Day 1 notebook",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "Day 1: Modal.com and SpecialistAgent  \nDay 2: RAG, FrontierAgent, Ensemble Agent  \nDay 3: ScannerAgent, MessengerAgent  \nDay 4: AutonomousPlannerAgent and DealAgentFramework  \nDay 5: The Price Is Right Finale"
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "1c5d0b7062b73865067e60c11ccc19f14d6e0c7ab8f995e1157108f5f3e327a2",
+        "text_sha256": "03ec44d9d903aaefdc3ffbe749c09b51eee124a9c6ad4796a132191dffbc38c3",
+        "private_raw_basename": "source-076.raw",
+        "private_text_basename": "source-076.txt"
+      }
+    },
+    {
+      "id": 77,
+      "url": "https://raw.githubusercontent.com/ed-donner/agents/main/1_foundations/1_lab1.ipynb",
+      "resolved_url": "https://raw.githubusercontent.com/ed-donner/agents/main/1_foundations/1_lab1.ipynb",
+      "title": "Ed Donner agents — first foundations lab notebook",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "Consider this like an interactive book that accompanies the lectures."
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "63ef475323aab7325ca309713849c4d0c44ab88f93272bb7e846ef60d26505d9",
+        "text_sha256": "a67a640c51647b30bf59fb74db72ce6ab5e816bc949e891a7b638458788d02cf",
+        "private_raw_basename": "source-077.raw",
+        "private_text_basename": "source-077.txt"
+      }
+    },
+    {
+      "id": 78,
+      "url": "https://raw.githubusercontent.com/ed-donner/agents/main/6_mcp/1_lab1.ipynb",
+      "resolved_url": "https://raw.githubusercontent.com/ed-donner/agents/main/6_mcp/1_lab1.ipynb",
+      "title": "Ed Donner agents — first MCP lab notebook",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-structure-example",
+      "supported_objectives": [
+        "pedagogy-only"
+      ],
+      "evidence_snippets": [
+        "MCP lets an agent use tools that someone else wrote and runs as a separate program.",
+        "### A quick note for Windows"
+      ],
+      "limitations": "Static public organization/content inspection only; no code was run or copied into course implementation. Mutable branch snapshot, not a course-quality benchmark.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "e008bc226d320a6ac35c02db6a23c8737ea24dffba7be30487cf5885e562b0ac",
+        "text_sha256": "c05d9983cbde4d8633d5a24f21b5403a97e3489ceaa2567a9d148ba6ac72bdfa",
+        "private_raw_basename": "source-078.raw",
+        "private_text_basename": "source-078.txt"
+      }
+    },
+    {
+      "id": 79,
+      "url": "https://raw.githubusercontent.com/decolua/9router/master/src/app/api/v1/messages/route.js",
+      "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/src/app/api/v1/messages/route.js",
+      "title": "9router — Messages API route (moving master snapshot)",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-gateway-source",
+      "supported_objectives": [
+        "D2.1",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        " * POST /v1/messages - Claude format (auto convert via handleChat)",
+        "  return await handleChat(request);"
+      ],
+      "limitations": "Static code/test inspection only, not gateway execution or a deployed version. Mutable master snapshot; no guarantee for other paths, upstreams or future revisions.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "e2c345c56bf9869222d2ba8fd41e2de72cb405e24966869568ec498a79e16d74",
+        "text_sha256": "e2c345c56bf9869222d2ba8fd41e2de72cb405e24966869568ec498a79e16d74",
+        "private_raw_basename": "source-079.raw",
+        "private_text_basename": "source-079.txt"
+      }
+    },
+    {
+      "id": 80,
+      "url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/openai-to-claude.js",
+      "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/openai-to-claude.js",
+      "title": "9router — OpenAI-to-Claude converter (moving master snapshot)",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-gateway-source",
+      "supported_objectives": [
+        "D2.1",
+        "D6.3",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "  // Handle response_format for JSON mode\n  if (body.response_format) {\n    const responseFormat = body.response_format;\n    if (responseFormat.type === \"json_schema\" && responseFormat.json_schema?.schema) {\n      const schemaJson = JSON.stringify(responseFormat.json_schema.schema, null, 2);\n      systemParts.push(`You must respond with valid JSON that strictly follows this JSON schema:\n\\`\\`\\`json\n${schemaJson}\n\\`\\`\\`\nRespond ONLY with the JSON object, no other text.`);\n    } else if (responseFormat.type === \"json_object\") {\n      systemParts.push(\"You must respond with valid JSON. Respond ONLY with a JSON object, no other text.\");\n    }\n  }"
+      ],
+      "limitations": "Static code/test inspection only, not gateway execution or a deployed version. Mutable master snapshot; no guarantee for other paths, upstreams or future revisions.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+        "text_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+        "private_raw_basename": "source-080.raw",
+        "private_text_basename": "source-080.txt"
+      },
+      "claim_binding": {
+        "claim_id": "9router-schema-prompt-conversion",
+        "scope": "OpenAI-to-Claude request conversion branch only; static inspection",
+        "code_lines": [
+          121,
+          134
+        ],
+        "code_excerpt_sha256": "4fb17b49646cc3cae6f8437febdc68a03a9ddb6890c502bcae25158b513c70d9",
+        "raw_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+        "pinned_source_id": 89,
+        "commit": "971ae6389bbb9a0e19e6f099f5353cc8d30f86a6"
+      }
+    },
+    {
+      "id": 81,
+      "url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/claude-to-openai.js",
+      "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/claude-to-openai.js",
+      "title": "9router — Claude-to-OpenAI converter (moving master snapshot)",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-gateway-source",
+      "supported_objectives": [
+        "D2.1",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "// Convert Claude request to OpenAI format",
+        "export function claudeToOpenAIRequest(model, body, stream, credentials, opts = {}) {"
+      ],
+      "limitations": "Static code/test inspection only, not gateway execution or a deployed version. Mutable master snapshot; no guarantee for other paths, upstreams or future revisions.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "9dd92b01cad925b1b77f2887335f40f48e768113d314c8617d5c0b82627fb9ae",
+        "text_sha256": "9dd92b01cad925b1b77f2887335f40f48e768113d314c8617d5c0b82627fb9ae",
+        "private_raw_basename": "source-081.raw",
+        "private_text_basename": "source-081.txt"
+      }
+    },
+    {
+      "id": 82,
+      "url": "https://raw.githubusercontent.com/decolua/9router/master/tests/unit/claude-foreign-server-tool-use.test.js",
+      "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/tests/unit/claude-foreign-server-tool-use.test.js",
+      "title": "9router — foreign server-tool normalization tests (static inspection)",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-gateway-source",
+      "supported_objectives": [
+        "D2.4",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "  it(\"drops a server_tool_use block whose id is not an srvtoolu_ id\", () => {",
+        "  it(\"drops the paired tool_result so no orphan reference is left behind\", () => {"
+      ],
+      "limitations": "Static code/test inspection only, not gateway execution or a deployed version. Mutable master snapshot; no guarantee for other paths, upstreams or future revisions.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "e1097a3d95e712de4129e4670dc776a1d5c57b19391959440944762dd443c209",
+        "text_sha256": "e1097a3d95e712de4129e4670dc776a1d5c57b19391959440944762dd443c209",
+        "private_raw_basename": "source-082.raw",
+        "private_text_basename": "source-082.txt"
+      }
+    },
+    {
+      "id": 83,
+      "url": "https://api.vultrinference.com/docs/openapi.json",
+      "resolved_url": "https://api.vultrinference.com/docs/openapi.json",
+      "title": "Vultr Inference — OpenAPI schema snapshot",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-provider-schema",
+      "supported_objectives": [
+        "D2.1",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "\"/chat/completions\": {\n      \"post\": {",
+        "\"/messages\": {\n      \"post\": {"
+      ],
+      "limitations": "Public documentation snapshot, not a live inference test or account entitlement. Protocol compatibility does not establish native Claude model identity or feature parity.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "4de98ef34ed43f90e7161b98dbeb638c174b67cb95dd88b23e60e63d6ab1a670",
+        "text_sha256": "cf06aecab596d95c6e441af5b4d58b14eabb4ad98a5924c92d3cd1efac6fc388",
+        "private_raw_basename": "source-083.raw",
+        "private_text_basename": "source-083.txt"
+      }
+    },
+    {
+      "id": 84,
+      "url": "https://api.vultrinference.com/docs/get-started/sdks.md",
+      "resolved_url": "https://api.vultrinference.com/docs/get-started/sdks.md",
+      "title": "Vultr Inference — SDKs and compatibility",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-provider-documentation",
+      "supported_objectives": [
+        "D2.1",
+        "D2.2",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "| `POST /v1/chat/completions` | OpenRouter's chat completion, which is OpenAI's with more fields | OpenAI `chat.completions.create`, OpenRouter `chat.send` |",
+        "| `POST /v1/messages` | Anthropic's Messages API, errors included | Anthropic `messages.create`, Claude Code |",
+        "| Messages | `model` and `max_tokens` are required. Prompt caching is automatic (`cache_control` is ignored), and there is no token counting route. The models are open models, not Claude ([Claude Code](/docs/workflows/claude-code)). |",
+        "- The thinking is always `reasoning`, never `reasoning_content`.",
+        "- `finish_reason` is one of `stop`, `length`, `tool_calls`, `content_filter` or `error`. The engine's own word for it is in `native_finish_reason`."
+      ],
+      "limitations": "Public documentation snapshot, not a live inference test or account entitlement. Protocol compatibility does not establish native Claude model identity or feature parity.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "eaf6a83126663b0c9c23115871571ae91c776f980c5612f7ce8929f4acc9677d",
+        "text_sha256": "eaf6a83126663b0c9c23115871571ae91c776f980c5612f7ce8929f4acc9677d",
+        "private_raw_basename": "source-084.raw",
+        "private_text_basename": "source-084.txt"
+      }
+    },
+    {
+      "id": 85,
+      "url": "https://api.vultrinference.com/docs/concepts/limits.md",
+      "resolved_url": "https://api.vultrinference.com/docs/concepts/limits.md",
+      "title": "Vultr Inference — Limits",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-provider-documentation",
+      "supported_objectives": [
+        "D5.3",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "| Output | 32,768 tokens by default, up to the context window with your own cap |"
+      ],
+      "limitations": "Public documentation snapshot, not a live inference test or account entitlement. Protocol compatibility does not establish native Claude model identity or feature parity.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "507982e1527a7af3f74ae8633b266584ad17cd8c0962c0444286396b02f19dc0",
+        "text_sha256": "507982e1527a7af3f74ae8633b266584ad17cd8c0962c0444286396b02f19dc0",
+        "private_raw_basename": "source-085.raw",
+        "private_text_basename": "source-085.txt"
+      }
+    },
+    {
+      "id": 86,
+      "url": "https://api.vultrinference.com/docs/reference/create-message.md",
+      "resolved_url": "https://api.vultrinference.com/docs/reference/create-message.md",
+      "title": "Vultr Inference — Create Message reference",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-provider-documentation",
+      "supported_objectives": [
+        "D2.1",
+        "D2.4",
+        "D8.1",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "Create a Message using the Anthropic Messages API format. This endpoint accepts Anthropic-native request payloads and returns Anthropic-native responses. The request is adapted internally to the underlying chat completions engine.",
+        "  - `type` (string): Accepted but ignored by the adapter. Tools are forwarded as ordinary function tools using `name` and `input_schema`; Anthropic built-in tool behavior is not implemented.",
+        "  - `cache_control` (object): Accepted for Anthropic client compatibility but ignored by the adapter; it does not create a cache breakpoint.",
+        "**Extended thinking:** `thinking.type: enabled` requires `budget_tokens` below `max_tokens` and a model that supports enforced thinking budgets; other models reject this mode."
+      ],
+      "limitations": "Public documentation snapshot, not a live inference test or account entitlement. Protocol compatibility does not establish native Claude model identity or feature parity.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "58542bb58ec00ae1ddf1884fbde9ca4efb1d28c2b65b46b80514c459a5d6dde5",
+        "text_sha256": "58542bb58ec00ae1ddf1884fbde9ca4efb1d28c2b65b46b80514c459a5d6dde5",
+        "private_raw_basename": "source-086.raw",
+        "private_text_basename": "source-086.txt"
+      }
+    },
+    {
+      "id": 87,
+      "url": "https://api.vultrinference.com/docs/concepts/reasoning.md",
+      "resolved_url": "https://api.vultrinference.com/docs/concepts/reasoning.md",
+      "title": "Vultr Inference — Reasoning",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-provider-documentation",
+      "supported_objectives": [
+        "D5.1",
+        "D5.3",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "Thinking tokens are output tokens: `completion_tokens` already includes them, and they are billed at the model's output price."
+      ],
+      "limitations": "Public documentation snapshot, not a live inference test or account entitlement. Protocol compatibility does not establish native Claude model identity or feature parity.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "b6cc84b93ae9bb0142d221fe2461e52ac9601dc30b595eaa502f0bbe92724c87",
+        "text_sha256": "b6cc84b93ae9bb0142d221fe2461e52ac9601dc30b595eaa502f0bbe92724c87",
+        "private_raw_basename": "source-087.raw",
+        "private_text_basename": "source-087.txt"
+      }
+    },
+    {
+      "id": 88,
+      "url": "https://api.vultrinference.com/docs/workflows/claude-code.md",
+      "resolved_url": "https://api.vultrinference.com/docs/workflows/claude-code.md",
+      "title": "Vultr Inference — Claude Code on open models",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-provider-documentation",
+      "supported_objectives": [
+        "D2.2",
+        "D3.1",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "- The models are open models, not Claude. Their skill at a long agentic task varies; try a few.",
+        "- Anthropic's own server tools (web search, code execution) and the MCP connector are not offered: tools are passed to the model as plain function tools.",
+        "- There is no token counting route.",
+        "Claude Code lists only models whose id mentions Claude, so every chat model is listed a second time as `vultr/claude-code/<id>`. Use that form: an unknown plain id is quietly answered by the default model, while an unknown prefixed id is a 404 you will notice."
+      ],
+      "limitations": "Public documentation snapshot, not a live inference test or account entitlement. Protocol compatibility does not establish native Claude model identity or feature parity.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "a6b6e9aea563241571b5102c694b557df35d9ac63350e8820614e86c96a4d0a8",
+        "text_sha256": "a6b6e9aea563241571b5102c694b557df35d9ac63350e8820614e86c96a4d0a8",
+        "private_raw_basename": "source-088.raw",
+        "private_text_basename": "source-088.txt"
+      }
+    },
+    {
+      "id": 89,
+      "url": "https://raw.githubusercontent.com/decolua/9router/971ae6389bbb9a0e19e6f099f5353cc8d30f86a6/open-sse/translator/request/openai-to-claude.js",
+      "resolved_url": "https://raw.githubusercontent.com/decolua/9router/971ae6389bbb9a0e19e6f099f5353cc8d30f86a6/open-sse/translator/request/openai-to-claude.js",
+      "title": "9router — OpenAI-to-Claude converter at 971ae6389bbb9a0e19e6f099f5353cc8d30f86a6",
+      "accessed_date": "2026-12-01",
+      "source_type": "primary-gateway-source",
+      "supported_objectives": [
+        "D2.1",
+        "D6.3",
+        "route/compatibility"
+      ],
+      "evidence_snippets": [
+        "  // Handle response_format for JSON mode\n  if (body.response_format) {\n    const responseFormat = body.response_format;\n    if (responseFormat.type === \"json_schema\" && responseFormat.json_schema?.schema) {\n      const schemaJson = JSON.stringify(responseFormat.json_schema.schema, null, 2);\n      systemParts.push(`You must respond with valid JSON that strictly follows this JSON schema:\n\\`\\`\\`json\n${schemaJson}\n\\`\\`\\`\nRespond ONLY with the JSON object, no other text.`);\n    } else if (responseFormat.type === \"json_object\") {\n      systemParts.push(\"You must respond with valid JSON. Respond ONLY with a JSON object, no other text.\");\n    }\n  }"
+      ],
+      "limitations": "Only lines 121–134 of this exact commit/hash support the schema-to-system-prompt observation. Static inspection, not constrained-decoding evidence, live gateway behavior or a promise about future revisions.",
+      "retrieval": {
+        "status": 200,
+        "raw_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+        "text_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+        "private_raw_basename": "source-089.raw",
+        "private_text_basename": "source-089.txt"
+      },
+      "claim_binding": {
+        "claim_id": "9router-schema-prompt-conversion",
+        "scope": "OpenAI-to-Claude request conversion branch only; static inspection",
+        "code_lines": [
+          121,
+          134
+        ],
+        "code_excerpt_sha256": "4fb17b49646cc3cae6f8437febdc68a03a9ddb6890c502bcae25158b513c70d9",
+        "raw_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+        "pinned_source_id": 89,
+        "commit": "971ae6389bbb9a0e19e6f099f5353cc8d30f86a6"
+      }
+    }
+  ],
+  "failed_attempts": [
+    {
+      "url": "https://docs.vultr.com/products/inference",
+      "error": "404 Client Error: Not Found for url: https://docs.vultr.com/products/inference"
+    }
+  ],
+  "pedagogy_provenance": {
+    "original_bibliography_count": 28,
+    "original_namespace": "Local pedagogy numbering before central consolidation; never use these local numbers as current citation IDs.",
+    "mapping": [
+      {
+        "original_local_id": 3,
+        "original_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+        "retrieved_source_id": 9,
+        "central_citation_id": 9,
+        "canonical_citation_url": "https://platform.claude.com/docs/en/build-with-claude/tool-use/overview.md",
+        "reuse_existing_snapshot": true,
+        "reason": "Existing Markdown snapshot reused; URL format/redirect equivalence recorded."
+      },
+      {
+        "original_local_id": 4,
+        "original_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/README.md",
+        "retrieved_source_id": 66,
+        "central_citation_id": 66,
+        "canonical_citation_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/README.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 5,
+        "original_url": "https://raw.githubusercontent.com/ed-donner/agents/main/README.md",
+        "retrieved_source_id": 67,
+        "central_citation_id": 67,
+        "canonical_citation_url": "https://raw.githubusercontent.com/ed-donner/agents/main/README.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 6,
+        "original_url": "https://api.github.com/repos/ed-donner/llm_engineering/git/trees/main?recursive=1",
+        "retrieved_source_id": 68,
+        "central_citation_id": 68,
+        "canonical_citation_url": "https://api.github.com/repos/ed-donner/llm_engineering/git/trees/main?recursive=1",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 7,
+        "original_url": "https://api.github.com/repos/ed-donner/agents/git/trees/main?recursive=1",
+        "retrieved_source_id": 69,
+        "central_citation_id": 69,
+        "canonical_citation_url": "https://api.github.com/repos/ed-donner/agents/git/trees/main?recursive=1",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 8,
+        "original_url": "https://raw.githubusercontent.com/decolua/9router/master/README.md",
+        "retrieved_source_id": 70,
+        "central_citation_id": 70,
+        "canonical_citation_url": "https://raw.githubusercontent.com/decolua/9router/master/README.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 9,
+        "original_url": "https://docs.vultr.com/how-to-use-vultr-serverless-inference-in-python",
+        "retrieved_source_id": 71,
+        "central_citation_id": 71,
+        "canonical_citation_url": "https://docs.vultr.com/how-to-use-vultr-serverless-inference-in-python",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 10,
+        "original_url": "https://platform.claude.com/docs/en/api/openai-sdk",
+        "retrieved_source_id": 72,
+        "central_citation_id": 72,
+        "canonical_citation_url": "https://platform.claude.com/docs/en/api/openai-sdk",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 11,
+        "original_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "retrieved_source_id": 23,
+        "central_citation_id": 23,
+        "canonical_citation_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+        "reuse_existing_snapshot": true,
+        "reason": "Existing Markdown snapshot reused; URL format/redirect equivalence recorded."
+      },
+      {
+        "original_local_id": 13,
+        "original_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/setup/SETUP-new.md",
+        "retrieved_source_id": 73,
+        "central_citation_id": 73,
+        "canonical_citation_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/setup/SETUP-new.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 14,
+        "original_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week1/week1%20EXERCISE.ipynb",
+        "retrieved_source_id": 74,
+        "central_citation_id": 74,
+        "canonical_citation_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week1/week1%20EXERCISE.ipynb",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 15,
+        "original_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week5/day1.ipynb",
+        "retrieved_source_id": 75,
+        "central_citation_id": 75,
+        "canonical_citation_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week5/day1.ipynb",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 16,
+        "original_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week8/day1.ipynb",
+        "retrieved_source_id": 76,
+        "central_citation_id": 76,
+        "canonical_citation_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week8/day1.ipynb",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 17,
+        "original_url": "https://raw.githubusercontent.com/ed-donner/agents/main/1_foundations/1_lab1.ipynb",
+        "retrieved_source_id": 77,
+        "central_citation_id": 77,
+        "canonical_citation_url": "https://raw.githubusercontent.com/ed-donner/agents/main/1_foundations/1_lab1.ipynb",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 18,
+        "original_url": "https://raw.githubusercontent.com/ed-donner/agents/main/6_mcp/1_lab1.ipynb",
+        "retrieved_source_id": 78,
+        "central_citation_id": 78,
+        "canonical_citation_url": "https://raw.githubusercontent.com/ed-donner/agents/main/6_mcp/1_lab1.ipynb",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 19,
+        "original_url": "https://platform.claude.com/docs/en/api/errors",
+        "retrieved_source_id": 19,
+        "central_citation_id": 19,
+        "canonical_citation_url": "https://platform.claude.com/docs/en/api/errors.md",
+        "reuse_existing_snapshot": true,
+        "reason": "Existing Markdown snapshot reused; URL format/redirect equivalence recorded."
+      },
+      {
+        "original_local_id": 20,
+        "original_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "retrieved_source_id": 21,
+        "central_citation_id": 21,
+        "canonical_citation_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+        "reuse_existing_snapshot": true,
+        "reason": "Existing Markdown snapshot reused; URL format/redirect equivalence recorded."
+      },
+      {
+        "original_local_id": 21,
+        "original_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+        "retrieved_source_id": 39,
+        "central_citation_id": 39,
+        "canonical_citation_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+        "reuse_existing_snapshot": true,
+        "reason": "Existing Markdown snapshot reused; URL format/redirect equivalence recorded."
+      },
+      {
+        "original_local_id": 25,
+        "original_url": "https://raw.githubusercontent.com/decolua/9router/master/src/app/api/v1/messages/route.js",
+        "retrieved_source_id": 79,
+        "central_citation_id": 79,
+        "canonical_citation_url": "https://raw.githubusercontent.com/decolua/9router/master/src/app/api/v1/messages/route.js",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 26,
+        "original_url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/openai-to-claude.js",
+        "retrieved_source_id": 80,
+        "central_citation_id": 89,
+        "canonical_citation_url": "https://raw.githubusercontent.com/decolua/9router/971ae6389bbb9a0e19e6f099f5353cc8d30f86a6/open-sse/translator/request/openai-to-claude.js",
+        "reuse_existing_snapshot": false,
+        "reason": "Commit-pinned identical converter bytes replace moving-branch citation."
+      },
+      {
+        "original_local_id": 27,
+        "original_url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/claude-to-openai.js",
+        "retrieved_source_id": 81,
+        "central_citation_id": 81,
+        "canonical_citation_url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/claude-to-openai.js",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 28,
+        "original_url": "https://raw.githubusercontent.com/decolua/9router/master/tests/unit/claude-foreign-server-tool-use.test.js",
+        "retrieved_source_id": 82,
+        "central_citation_id": 82,
+        "canonical_citation_url": "https://raw.githubusercontent.com/decolua/9router/master/tests/unit/claude-foreign-server-tool-use.test.js",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 30,
+        "original_url": "https://api.vultrinference.com/docs/openapi.json",
+        "retrieved_source_id": 83,
+        "central_citation_id": 83,
+        "canonical_citation_url": "https://api.vultrinference.com/docs/openapi.json",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 31,
+        "original_url": "https://api.vultrinference.com/docs/get-started/sdks.md",
+        "retrieved_source_id": 84,
+        "central_citation_id": 84,
+        "canonical_citation_url": "https://api.vultrinference.com/docs/get-started/sdks.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 32,
+        "original_url": "https://api.vultrinference.com/docs/concepts/limits.md",
+        "retrieved_source_id": 85,
+        "central_citation_id": 85,
+        "canonical_citation_url": "https://api.vultrinference.com/docs/concepts/limits.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 33,
+        "original_url": "https://api.vultrinference.com/docs/reference/create-message.md",
+        "retrieved_source_id": 86,
+        "central_citation_id": 86,
+        "canonical_citation_url": "https://api.vultrinference.com/docs/reference/create-message.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 34,
+        "original_url": "https://api.vultrinference.com/docs/concepts/reasoning.md",
+        "retrieved_source_id": 87,
+        "central_citation_id": 87,
+        "canonical_citation_url": "https://api.vultrinference.com/docs/concepts/reasoning.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      },
+      {
+        "original_local_id": 35,
+        "original_url": "https://api.vultrinference.com/docs/workflows/claude-code.md",
+        "retrieved_source_id": 88,
+        "central_citation_id": 88,
+        "canonical_citation_url": "https://api.vultrinference.com/docs/workflows/claude-code.md",
+        "reuse_existing_snapshot": false,
+        "reason": "New source body retrieved and centrally registered."
+      }
+    ],
+    "pin_source_id": 89
+  },
+  "audit_fixes": {
+    "review": "review/research-audit.md",
+    "issues_addressed": [
+      "R1",
+      "R2"
+    ],
+    "baseline_registered_sources": 65,
+    "pedagogy_original_sources": 28,
+    "reused_existing_sources": 5,
+    "new_original_pedagogy_sources": 23,
+    "additional_commit_pinned_sources": 1,
+    "changed_scope": "research/ and COURSE-CONTRACT.md only; no lesson/platform/capstone edits",
+    "runtime_verification": "none; public source retrieval and static inspection only"
+  }
+}

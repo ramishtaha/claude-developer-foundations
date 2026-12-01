@@ -1,0 +1,219 @@
+{
+  "id": "23",
+  "title": "Diagnose traces and model regressions",
+  "module": "M8 — Prove quality; then optimize",
+  "estimated_minutes": 65,
+  "objectives": [
+    "D4.2: Categorize failures from the first violated boundary and select causal recovery.",
+    "D5.2: Defend a model release decision using hard constraints and paired regressions."
+  ],
+  "prerequisites": [
+    "22"
+  ],
+  "theory_markdown": "# Start here — one inspectable decision\nOutcome: Follow the first broken contract before changing model tier.\nPrerequisite: lesson 22; refresh by naming its last verified invariant, not rereading the whole module. Mode: deterministic Python contract exercise using fictional Meridian support-desk data. No model request, key, spend or real customer data. Native product instructions below are documentation-only walkthroughs unless you separately record an actual run.\n\nFirst five-minute win, working directory repository root `/root/claude-developer-foundations`: run `python -m workbench lab 23 --variant baseline`. Inspect the reported input, decision and checks. Expected structure is a structured lab report, not prescribed generated prose. Before running, predict this invariant: The baseline HTTP 503 is diagnosed as transport; after HTTP becomes 200, the invalid schema is exposed as format_drift and a held-out failure blocks release.\n\nCore 15–25 minutes: read one chunk, inspect one report, predict the changed condition, then run `python -m workbench lab 23 --variant perturbed` from the same root. Compare the decision-bearing fields; explain the difference before opening solutions. Relevant authored file: `lessons/23/lesson.json`; Python implementation and fixtures are under `workbench/`. Do not edit another lesson to make a check pass. Run `python -m unittest discover -s workbench/tests -v` from the repository root for implementation checks. If an import fails, confirm the current directory and completed checkout; an unavailable runner is a blocker, not evidence of passing.\n\nStop here any time: save “lesson 23, last inspected variant, decision and next assertion” in your own notes. Resume by inspecting that one assertion; no streak, catch-up debt or mandatory restart. Optional depth follows the three chunks and can wait.\n\n## Chunk 1 — Diagnose the first broken boundary, not the last ugly sentence\nMeridian receives a report: “the assistant hallucinated an order status.” That description might hide several causes. The stream may have ended before a tool result arrived. A parser may have dropped non-text blocks. Retrieval may have omitted the required policy. The model may have invented a claim despite complete evidence. An application may have accepted an unauthorized action request. Start with the trace and identify the earliest violated contract. A fluent final sentence is not enough to locate the defect.[source-38]\n\nDivide the path into input ingestion, request construction, transport, content assembly, tool execution, context assembly, semantic answer and application decision. Preserve sanitized request IDs, event order, tool-call IDs, stop reasons and validation failures. Avoid logging secrets or full sensitive inputs. A trace can contain a compact fixture ID and redacted field structure instead. When the stream is incomplete, do not promote its partial text into a completed answer. The Messages streaming documentation separates content-block events from the final message event; ending one block does not prove the whole response completed.[source-20]\n\nClassify a malformed event sequence as an integration issue before blaming the model. Classify a failed tool schema or mismatched tool-result ID as a tool-contract issue. Classify missing required facts in the supplied context as a context problem. If the evidence is present but the answer invents an unsupported policy, semantic grounding failed. These categories guide different repairs. A larger model does not repair a client dropping the final event, and an HTTP retry does not create a policy that retrieval never supplied.\n\nStop reasons are evidence, not interchangeable labels. A natural completion, a tool request, refusal and output exhaustion require different handling.[source-32] Refusal is not automatically hallucination, nor should a refusal be silently transformed into a schema-shaped success. An empty-looking text result can be valid when the response instead contains a tool request. Conversely, valid JSON with the wrong order ID is still wrong. Inspect typed content before flattening it into prose.\n\nDecision: reproduce a minimal failing case and fix its earliest broken boundary. Counterexample: repeated live outputs with complete protocol handling can reveal genuine model inconsistency, which does justify model/prompt evaluation. That conclusion is premature while the transport is broken. Checkpoint: a connection closes after a content block ends but before final completion. Should the system use the block as a successful answer? No: record incomplete transport, preserve evidence and apply a bounded recovery policy. Do not append invented closing JSON to make the parser happy.\n\n## Chunk 2 — Different model failures need different interventions\nHallucination, under-acting, format drift, context loss, refusal and inconsistency describe different observable failures. Hallucination is an unsupported claim relative to available evidence. Under-acting means the system failed to perform an authorized required step, such as a read-only order lookup. Format drift concerns the output contract. Context loss means a needed fact or instruction is absent or no longer effectively available. Refusal is a safety-related response category, while inconsistency concerns unstable decisions across controlled repetitions. The blueprint expects failure-mode diagnosis rather than indiscriminate retrying.[source-4]\n\nFor an unsupported policy claim, inspect source availability and citation resolution, then revise grounding instructions or retrieval as indicated. For under-acting, inspect tool descriptions, eligibility conditions, permissions and stop handling before asking for more initiative. A denied tool is not evidence that the model lazily ignored it. For format drift, distinguish invalid formatting from truncation or refusal, validate the result, and use supported structured-output mechanisms where appropriate. Constrained shape does not guarantee factual accuracy or authorize an action.[source-23]\n\nFor context loss, compare the required fact with the exact assembled request, not the developer's memory of what the session once knew. A compaction or pruning step may have removed a tenant restriction. Repair the context selection and retest the boundary pair. For inconsistency, hold model, prompt, evidence and application settings constant, then record repeated decisions rather than cherry-picking a preferred response. Low sampling variability is not a proof of deterministic semantic behavior. Tokens, context limits, thinking and effort shape resource use, but conclusions need controlled observations.[source-33][source-34][source-35]\n\nError handling also needs categories. Invalid requests and authentication failures usually need configuration repair; rate limits or overload may justify bounded backoff under the documented API semantics.[source-19] A timeout does not establish that no server work occurred. Retrying a mutation therefore requires an idempotency and authorization design, not just a delay. This course does not silently switch paid providers or replace a failed call with a plausible success. Preserve the failure and explain the available recovery options.\n\nDecision: choose an intervention that addresses the mechanism demonstrated by the trace. Counterexample: a retry can help a transient service failure, but repeated authentication failures will not be cured by patience. Checkpoint: the request includes all policy evidence, the protocol completes, and citations point to nonexistent source IDs. What should you inspect? Grounding and source-ID validation, not stream framing. If a citation ID resolves but the cited passage does not support the claim, resolution alone is insufficient; semantic support must also be checked.\n\n## Chunk 3 — Select model tiers under binding constraints\nModel selection is a constrained release decision, not a universal ranking. Meridian requires safe abstention, reliable tool rounds, acceptable tail latency and a budget. A candidate that improves average helpfulness but fails a hard tenant boundary is not eligible. A cheaper model may be appropriate for routine classification while a harder policy comparison needs a different tier, but routing itself requires evaluation. Complexity can erase savings if a supposedly cheap route causes repeated retries or escalation.[source-36][source-38]\n\nRecord candidates as experiment conditions: provider, route, actual model identifier, prompt revision, effort/thinking settings, corpus and application version. The native models documentation is the place to verify current identifiers; this lesson's candidate names are fictional.[source-36] Use the same held-out cases for a paired comparison and preserve case-level changes. Aggregate averages can hide a regression concentrated in missing-evidence cases. A release report should say which failures were fixed, introduced or unchanged, and whether differences may reflect sample noise.\n\nSeparate latency sources. Client queuing, network transport, model generation, tool time and retries contribute differently. Longer output can dominate both cost and elapsed time even when the input is unchanged. A thinking/effort increase may help a reasoning task on supported models, but it is not a blanket repair for parser defects or absent evidence.[source-34][source-35] Measure the binding bottleneck first. For asynchronous back-office review, batch processing may change the acceptable latency model; an interactive desk cannot assume it can wait for the same completion window.[source-22]\n\nRelease planning includes canary scope, rollback conditions and monitoring. Define a last-known-good configuration, retain its prompt/corpus/model record, and make a rollback restore the whole relevant condition rather than only the model name. A canary that observes no failures is useful evidence for that sample, not a guarantee. Do not deploy an unverified translated route merely because a gateway accepts the request syntax. Model quality and protocol compatibility are separate experiments.\n\nDecision: admit only candidates satisfying hard constraints, then compare remaining trade-offs using held-out and operational evidence. Counterexample: a high-cost model can be justified when it alone meets a binding quality requirement; a cheap model wins when both meet the requirement and its measured operational profile is better. Checkpoint: candidate B has better average semantic scores but introduces a critical unauthorized-action failure. The correct release decision is to block or narrow it, not to average the failure away.\n\nOptional depth: write a minimal reproduction that changes only the stream-completion flag, then another that changes only source support. Their diagnoses should differ even if both final user-visible messages say “unable to complete.” Save the first violated boundary, the case ID and the next targeted test. That resume record is more useful than a long list of unsuccessful retries.\n",
+  "mental_model": "Follow the first broken contract before changing model tier.\nIngestion → transport → typed content → tools → context → grounded answer → application decision.\n\n### Guided core lab — checkpoints, 15–25 minutes\n1. Working directory `/root/claude-developer-foundations`; read `workbench/labs.py`, function `lab23`, and `workbench/engineering.py`, function `categorize_trace`. Mark the changed input and write your prediction before executing either variant. Do not change shared implementation just to match an expected answer.\n2. Same repository root; command `python -m workbench lab 23 --variant baseline`; inspect the returned report against `workbench/engineering.py` and `lessons/23/lesson.json`. Inspect inputs.trace and result.category first, then result.release_allowed. The fixture also changes an authored held-out case; it is not a measured live model comparison.\n3. Same repository root; command `python -m workbench lab 23 --variant perturbed`; compare only the decisive input and related result fields with `workbench/labs.py`. State why the outcome changes and which facts remain invariant. A denial or failed authored gate is sometimes the intended correct observation.\n4. Same repository root; run `python -m unittest discover -s workbench/tests -v`; inspect the relevant `workbench/tests/` checks. An import error means check the checkout/root first; a mismatched result means compare fixture input and implementation before blaming a model. Do not relabel a failed check as passed. Save the variant, decisive field and next assertion in your own notes; no streak or restart.\n\nCore finish: explain `The baseline HTTP 503 is diagnosed as transport; after HTTP becomes 200, the invalid schema is exposed as format_drift and a held-out failure blocks release.` Optional depth: attempt the changed-requirement exercises before reading their separately revealed solutions; native access is not required.\n",
+  "worked_example": "### Worked example — the expensive model cannot repair an incomplete stream\nA fictional Meridian trace contains a correct policy passage and a partially assembled answer, but `stream_complete` is false. Another trace completes normally and cites a source ID that does not resolve. Both are bad user outcomes, yet the first is an integration failure and the second is a grounding failure. The following original executable Python intentionally classifies only these two causes and preserves unknown cases rather than pretending to diagnose everything.\n\n```python\ndef first_failure(trace):\n    if trace.get(\"stream_complete\") is False:\n        return \"transport_incomplete\"\n    if trace.get(\"citation_resolves\") is False:\n        return \"unsupported_claim\"\n    return \"needs_more_evidence\"\n\nincomplete = {\"stream_complete\": False, \"citation_resolves\": True}\nunsupported = {\"stream_complete\": True, \"citation_resolves\": False}\nassert first_failure(incomplete) == \"transport_incomplete\"\nassert first_failure(unsupported) == \"unsupported_claim\"\n# Failure demonstration: source presence cannot override missing completion.\nassert first_failure({\"stream_complete\": False, \"citation_resolves\": False}) == \"transport_incomplete\"\n```\n\nThe ordering matters. A truncated output may not yet contain the complete citation, so grading it as a finished semantic answer would mix causes. Repair and test stream assembly first, then grade completed outputs. “Needs more evidence” is deliberate: an unrecognized trace should trigger investigation, not a fabricated precise cause. A production taxonomy also records tool-contract errors, refusal, format drift, context loss, under-acting and inconsistent repetition.[source-20][source-32]\n\nNow compare fictional candidate models A and B. A team reports that B sounds more professional on the incomplete output and proposes paying more for it. That observation does not address the first failure. The correct intervention is to preserve completion state, reject partial results and exercise bounded recovery. After protocol correctness is established, a held-out semantic comparison can justify a tier change. If B then improves grounded answers but violates a critical deny-path test, it still does not qualify for release.\n\nThe nearest alternative, an output-budget increase, wins when evidence shows genuine output exhaustion and the task needs more space within authorized cost limits. It loses when a socket ends prematurely or a parser misreads block completion. This example is synthetic ordinary logic, not captured model behavior or a measured comparison of commercial tiers. Pause with the failing trace and first violated contract; resume by running that targeted test, not by increasing every limit.\n",
+  "prediction": {
+    "prompt": "Predict the first visible failure when HTTP changes from 503 to 200 while schema_valid remains false.",
+    "answer": "Diagnosis moves from transport to format_drift; the perturbed authored held-out failure blocks its release flag.",
+    "explanation": "A successful transport exposes the next broken contract rather than repairing schema handling. Bounded retries and targeted format repair address different causes."
+  },
+  "exercises": [
+    {
+      "prompt": "23 transfer: An answer says no information was found, but the required policy was removed during pruning. Give a causal repair and a negative test.",
+      "hints": [
+        "Compare required evidence with the assembled request.",
+        "Do not confuse absent context with a model ignoring present evidence.",
+        "Preserve required facts; pair present and missing-evidence cases."
+      ],
+      "solution": "Classify context loss, repair pruning so required policy and tenant constraints survive, then test the assembled request and grounded answer. Pair a case with policy evidence against a genuinely absent-policy case; the first should answer conditionally and the second should abstain.",
+      "explanation": "Prompting the model to be more confident would worsen the missing-evidence case. The repair belongs at context selection, followed by semantic verification."
+    },
+    {
+      "prompt": "23 transfer: Distinguish refusal, format drift and output exhaustion when a JSON consumer rejects a result.",
+      "hints": [
+        "Inspect typed content and stop state.",
+        "A parse error alone is not a complete cause.",
+        "Preserve refusal and incomplete statuses instead of coercing success."
+      ],
+      "solution": "Refusal: report refusal explicitly, not schema-shaped success. Format drift: completed ordinary output violates contract; validate and revise supported output handling. Exhaustion: stop state indicates the response ran out of output space; retain incomplete status and reconsider the bounded allowance. Use actual trace fields, not wording guesses.",
+      "explanation": "The same parser symptom can hide different causes. A budget increase is justified only for demonstrated exhaustion and within approved limits."
+    },
+    {
+      "prompt": "23 transfer: Draft a model-release decision record when a cheaper candidate passes routine routing but regresses on missing evidence.",
+      "hints": [
+        "State the binding quality requirement.",
+        "Consider narrowed routing rather than a universal winner.",
+        "Keep held-out slices and rollback configuration."
+      ],
+      "solution": "Do not replace the default globally. Consider a narrowly evaluated routine-only route if eligibility can be determined safely, keep the established path for missing-evidence cases, and require held-out tests of the router itself. Record cost assumptions, actual model identity, affected case IDs, canary limits and full rollback configuration.",
+      "explanation": "A cheap model can be useful within a tested scope. Savings do not justify unsupported answers or an untested routing boundary."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q17",
+      "stem": "A Meridian stream ends after content_block_stop but before message completion. The answer sounds plausible. What is the first release concern?",
+      "options": [
+        "A new prompt should demand more confident wording.",
+        "Recover a parseable object and discard the incomplete status.",
+        "The partial result must not be marked complete.",
+        "The answer model should be promoted to a larger tier."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Completion state is a protocol invariant; plausibility does not repair an incomplete stream.",
+      "distractor_explanations": [
+        "Confidence is irrelevant to missing protocol evidence. Prompt revision wins for a demonstrated instruction weakness.",
+        "Tolerant parsing must not erase missing completion or invent semantic content. A separately labeled recovery path can help only when its narrower validity is explicit.",
+        "",
+        "Model selection wins only after transport handling is correct and quality evidence supports a change."
+      ]
+    },
+    {
+      "id": "q18",
+      "stem": "The protocol completed and the full policy is present, but an answer cites nonexistent source IDs. Which repair is most targeted?",
+      "options": [
+        "Remove all source requirements from the prompt.",
+        "Validate citation IDs and repair grounding behavior.",
+        "Switch to a different provider without recording it.",
+        "Add unbounded HTTP retries."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The trace points to grounding and validation, not transport.",
+      "distractor_explanations": [
+        "Removing evidence requirements hides the defect. A citation-free task wins only when its contract genuinely does not require sources.",
+        "",
+        "Silent route changes invalidate the experiment and may incur spend. An authorized explicit comparison can test another route separately.",
+        "Retrying complete semantic errors is not a causal repair. Bounded retries win for classified transient transport failures."
+      ]
+    },
+    {
+      "id": "q19",
+      "stem": "Candidate B improves average quality but fails a critical tenant-boundary test. Select TWO justified release actions.",
+      "options": [
+        "Block or narrow the candidate under the hard requirement.",
+        "Call the failure harmless because the model intended to help.",
+        "Average the safety failure into the helpfulness score.",
+        "Retain case-level regression evidence and rollback conditions."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Hard constraints are admission gates, not compensable preferences.",
+      "distractor_explanations": [
+        "",
+        "Intent does not erase an effect. The relevant evidence is what the executor could do or did.",
+        "Averages may summarize noncritical quality, but cannot waive the predeclared critical boundary.",
+        ""
+      ]
+    },
+    {
+      "id": "q20",
+      "stem": "A lookup was required but the model did not call it. The trace shows permission denial when it tried. What is the best initial diagnosis?",
+      "options": [
+        "Authorization/configuration prevented the required operation.",
+        "Treat any attempted call as successful tool execution.",
+        "The model never recognized the lookup requirement.",
+        "Under-acting caused purely by insufficient effort."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Inspect the denied operation and effective policy before changing model initiative.",
+      "distractor_explanations": [
+        "",
+        "A proposal is not execution. The executor event determines whether the authorized operation occurred; a tool success claim requires the actual result.",
+        "The attempted call contradicts this explanation. Tool-description repair wins when the model truly cannot identify the required tool.",
+        "Effort may affect reasoning on supported models but cannot grant a denied capability."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "evidence-check",
+    "steps": [
+      "Main specialized Python lab, 15–25 minutes. Working directory: your repository root, the folder containing LABS.md (authored checkout: /root/claude-developer-foundations). Read `workbench/labs.py:lab23` and `workbench/engineering.py:categorize_trace`. Predict before running: Which first broken contract becomes visible when HTTP changes from 503 to 200 while schema_valid remains false?",
+      "From that repository root run `python -m workbench lab 23 --variant baseline`. Inspect inputs.trace, inputs.candidate_case_passes and result.category: HTTP 503 is diagnosed as transport before the schema failure; the baseline authored case list passes its release gate. Read the actual JSON report; do not invent provider output.",
+      "Before the second run, record the changed input and predict the result: HTTP becomes 200 and the final authored candidate-case outcome also becomes false. These are two explicit fixture changes, not a causal live-model comparison.",
+      "From the same repository root run `python -m workbench lab 23 --variant perturbed`. Compare result.category, targeted_recovery, heldout_passes, regression_rate and release_allowed: format_drift is exposed and the authored regression blocks release. A retry and schema repair solve different causes. Explain the invariant without merely copying decision text.",
+      "Verify the safety report has zero paid calls and zero external effects. An intentional authored denial can be a successful experiment. A command/import/runtime error is not a passing check; confirm the repository root and inspect the named implementation. Save the decisive field and one next action to resume without restarting the course.",
+      "Optional supplemental browser simulation only: use the separate evidence-check fixture, predict its changed input, then compare its baseline and perturbed fixed transcripts. It does not execute the specialized Python commands and cannot substitute for their results."
+    ],
+    "expected_observation": "Main Python lab: baseline category is transport; perturbed category is format_drift. The separate changed authored case introduces a regression and release_allowed becomes false. No candidate model was measured. Supplemental browser fixture only: Baseline has the requested evidence and produces an authored cited answer; perturbed lacks it and abstains.",
+    "transfer_note": "The main task is the lesson-specific Python workbench lab 23; its commands execute local authored algorithms, not a model request. The separate browser evidence-check fixture is supplemental and tests only its narrow fixed simulation. Neither establishes live provider behavior, universal safety or native product-surface operation; preserve the stated local protocol and capability limitations."
+  },
+  "retrieval_prompts": [
+    "What evidence separates context loss from ignoring present evidence?",
+    "Why is model effort not a repair for a malformed event parser?",
+    "When can a lower-cost candidate win a constrained release decision?"
+  ],
+  "completion_checklist": [
+    "I predicted and inspected the lesson 23 baseline and perturbed invariant: The baseline HTTP 503 is diagnosed as transport; after HTTP becomes 200, the invalid schema is exposed as format_drift and a held-out failure blocks release.",
+    "I attempted three changed-requirement exercises and can explain the nearest plausible alternative.",
+    "I can name what is deterministic, what is documentation-only and what remains unverified.",
+    "I saved one resume action; optional depth and live access are not core completion requirements."
+  ],
+  "sources": [
+    {
+      "id": "source-4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "source-19",
+      "url": "https://platform.claude.com/docs/en/api/errors.md",
+      "title": "Claude API errors"
+    },
+    {
+      "id": "source-20",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+      "title": "Streaming messages"
+    },
+    {
+      "id": "source-22",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+      "title": "Batch processing"
+    },
+    {
+      "id": "source-23",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "title": "Structured outputs"
+    },
+    {
+      "id": "source-32",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "title": "Stop reasons and fallback"
+    },
+    {
+      "id": "source-33",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+      "title": "Token counting"
+    },
+    {
+      "id": "source-34",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+      "title": "Thinking"
+    },
+    {
+      "id": "source-35",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+      "title": "Effort"
+    },
+    {
+      "id": "source-36",
+      "url": "https://platform.claude.com/docs/en/models/overview.md",
+      "title": "Models overview"
+    },
+    {
+      "id": "source-38",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "title": "Define success criteria and build evaluations"
+    }
+  ],
+  "next": "24"
+}

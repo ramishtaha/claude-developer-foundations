@@ -1,0 +1,73 @@
+{
+  "semantics": "supported on offline row means local algorithms, not native Claude behavior",
+  "routes": [
+    {
+      "provider": "offline",
+      "model": "rule-engine-v1",
+      "features": {
+        "text": "supported",
+        "tool_rounds": "supported",
+        "streaming_events": "supported",
+        "schema_output": "supported",
+        "usage_fields": "supported",
+        "native_cache": "unsupported",
+        "batch": "unsupported",
+        "citations": "unsupported",
+        "files_vision": "unsupported",
+        "thinking": "unsupported"
+      },
+      "evidence": "local deterministic fixture only"
+    },
+    {
+      "provider": "anthropic",
+      "model": "user-selected-unprobed",
+      "features": {
+        "text": "unverified",
+        "tool_rounds": "unverified",
+        "streaming_events": "unverified",
+        "schema_output": "unverified",
+        "usage_fields": "unverified",
+        "native_cache": "unverified",
+        "batch": "unverified",
+        "citations": "unverified",
+        "files_vision": "unverified",
+        "thinking": "unverified"
+      },
+      "evidence": "no live probe; documentation is not runtime verification"
+    },
+    {
+      "provider": "vultr",
+      "model": "user-selected-unprobed",
+      "features": {
+        "text": "unverified",
+        "tool_rounds": "unverified",
+        "streaming_events": "unverified",
+        "schema_output": "unverified",
+        "usage_fields": "unverified",
+        "native_cache": "unverified",
+        "batch": "unverified",
+        "citations": "unverified",
+        "files_vision": "unverified",
+        "thinking": "unverified"
+      },
+      "evidence": "no live probe; documentation is not runtime verification"
+    },
+    {
+      "provider": "9router",
+      "model": "user-selected-unprobed",
+      "features": {
+        "text": "unverified",
+        "tool_rounds": "unverified",
+        "streaming_events": "unverified",
+        "schema_output": "unverified",
+        "usage_fields": "unverified",
+        "native_cache": "unverified",
+        "batch": "unverified",
+        "citations": "unverified",
+        "files_vision": "unverified",
+        "thinking": "unverified"
+      },
+      "evidence": "no live probe; documentation is not runtime verification"
+    }
+  ]
+}

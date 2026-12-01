@@ -1,0 +1,204 @@
+{
+  "id": "24",
+  "title": "Optimize the measured bottleneck",
+  "module": "M8 — Prove quality; then optimize",
+  "estimated_minutes": 65,
+  "objectives": [
+    "D5.3: Compute disjoint usage costs and choose cache, batch or budget interventions.",
+    "D2.1: Explain native cache and batch mechanics without assuming route parity."
+  ],
+  "prerequisites": [
+    "23"
+  ],
+  "theory_markdown": "# Start here — one inspectable decision\nOutcome: Optimize a measured component under quality, latency and budget constraints.\nPrerequisite: lesson 23; refresh by naming its last verified invariant, not rereading the whole module. Mode: deterministic Python contract exercise using fictional Meridian support-desk data. No model request, key, spend or real customer data. Native product instructions below are documentation-only walkthroughs unless you separately record an actual run.\n\nFirst five-minute win, working directory repository root `/root/claude-developer-foundations`: run `python -m workbench lab 24 --variant baseline`. Inspect the reported input, decision and checks. Expected structure is a structured lab report, not prescribed generated prose. Before running, predict this invariant: Moving 8,000 tokens from cache reads to cache creation changes the dominant cost component and crosses the hypothetical budget.\n\nCore 15–25 minutes: read one chunk, inspect one report, predict the changed condition, then run `python -m workbench lab 24 --variant perturbed` from the same root. Compare the decision-bearing fields; explain the difference before opening solutions. Relevant authored file: `lessons/24/lesson.json`; Python implementation and fixtures are under `workbench/`. Do not edit another lesson to make a check pass. Run `python -m unittest discover -s workbench/tests -v` from the repository root for implementation checks. If an import fails, confirm the current directory and completed checkout; an unavailable runner is a blocker, not evidence of passing.\n\nStop here any time: save “lesson 24, last inspected variant, decision and next assertion” in your own notes. Resume by inspecting that one assertion; no streak, catch-up debt or mandatory restart. Optional depth follows the three chunks and can wait.\n\n## Chunk 1 — Attribute cost to the work actually performed\nMeridian's bill estimate rises after the team adds a long policy corpus. The first response is “use a cheaper model.” That might help, but it skips diagnosis. Separate ordinary input, cache creation, cache reads and generated output, then add repeated turns and retry amplification. A short visible answer can hide large input or reasoning-related output use on supported models. A long answer can dominate cost even when its prompt is small. Use provider usage fields and dated pricing definitions rather than assuming every token has the same rate.[source-37]\n\nA cost worksheet needs units. If rates are hypothetical dollars per million tokens, multiply each disjoint token category by its corresponding rate and divide by one million. Do not count cached prefix tokens once as ordinary input and again as cache reads. Do not add cumulative streaming usage updates as if each were a separate request.[source-20][source-21] Preserve unknown fields as unknown; a translated route that omits cache accounting does not prove zero cache usage or zero cost. Provider invoices and actual usage records remain the authority for billing.\n\nThis lesson uses explicitly hypothetical prices: ordinary input 2, cache creation 2.5, cache read 0.2 and output 10 dollars per million tokens. These are teaching constants, not current Anthropic or Vultr prices. The workbench's worksheet may expose the same fictional price mode; always inspect its label. Real release planning must pin a pricing snapshot, selected model, route and feature conditions from the provider's current documentation.[source-37] A historical tutorial cannot establish today's charge.\n\nToken estimates also need a label. Character or byte-based heuristics are useful for rough budgeting but are not a tokenizer. Native token counting can provide a model-aware preflight estimate where supported; final usage still comes from actual execution.[source-33] Reserve output and reasoning allowance as appropriate for the selected model rather than filling the context window with input. Context capacity, a per-request output cap and a hard application monetary budget are related but different constraints. A token cap alone does not guarantee a dollar cap when rates or repeated calls are unknown.\n\nDecision: measure the dominant component before changing the architecture. Counterexample: if output dominates, shortening an unused reference corpus may improve latency but barely address the main cost. Tightening output requirements or changing supported effort settings may be more relevant, provided quality is retested. Checkpoint: why does missing usage not mean a free request? Absence of a field is an observability gap, not evidence that the provider performed no billable work. Bound calls conservatively and disclose the unknown.\n\n## Chunk 2 — Cache stable prefixes, not a wish for repeated meaning\nPrompt caching reuses an identical eligible prefix, not any semantically similar passage anywhere in the conversation. The caching documentation recommends placing `cache_control` at the last block whose prefix is identical across requests and describes multiple breakpoints with feature-specific conditions.[source-21] Think in ordered blocks: tool definitions → stable instructions → shared policy corpus → ticket-specific content. If a changing timestamp is placed before the corpus, the prefix can diverge before the expensive reusable content. Moving stable data earlier can matter more than adding another breakpoint.\n\nA single breakpoint works when the reusable material shares one change cadence. Layered breakpoints separate a stable organizational instruction prefix from a policy segment that updates more frequently. A rolling breakpoint follows a growing conversation so successive requests can reuse earlier identical turns while adding new content. The exact supported limits, minimum lengths, lifetimes and accounting must be checked for the selected model and API; identical blocks in our local trace are only a precondition, not proof of a provider hit.[source-21] Cache creation can cost more than an ordinary read, so one unreused request may be worse economically.\n\nLayering is not a license to ignore invalidation. A new tool schema can alter the prefix before instructions. A policy update can preserve an earlier instruction layer while invalidating the policy layer. A changed ticket at the end should not invalidate unchanged earlier layers when the route supports the intended controls. Record which block changed and predict the earliest divergence. That explanation is more transferable than memorizing a fixed hit percentage from a demonstration. Never claim that a local equality comparison exercised native caching.\n\nRolling caches also interact with context management. Appending turns grows a reusable prefix but can still create bloat, stale assumptions or irrelevant evidence. Pruning, compaction and fresh sessions may improve quality and reduce input even if they change cache reuse. Do not preserve harmful history solely to chase a cache metric. Cache control is an optimization after the request is correct and authorized, not a replacement for selecting relevant context.\n\nDecision: align breakpoints with stable prefixes and actual reuse patterns, then inspect real cache usage in an opt-in native experiment. Counterexample: a unique, short ticket with no shared prefix may not justify caching at all. Layered caching wins when different segments repeat across enough requests under supported conditions. Checkpoint: requests share the same policies but a random request ID appears before them. Will identical policy text alone establish a prefix hit? No: the earlier divergence matters, and route/model eligibility still needs verification. The local trace can show the divergence without pretending to know provider cache state.\n\n## Chunk 3 — Batch when latency permits, and bound every multiplier\nBatch processing is asynchronous submission of independent work, not a faster interactive conversation.[source-22] Meridian's overnight policy regression suite can tolerate delayed completion; a person waiting at the support desk cannot automatically tolerate the same delay. A batch client needs stable custom IDs, per-item result handling, completion monitoring and selective recovery. Do not assume result order equals submission order. A failed item should remain a failed item until a documented retry policy handles it. Returning an authored success for a missing result is fabrication.\n\nA batch may change pricing and throughput conditions, but use the dated provider documentation for actual discounts and feature combinations.[source-22][source-37] This lesson makes no current discount claim. Cache controls and batching are distinct mechanisms: one concerns prefix reuse, the other asynchronous scheduling. Verify whether their combination is supported on the selected route rather than multiplying remembered discount percentages. A generic compatibility endpoint accepting chat text is not evidence that it supports native batch lifecycle APIs.\n\nSet budgets at several levels: output per request, calls per task, tool invocations, bytes returned, concurrency, wall-clock deadline and an overall authorized spend allowance where pricing and usage are reliable. Retry layers can multiply calls, especially when both SDK and application retries are enabled. Make one layer responsible for bounded retries and log attempts. A timeout or canceled client connection is not proof that server work was refunded. Idempotency protects effects; it does not necessarily eliminate inference charges.\n\nOptimization must preserve the quality and safety gates defined before the experiment. Compare held-out answer support, abstention and deny-path behavior after trimming prompts or reducing output. A shorter answer that omits the eligibility condition is not a valid saving. A cached stale policy is not an acceptable faster answer. Record changes as experiments with cost assumptions, actual usage when available and explicit limitations. “Cheaper on this worksheet” is an appropriate offline claim; “will reduce production billing by this amount” is not.\n\nDecision: choose the optimization that targets the measured component while respecting latency and correctness. Counterexample: batching wins for an overnight evaluation backlog but loses for an interactive request with a binding immediate-response requirement. Checkpoint: output is dominant, cache reuse is low and the task is interactive. Adding more breakpoints is unlikely to be the first fix; inspect unnecessary verbosity, repeated calls and supported effort settings, then re-evaluate quality. If the task instead becomes an offline nightly audit, batching becomes a candidate rather than a universal answer.\n\nOptional depth: create three local block sequences—single stable prefix, layered policy update and rolling conversation—and annotate exactly where equality ends. Then write the additional evidence a real cache claim would require. Save the usage categories, price mode and next comparison as the resume point; the core finish line never requires a paid cache or batch request.\n",
+  "mental_model": "Optimize a measured component under quality, latency and budget constraints.\nDisjoint usage × explicit rates → cost attribution; stable prefix → possible cache reuse; delayed independent work → possible batch.\n\n### Guided core lab — checkpoints, 15–25 minutes\n1. Working directory `/root/claude-developer-foundations`; read `workbench/labs.py`, function `lab24`, and `workbench/engineering.py`, function `cost`. Mark the changed input and write your prediction before executing either variant. Do not change shared implementation just to match an expected answer.\n2. Same repository root; command `python -m workbench lab 24 --variant baseline`; inspect the returned report against `workbench/engineering.py` and `lessons/24/lesson.json`. Compare result.usage_disjoint, components_usd, dominant_component and within_budget; inspect FICTIONAL_PRICES rather than assuming current provider rates.\n3. Same repository root; command `python -m workbench lab 24 --variant perturbed`; compare only the decisive input and related result fields with `workbench/labs.py`. State why the outcome changes and which facts remain invariant. A denial or failed authored gate is sometimes the intended correct observation.\n4. Same repository root; run `python -m unittest discover -s workbench/tests -v`; inspect the relevant `workbench/tests/` checks. An import error means check the checkout/root first; a mismatched result means compare fixture input and implementation before blaming a model. Do not relabel a failed check as passed. Save the variant, decisive field and next assertion in your own notes; no streak or restart.\n\nCore finish: explain `Moving 8,000 tokens from cache reads to cache creation changes the dominant cost component and crosses the hypothetical budget.` Optional depth: attempt the changed-requirement exercises before reading their separately revealed solutions; native access is not required.\n",
+  "worked_example": "### Worked example — cache accounting without double counting\nMeridian repeats a fictional policy-analysis request with a stable 10,000-token prefix and 1,000 output tokens. This worksheet assumes those counts; it does not estimate them from prose or claim a real cache hit. Hypothetical prices are input 2, cache creation 2.5, cache read 0.2 and output 10 dollars per million tokens. With those assumptions, an uncached request costs 0.030 dollars, cache creation plus output costs 0.035, and a later cache read plus output costs 0.012. One creation followed by one read totals 0.047 versus 0.060 for two uncached requests. These are arithmetic results, not provider billing promises.\n\n```python\nfrom decimal import Decimal\nprices = {\"input\": \"2\", \"write\": \"2.5\", \"read\": \"0.2\", \"output\": \"10\"}\n\ndef worksheet(usage):\n    assert set(usage) == set(prices)\n    assert all(type(n) is int and n >= 0 for n in usage.values())\n    # Categories are disjoint: read tokens are not ordinary input again.\n    return sum(Decimal(usage[k]) * Decimal(prices[k])\n               for k in prices) / Decimal(1_000_000)\n\nuncached = worksheet({\"input\": 10000, \"write\": 0, \"read\": 0, \"output\": 1000})\ncreated = worksheet({\"input\": 0, \"write\": 10000, \"read\": 0, \"output\": 1000})\nreused = worksheet({\"input\": 0, \"write\": 0, \"read\": 10000, \"output\": 1000})\nassert uncached == Decimal(\"0.030\")\nassert created + reused == Decimal(\"0.047\")\nassert reused == Decimal(\"0.012\")\n```\n\nA failed accounting design reports 10,000 ordinary input tokens and the same 10,000 cached read tokens for the repeated prefix. It charges both categories and overstates the worksheet. A different failure assumes a hit merely because the policy text repeats, ignoring an earlier changing block or route limitations.[source-21]\n\nPerturb one condition: no second request arrives before the cache is reusable. The creation overhead no longer earns a later saving. The nearest alternative, ordinary uncached input, wins for this one-off worksheet under the stated assumptions. For production, inspect actual usage, provider eligibility and current rates rather than extrapolating from these constants. An overnight evaluation suite may justify a separate batch experiment, but this computation did not submit one. Resume by checking category definitions and price mode before recalculating anything.\n",
+  "prediction": {
+    "prompt": "Predict the budget effect of replacing cheap cache-read usage with cache-creation usage under the fixture’s fictional rates.",
+    "answer": "The baseline is within budget; the perturbed cache-creation case exceeds it.",
+    "explanation": "Both use disjoint token categories and explicit fictional prices. cache_identity_trace demonstrates local prefix equality only, never observed native cache hits."
+  },
+  "exercises": [
+    {
+      "prompt": "24 transfer: Design single, layered and rolling cache layouts for Meridian, stating the distinct reuse assumption of each.",
+      "hints": [
+        "Order stable material before changing material.",
+        "Layers should correspond to different update cadences.",
+        "Rolling means growing identical earlier turns, not permanent retention of noise."
+      ],
+      "solution": "Single: tools and stable instructions plus policy corpus, breakpoint before the ticket. Layered: one boundary after stable tools/instructions and another after policy, so policy updates can preserve the earlier layer. Rolling: retain eligible identical conversation turns and move the intended reusable boundary as turns append. Verify route limits, lifetime and usage separately.",
+      "explanation": "A block-identity simulation tests intended layout only. Real eligibility and hits require native documentation and actual usage evidence; compaction may still be preferable when context becomes harmful."
+    },
+    {
+      "prompt": "24 transfer: Explain why a token cap is not automatically a hard dollar guarantee when usage or prices are unknown.",
+      "hints": [
+        "Include repeated calls and output categories.",
+        "Unknown rates cannot support exact arithmetic.",
+        "Bound calls and concurrency, disclose what remains unknown."
+      ],
+      "solution": "A per-request cap leaves input, reasoning/output accounting, retries, tool costs and concurrent requests to consider. Without reliable rates and usage, enforce conservative call/token/concurrency limits and a stop policy; do not advertise an exact monetary guarantee. A live extension requires explicit budget consent and current pricing.",
+      "explanation": "The cap is useful but narrower than the claim. Real spend control needs all cost-bearing paths accounted for and bounded."
+    },
+    {
+      "prompt": "24 transfer: Specify safe batch-result handling when results arrive out of submission order and one item fails.",
+      "hints": [
+        "Use stable case IDs rather than positions.",
+        "Keep failed status separate from missing output.",
+        "Retry only under an explicit per-item bounded policy."
+      ],
+      "solution": "Map each result by the submitted stable custom ID, reject unknown or duplicate IDs, retain failure and missing-result statuses, and rerun only eligible failed items under bounded authorization. Grade completed items separately and report incomplete coverage rather than fabricating results.",
+      "explanation": "Asynchronous ordering is not semantic correspondence. ID-based correlation and explicit failures preserve the evaluation record."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q21",
+      "stem": "A Meridian cost report lists the same prefix as ordinary input and cache-read tokens. What should be checked first?",
+      "options": [
+        "Whether the model wrote a more confident answer.",
+        "Whether batching can be enabled for every live request.",
+        "Whether disjoint usage categories were double counted.",
+        "Whether the project root has a longer CLAUDE.md."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Accounting definitions must be correct before optimization conclusions are meaningful.",
+      "distractor_explanations": [
+        "Confidence is not a billing category. Semantic evaluation wins for answer quality, not arithmetic correctness.",
+        "Batching may suit delayed work; it cannot repair an erroneous cost formula.",
+        "",
+        "More instructions may increase input but do not explain duplicate accounting by themselves."
+      ]
+    },
+    {
+      "id": "q22",
+      "stem": "Requests reuse a large policy, but a random block precedes it. Why might a native prefix cache miss?",
+      "options": [
+        "Output token prices determine prefix equality.",
+        "Earlier prefix divergence can prevent intended reuse.",
+        "A local equality trace proves actual provider cache state.",
+        "Any repeated text anywhere guarantees a cache hit."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The ordered prefix and route eligibility matter, not semantic repetition alone.",
+      "distractor_explanations": [
+        "Output pricing affects economics, not whether the input prefix is identical.",
+        "",
+        "A local trace shows a precondition only. Actual usage evidence wins for a real cache-hit claim.",
+        "Repeated content after a differing prefix is not sufficient. Prefix-aligned stable content wins when supported and eligible."
+      ]
+    },
+    {
+      "id": "q23",
+      "stem": "Select TWO Meridian tasks that favor an asynchronous batch experiment over immediate interactive processing.",
+      "options": [
+        "A tool turn that must complete before the current user response.",
+        "A person waiting for a live eligibility clarification.",
+        "A nightly backlog audit with delayed results acceptable.",
+        "An overnight independent regression set with stable case IDs."
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Batching fits independent latency-tolerant work; it does not replace an immediate tool conversation.",
+      "distractor_explanations": [
+        "The current turn depends on that result. Batch becomes plausible for a separately scheduled back-office task.",
+        "Interactive latency is binding here. Batch wins only if the user explicitly accepts delayed handling.",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "q24",
+      "stem": "Output dominates a fictional worksheet, cache reuse is rare, and latency must remain interactive. What is the most targeted first experiment?",
+      "options": [
+        "Move every request into a delayed batch automatically.",
+        "Add cache breakpoints without inspecting output.",
+        "Assume missing usage means no billing occurred.",
+        "Tighten unnecessary output and retest semantic quality."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Target the dominant component and preserve quality constraints.",
+      "distractor_explanations": [
+        "Batching wins for latency-tolerant work, which this scenario excludes.",
+        "Breakpoints win when stable eligible prefixes are repeatedly read, not merely because caching exists.",
+        "Unknown usage is missing evidence, not zero cost. Conservative call limits help while accounting is repaired.",
+        ""
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "budget-cap",
+    "steps": [
+      "Main specialized Python lab, 15–25 minutes. Working directory: your repository root, the folder containing LABS.md (authored checkout: /root/claude-developer-foundations). Read `workbench/labs.py:lab24` and `workbench/engineering.py:cost`, `FICTIONAL_PRICES`, and `cache_prefix_trace`. Predict before running: Does moving the same 8,000 tokens from cache_read to cache_write cross the unchanged fictional USD 0.01 ceiling, and which cost component dominates?",
+      "From that repository root run `python -m workbench lab 24 --variant baseline`. Inspect inputs.usage, result.usage_disjoint, components_usd, total_usd, dominant_component and within_budget: cached reads fit the stated fictional ceiling. Read the actual JSON report; do not invent provider output.",
+      "Before the second run, record the changed input and predict the result: cache_read changes from 8000 to 0 and cache_write from 0 to 8000; ordinary input, output, price constants and ceiling remain unchanged.",
+      "From the same repository root run `python -m workbench lab 24 --variant perturbed`. Compare components_usd, dominant_component and within_budget: cache_write becomes dominant and the budget is exceeded. Inspect cache_identity_trace separately: prefix equality is local evidence, not observed provider cache hits. Explain the invariant without merely copying decision text.",
+      "Verify the safety report has zero paid calls and zero external effects. An intentional authored denial can be a successful experiment. A command/import/runtime error is not a passing check; confirm the repository root and inspect the named implementation. Save the decisive field and one next action to resume without restarting the course.",
+      "Optional supplemental browser simulation only: use the separate budget-cap fixture, predict its changed input, then compare its baseline and perturbed fixed transcripts. It does not execute the specialized Python commands and cannot substitute for their results."
+    ],
+    "expected_observation": "Main Python lab: the cache-read worksheet is within the fictional ceiling; moving those tokens to cache creation exceeds it. Token categories stay disjoint; no billing, native cache or batch service is exercised. Supplemental browser fixture only: Baseline request is within the hard output cap; perturbed request exceeds it and is denied. This is arithmetic, not provider billing.",
+    "transfer_note": "The main task is the lesson-specific Python workbench lab 24; its commands execute local authored algorithms, not a model request. The separate browser budget-cap fixture is supplemental and tests only its narrow fixed simulation. Neither establishes live provider behavior, universal safety or native product-surface operation; preserve the stated local protocol and capability limitations."
+  },
+  "retrieval_prompts": [
+    "Why can cache creation cost more than an unreused ordinary input?",
+    "How do single, layered and rolling breakpoints differ?",
+    "Which missing evidence prevents an exact production savings claim?"
+  ],
+  "completion_checklist": [
+    "I predicted and inspected the lesson 24 baseline and perturbed invariant: Moving 8,000 tokens from cache reads to cache creation changes the dominant cost component and crosses the hypothetical budget.",
+    "I attempted three changed-requirement exercises and can explain the nearest plausible alternative.",
+    "I can name what is deterministic, what is documentation-only and what remains unverified.",
+    "I saved one resume action; optional depth and live access are not core completion requirements."
+  ],
+  "sources": [
+    {
+      "id": "source-20",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+      "title": "Streaming messages"
+    },
+    {
+      "id": "source-21",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+      "title": "Prompt caching"
+    },
+    {
+      "id": "source-22",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+      "title": "Batch processing"
+    },
+    {
+      "id": "source-33",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+      "title": "Token counting"
+    },
+    {
+      "id": "source-34",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+      "title": "Thinking"
+    },
+    {
+      "id": "source-35",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+      "title": "Effort"
+    },
+    {
+      "id": "source-37",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+      "title": "Pricing"
+    },
+    {
+      "id": "source-38",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "title": "Define success criteria and build evaluations"
+    }
+  ],
+  "next": "25"
+}

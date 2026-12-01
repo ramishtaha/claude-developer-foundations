@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "Supplemental legacy protocol URL validation only; no central citation IDs added or renumbered.",
+  "count": 2,
+  "sources": [
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+      "resolved_url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+      "title": "Lifecycle - Model Context Protocol",
+      "accessed_date": "2026-12-01",
+      "http_status": 200,
+      "protocol_revision": "2025-11-25",
+      "raw_sha256": "418df2d997f65be814c5f34aa77f26dc1e8776574fc02bdafd5619f284b18245",
+      "text_sha256": "2b42a498155b2ec0e17eabfaedd8e3fa8e5badfe095056398be747199a60859d",
+      "private_raw_basename": "legacy-mcp-lifecycle.raw",
+      "private_text_basename": "legacy-mcp-lifecycle.txt",
+      "short_evidence_snippets": [
+        "The initialization phase",
+        "initialize",
+        ": Capability negotiation and protocol version agreement"
+      ],
+      "central_ledger_source_id": null,
+      "limitations": "Supplemental official URL/body validation for LABS.md legacy references only; not central-ledger additions, implementation execution or full protocol conformance."
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "resolved_url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "title": "Tools - Model Context Protocol",
+      "accessed_date": "2026-12-01",
+      "http_status": 200,
+      "protocol_revision": "2025-11-25",
+      "raw_sha256": "c6ba9cc4e7d942dc0fd4091ff83df7c42123e77469b3bde0a268025251230253",
+      "text_sha256": "2ce58b6a792e5ec1404aa160c3896b3cf0d62e4ecbe4a292b7fa0e0d99f4d640",
+      "private_raw_basename": "legacy-mcp-tools.raw",
+      "private_text_basename": "legacy-mcp-tools.txt",
+      "short_evidence_snippets": [
+        "tools/list",
+        "tools/call",
+        "\"inputSchema\""
+      ],
+      "central_ledger_source_id": null,
+      "limitations": "Supplemental official URL/body validation for LABS.md legacy references only; not central-ledger additions, implementation execution or full protocol conformance."
+    }
+  ]
+}

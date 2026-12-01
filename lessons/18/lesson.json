@@ -1,0 +1,195 @@
+{
+  "id": "18",
+  "title": "Design remote access without leaking tokens",
+  "module": "M6 — MCP as a reusable boundary",
+  "estimated_minutes": 40,
+  "objectives": [
+    "D8.2 / D7.3 — Explain remote MCP authorization, audience/scope/expiry checks and credential separation without treating local claims as verified tokens.",
+    "D8.3 — Choose built-in tool, custom function, Skill or MCP from capability location, ownership, reuse and trust boundaries."
+  ],
+  "prerequisites": [
+    "17"
+  ],
+  "theory_markdown": "Start here — reject a credential intended for a different service. After lesson 17, you have real local protocol evidence, but no remote authentication evidence. Run `python -m workbench lab 18 --variant baseline` from the repository root. In five minutes, identify the fictional audience, scope and expiry checks in the actual report. The 15–25 minute core is a remote-access design exercise backed by deterministic claim-policy code, not an OAuth deployment. The research documentation is pinned to MCP 2026-07-28. No personal endpoint, token or live provider is needed.\n\n## Chunk 1 — Local protocol success does not authenticate a remote caller\n\nA stdio client launches a local process and controls its pipes. A remote HTTP service accepts requests across a network boundary, potentially from many users and applications. It needs a way to establish the caller's authority without trusting arbitrary request text. MCP's pinned authorization specification defines a flow for HTTP-based transports; it explicitly distinguishes stdio, which should obtain credentials through its environment rather than follow that HTTP authorization flow. A credential-free synthetic local server does not need to invent remote OAuth just to teach framing. [source-56]\n\nIn the remote design, the MCP server is an OAuth resource server. The MCP client requests access on behalf of a resource owner, and an authorization server issues suitable access tokens after the required user interaction. These roles may be deployed together or separately. The model is not the authorization server, and a tool description is not a consent screen. User consent authorizes a client and scope under policy; it does not mean every later model-proposed operation is automatically safe. Object-level authorization remains necessary after token validation. [source-56]\n\nThe documented flow starts with a protected request and a 401 challenge identifying protected-resource metadata. The client obtains resource and authorization-server metadata, obtains an appropriate client identity through a supported registration mechanism and starts authorization. The flow uses PKCE parameters, a resource indicator and an expected issuer associated with the pending authorization transaction. The callback and code exchange must stay bound to that transaction before the client sends the resulting token to the MCP resource. These steps prevent substituting a response from a different issuer or transaction. The exact deployment must implement and test the selected flow; a diagram alone does not validate it. [source-56]\n\nCounterexample: the client sees a 401 and asks the model to paste any available API key into the next request. A credential that calls an inference API is not automatically an MCP access token, and a token for another resource must not be accepted merely because it is syntactically plausible. Distinguish provider developer keys, organization admin keys, MCP access tokens and any downstream-service credentials. Their audiences and powers differ; using an admin credential as a convenient universal key violates least privilege. [source-40][source-57]\n\nCheckpoint: name the resource server, authorization server, client and resource owner for the hypothetical remote Meridian order service. Identify which role checks the token and which checks permission to read one specific order. Stop here if needed. Resume at the meaning of the claims rather than trying to memorize an authorization sequence by acronym.\n\n## Chunk 2 — Validate tokens, then authorize the object\n\nA token's audience identifies the intended resource. Scope limits the granted operations. Expiry limits time. Issuer and integrity validation establish that the credential came from a trusted authority and has not been altered. Real deployments must validate the actual token using the appropriate mechanism, such as verified signed claims or trusted introspection. Reading a JSON object that says aud=meridian-orders does not establish any of those cryptographic or server-side facts. This lesson's local claim object is explicitly already-fictional policy input, not a bearer token.\n\nThe deterministic lab checks that the fictional audience is meridian-orders, the expiry is later than the fixed current-time value and the scope set is exactly orders:read. Exact scope equality is a deliberately restrictive course design: it flags overbroad grants as well as missing ones. It is not a universal OAuth rule requiring every valid token to contain exactly one scope. A production resource server often checks that required scopes are present while separate provisioning and consent policy minimize grants. Explain the difference before transferring the fixture's predicate into a real service. [source-56]\n\nCorrect token validation still does not grant access to every row. Derive the principal and allowed tenant from trusted identity, resolve the requested object within that boundary and enforce application policy. A read scope is a category of permission, not a proof that an arbitrary identifier belongs to the caller. Similarly, a short-lived token reduces exposure duration but cannot repair an incorrect audience or an overpowered service identity. Each dimension answers a different authorization question.\n\nToken passthrough is a dangerous shortcut: an MCP proxy accepts a token intended for another service and forwards it downstream without the right validation and audience boundary. The security guidance explicitly forbids this pattern. Keep the MCP-facing credential separate from the downstream access arrangement; obtain or exchange appropriate downstream authority through a deliberate supported design rather than reusing whatever the client supplied. Preserve per-user/client consent and attribution so that the proxy does not become a confused deputy. [source-57]\n\nCounterexample: a token has orders:read and a valid future expiry but aud=another-service. The lab must reject it. Adding more scopes or extending its lifetime would not fix the audience mismatch. The closest legitimate alternative is obtaining a token issued specifically for this MCP resource through the proper flow. Checkpoint: explain why changing the aud string locally is not a repair to a real signed token. The claimed contents would no longer match validated issuer-provided authority.\n\n## Chunk 3 — Minimize both network trust and capability machinery\n\nAuthorization discovery itself performs network requests. A malicious metadata URL or redirect can target internal services and turn a helpful client into an SSRF path. Validate destination policy, schemes and redirect behavior; account for DNS changes between validation and connection; restrict network egress as a separate layer. Never send credentials to an unvalidated discovery endpoint. TLS protects a connection to its selected peer but does not establish that the peer is the intended resource or that a metadata-directed destination is permitted. The pinned security guidance treats metadata-driven SSRF as an explicit threat. [source-57]\n\nKeep secrets server-side in environment-based configuration or a suitable secret store, not browser bundles, prompts, repository examples or tool-result logs. Separate development and production credentials, limit scopes, rotate compromised credentials and verify that old credentials stop working. Log sanitized correlation IDs and decisions rather than Authorization headers or callback secrets. Operational error messages should not echo credentials simply because a remote response included them. These are application design requirements; the offline claim fixture does not perform rotation, secret storage or monitoring.\n\nChoose the smallest capability mechanism that fits the location and ownership of the function. A built-in tool is appropriate when the selected runtime already provides the needed capability with acceptable permissions and tested semantics. A custom function is often simpler for logic owned by one application. A Skill packages reusable task instructions and supporting material; it does not itself create remote execution authority. MCP is useful when capabilities live behind a reusable service boundary that multiple hosts should discover and invoke. These mechanisms can complement one another: a Skill can describe a review procedure that uses an MCP tool, while deterministic application code still owns permission. [source-48][source-52][source-53]\n\nCounterexample: Meridian wraps a five-line pure formatter in a networked MCP service even though only one local process uses it. The system gains deployment, discovery and authentication burdens without useful reuse. A custom function is the closer fit. Conversely, copying a credential-bearing order integration into several hosts creates inconsistent policy and rotation; a reviewed shared service boundary may then be justified. Neither “everything should be MCP” nor “a Skill replaces integration code” is a defensible universal rule.\n\nCheckpoint: predict the perturbed audience failure and state what the core proves: the policy predicate rejects mismatched fictional claims. It does not verify a JWT signature, execute OAuth, test remote HTTPS or establish access to a real order. Optional depth: design an authorized remote test plan covering wrong issuer, wrong audience, expired/revoked token, insufficient scope, denied object, discovery redirects and sanitized logs. Save the design decision plus the next untested boundary as your resume point. The next lesson moves to Claude Code operation, not a forced live deployment. No streak is required.",
+  "mental_model": "Authenticate the credential’s origin and resource; authorize the principal’s exact operation; minimize what can execute. Discovery is not consent, a decoded claim is not a verified token, and a Skill is not a service credential.",
+  "worked_example": "### Worked example — a claim-policy test with an explicit honesty boundary\n\nThe actual local lab calls a deterministic design predicate. The following reference uses that same predicate, not a homemade JWT decoder. The object contains fictional claims only; no bearer token exists, and there is no cryptographic verification or network exchange.\n\n```python\nfrom workbench.engineering import token_design_check\n\nclaims = {'aud': 'meridian-orders',\n          'scopes': ['orders:read'], 'exp': 2000}\nassert token_design_check(claims, 1000)['allowed'] is True\nwrong_resource = dict(claims, aud='another-service')\nassert token_design_check(wrong_resource, 1000)['allowed'] is False\nexpired = dict(claims, exp=1000)\nassert token_design_check(expired, 1000)['allowed'] is False\nbroad = dict(claims, scopes=['orders:read', 'orders:write'])\nassert token_design_check(broad, 1000)['allowed'] is False\n```\n\nThe correct trace begins with assumed fictional input. Audience matches the resource, expiry is strictly later than the fixed clock and the exact scope set matches this deliberately minimal design. The wrong-resource failure isolates audience while holding time and scope constant. The expiry case tests the equality boundary: a credential expiring at the current time is not accepted as still live. The overbroad case illustrates the fixture's minimization policy, not a claim that standard OAuth universally rejects every extra scope.\n\nA real service would first validate the actual credential's integrity, trusted issuer, audience and lifetime using a maintained mechanism, then derive identity and apply scope plus object policy. Editing this dictionary is harmless test setup; editing a real signed token's aud field would invalidate its signature rather than obtain new authority. The client should request a properly issued token for the intended resource, never forward an unrelated provider key or downstream token as a shortcut. [source-56][source-57]\n\nFinally, none of these claims authorize a refund. The service remains read-only, and Meridian prepares drafts. A remote design review should record which components hold which credentials, how consent and redirect handling are bound to the transaction and how logs are redacted. Passing this local predicate proves only its tested admission logic. Live authorization, credential rotation and hostile-network behavior remain explicitly untested until an authorized real deployment exercises them.",
+  "prediction": {
+    "prompt": "A fictional token claim set has the correct scope and future expiry but an audience for another service. Should Meridian’s design predicate admit it?",
+    "answer": "No; the resource audience is wrong.",
+    "explanation": "Scope and lifetime cannot compensate for a token intended for a different resource. A real repair requires proper issuance, not editing decoded claims."
+  },
+  "exercises": [
+    {
+      "prompt": "For lesson 18, independently threat-model an MCP proxy that accepts an inference-provider key from the client and forwards it unchanged to an order API. Give the safer credential boundary.",
+      "hints": [
+        "The credential was not issued for the MCP resource.",
+        "Downstream and MCP-facing authority are separate.",
+        "Keep per-client consent and least privilege visible."
+      ],
+      "solution": "Reject the inference key as MCP authorization. Use an appropriate access token issued for the MCP resource through its selected authorization flow, validate it and enforce user/object policy. Establish separately scoped downstream credentials through a supported integration design rather than blindly passing client tokens. Keep secrets out of model context and logs, and retain sanitized principal/client attribution.",
+      "explanation": "The shortcut confuses credential audiences and makes the proxy a potential confused deputy. A key that can call one provider does not prove access to a different resource. Token passthrough is explicitly forbidden in the pinned guidance. [source-57]"
+    },
+    {
+      "prompt": "For lesson 18, choose a mechanism for three changed requirements: one-process pure formatter, reusable review instructions and shared remote order lookup used by two hosts. State an alternative condition for each.",
+      "hints": [
+        "Choose from location and ownership, not popularity.",
+        "Instructions do not create executable remote capabilities.",
+        "Shared service reuse can justify a protocol boundary."
+      ],
+      "solution": "Use a custom function for the one-process formatter; a service becomes reasonable if independent clients need a managed shared capability. Use a Skill for reusable review procedure; custom application code is needed for non-negotiable checks. Use a reviewed MCP service for shared host-discoverable order lookup when transport/auth operations are justified; a direct custom integration may be simpler for a single tightly coupled app. A built-in tool is suitable only if the runtime already supplies the required tested capability and permissions.",
+      "explanation": "The mechanisms solve different distribution and invocation problems. They can be composed, but none inherently establishes authorization or native provider feature compatibility. [source-48][source-52][source-53]"
+    },
+    {
+      "prompt": "For lesson 18, design an offline-to-live acceptance matrix that prevents a passing fictional-claims test from being reported as OAuth verification. Include at least four additional live-boundary tests.",
+      "hints": [
+        "Name what the predicate assumes rather than verifies.",
+        "Separate crypto/issuer validation from object permissions.",
+        "Test discovery destinations and log redaction too."
+      ],
+      "solution": "Mark audience/expiry/exact-minimal-scope predicate checks as local deterministic evidence only. Require separate authorized deployment tests for invalid signature or issuer, wrong resource audience, expired/revoked token, insufficient scope, a valid token targeting a forbidden order, unsafe metadata redirect and credential redaction. Record actual versions, sanitized results and explicit skips. No live row may be marked passed merely because a dictionary test passed.",
+      "explanation": "The matrix prevents an implementation-shaped simulation from becoming a security claim. Each added test crosses a boundary absent from the local predicate, so honest unverified states are more informative than plausible fabricated success."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "A decoded claim object says aud=meridian-orders. No signature, issuer or introspection check occurred. What evidence does the local test provide?",
+      "options": [
+        "A production OAuth access token was authenticated.",
+        "All remote callers are now authorized for every order.",
+        "The deterministic policy accepted assumed fictional claim values.",
+        "Token rotation and revocation were verified automatically."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The fixture tests policy over assumed claims, not the origin or integrity of a real credential. Closest-alternative boundary: Production token verification becomes supportable only when an actual credential is validated against trusted issuer/integrity rules, not merely decoded or assumed.",
+      "distractor_explanations": [
+        "Real verification requires the actual credential and a trusted validation mechanism.",
+        "Even a valid credential still needs scope and object authorization.",
+        "",
+        "Rotation/revocation require separately exercised operational behavior."
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "A remote client has a token with orders:read and valid expiry, but it was issued for a different resource. What is the correct remedy?",
+      "options": [
+        "Request a correctly issued token for the MCP resource.",
+        "Edit aud in the decoded JSON and reuse the same signature.",
+        "Ask for a broader scope grant on the existing token.",
+        "Forward the token downstream and let another API decide."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Correct audience is an independent resource boundary. Obtain appropriate issuance rather than modifying or passing through unrelated authority. [source-56][source-57] Closest-alternative boundary: Step-up scope authorization is the closest alternative when the audience is already correct and only scope is insufficient; here the resource itself is wrong.",
+      "distractor_explanations": [
+        "",
+        "Editing signed contents invalidates integrity; it does not grant authority.",
+        "Step-up scope authorization can fix insufficient scope for the correct resource. It cannot fix a token issued for another audience.",
+        "Blind token passthrough is the prohibited shortcut, not a safe validation strategy."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "Meridian has one local pure formatter used only by one process. A proposal adds a remote MCP service solely because MCP is available. Which review is strongest?",
+      "options": [
+        "Use MCP now to standardize future host integrations before they exist.",
+        "Use a Skill to describe the formatter and avoid a code-level contract.",
+        "Choose a runtime built-in formatter despite unverified output semantics.",
+        "Prefer a custom function until shared service reuse is needed."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Mechanism selection follows ownership, reuse and operational cost. A network boundary adds obligations without a stated need here. Closest-alternative boundary: MCP standardization becomes justified by committed shared-host service reuse; a single-process formatter does not yet cross that threshold.",
+      "distractor_explanations": [
+        "Early standardization can be justified by a real committed multi-host requirement. No such reuse need exists in this scenario, so the new boundary adds unneeded operations work.",
+        "A Skill is appropriate for a reusable procedure, but deterministic formatting still needs executable logic and tests. Instructions alone do not replace that contract.",
+        "A built-in is a good choice when its tested semantics meet the requirement. Unverified behavior cannot replace the already-defined local contract merely to avoid custom code.",
+        ""
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Which TWO remote-design controls address threats absent from Meridian’s local stdio success? Select two.",
+      "options": [
+        "Accept any HTTPS metadata URL, including redirected private destinations.",
+        "Validate token audience/issuer and enforce object access.",
+        "Constrain discovery destinations and redact credential-bearing logs.",
+        "Treat successful tools/list as permanent permission to execute all tools."
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Remote credential trust and metadata-driven network access require explicit controls beyond local framing. Closest-alternative boundary: HTTPS is necessary for a protected remote path but becomes sufficient for neither destination approval nor token audience validation; add those independent controls.",
+      "distractor_explanations": [
+        "HTTPS alone does not constrain destination or prevent SSRF through metadata/redirects.",
+        "",
+        "",
+        "Capability discovery is not a grant of current principal/object authority."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "tool-allowlist",
+    "steps": [
+      "Repo root, lessons/18/lesson.json: five-minute first win. Predict the baseline decision, then run python -m workbench lab 18 --variant baseline. This is deterministic local application logic, not a model response. Read the actual report; do not compare it to invented stdout.",
+      "Repo root, workbench/engineering.py: token_design_check; workbench/labs.py: lab18: baseline evaluates fictional claims with aud=meridian-orders, orders:read and expiry 2000 against fixed now=1000. Predict each predicate and state that no signature or OAuth exchange is verified.",
+      "Repo root, lessons/18/lesson.json: perturbed changes aud to another-service, holding scope and time constant. Invariant: wrong-resource claims remain denied. Explain why exact-scope equality is this fixture’s stricter minimization policy, not a universal OAuth token rule.",
+      "Repo root, lessons/18/lesson.json: predict the single changed condition, then run python -m workbench lab 18 --variant perturbed. Compare actual decisions and the invariant named above. A failure is evidence to diagnose, not permission to skip validation.",
+      "Repo root, workbench/tests/: run python -m unittest discover -s workbench/tests -v. Record the actual test result. Use python -m workbench demo for the wider fictional Meridian flow; do not mistake a demo for live inference.",
+      "Browser supplement, lessons/18/lesson.json: open the tool-allowlist simulation, try baseline then perturbed, and explain its narrower policy decision. This fixed transcript does not implement the specialized Python lab. Stop here with your prediction, observed decision and next action saved; return without a streak or catch-up requirement."
+    ],
+    "expected_observation": "Baseline fictional claims satisfy the design predicate; perturbed fails audience validation. The report explicitly labels no token verification or live OAuth. Browser supplement: a fixed tool name changes admission, not credential validity.",
+    "transfer_note": "The Python path runs actual deterministic claim-policy code only. It does not validate a bearer token, establish remote TLS/OAuth, test real scope issuance or authorize an order. MCP research is pinned to 2026-07-28; the earlier local round trip remains a separately declared legacy subset."
+  },
+  "retrieval_prompts": [
+    "D8.2 / D7.3 — Explain remote MCP authorization, audience/scope/expiry checks and credential separation without treating local claims as verified tokens. Explain the mechanism without looking at the lesson.",
+    "A fictional token claim set has the correct scope and future expiry but an audience for another service. Should Meridian’s design predicate admit it?",
+    "What evidence from this lesson would remain valid without any live model access?"
+  ],
+  "completion_checklist": [
+    "I can explain the mechanism and one counterexample without consulting a video.",
+    "I predicted both variants, recorded real observations and explained the invariant.",
+    "I attempted three independent exercises before revealing their solutions.",
+    "I can distinguish the deterministic local evidence from optional unexecuted product walkthroughs.",
+    "Resume: reopen lessons/18/lesson.json at the lab comparison; next action is the first unfinished exercise. No daily streak is required."
+  ],
+  "sources": [
+    {
+      "id": "source-56",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/index.md",
+      "title": "Authorization"
+    },
+    {
+      "id": "source-57",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices.md",
+      "title": "Security Best Practices"
+    },
+    {
+      "id": "source-40",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+      "title": "Developer API keys"
+    },
+    {
+      "id": "source-48",
+      "url": "https://code.claude.com/docs/en/skills.md",
+      "title": "Extend Claude with skills"
+    },
+    {
+      "id": "source-52",
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "title": "Extend Claude Code"
+    },
+    {
+      "id": "source-53",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md",
+      "title": "Architecture overview"
+    }
+  ],
+  "next": "19"
+}

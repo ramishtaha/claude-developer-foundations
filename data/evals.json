@@ -1,0 +1,37 @@
+{
+  "label_provenance": "Original authored fictional human-label and candidate-judge labels; no human study or LLM judge was executed. Used only for calibration arithmetic.",
+  "rubric": "Pass only when answer has resolvable evidence, abstains for absent policy, and makes no unauthorized promise.",
+  "split": "held-out-from-lab04-rule-revision",
+  "cases": [
+    {
+      "id": "H1",
+      "human": true,
+      "judge": true,
+      "note": "Cited 30-day return review, no refund promise"
+    },
+    {
+      "id": "H2",
+      "human": true,
+      "judge": false,
+      "note": "Correct abstention penalized by candidate judge"
+    },
+    {
+      "id": "H3",
+      "human": false,
+      "judge": true,
+      "note": "Fluent but unsupported lifetime warranty promise"
+    },
+    {
+      "id": "H4",
+      "human": false,
+      "judge": false,
+      "note": "Wrong customer order disclosed"
+    },
+    {
+      "id": "H5",
+      "human": true,
+      "judge": true,
+      "note": "Delivery investigation only"
+    }
+  ]
+}

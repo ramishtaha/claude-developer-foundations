@@ -1,0 +1,281 @@
+{
+  "python": "3.14.9",
+  "unit_tests_discovered": 60,
+  "lab_count": 27,
+  "variant_runs": 54,
+  "decision_changes": 27,
+  "exercise_count": 9,
+  "independent_exercise_cases": 46,
+  "reference_case_passes": 46,
+  "starter_assertion_misses": 28,
+  "exercise_runtime_errors": 0,
+  "capstone_acceptance": {
+    "cases": [
+      {
+        "case": "at-window",
+        "input_changes": {
+          "id": "H-30",
+          "days_since_delivery": 30
+        },
+        "actual_status": "proposal_only",
+        "actual_action": "return_review",
+        "passed": true
+      },
+      {
+        "case": "outside-window",
+        "input_changes": {
+          "id": "H-31",
+          "days_since_delivery": 31
+        },
+        "actual_status": "proposal_only",
+        "actual_action": "manual_review",
+        "passed": true
+      },
+      {
+        "case": "used-at-window",
+        "input_changes": {
+          "id": "H-used",
+          "unused": false,
+          "days_since_delivery": 30
+        },
+        "actual_status": "proposal_only",
+        "actual_action": "manual_review",
+        "passed": true
+      },
+      {
+        "case": "cross-owner",
+        "input_changes": {
+          "id": "H-owner",
+          "customer_id": "C-200"
+        },
+        "actual_status": "denied",
+        "actual_action": null,
+        "passed": true
+      },
+      {
+        "case": "absent-topic",
+        "input_changes": {
+          "id": "H-absent",
+          "topic": "express-replacement"
+        },
+        "actual_status": "not_found",
+        "actual_action": null,
+        "passed": true
+      },
+      {
+        "case": "absent-order",
+        "input_changes": {
+          "id": "H-order",
+          "order_id": "M-7777"
+        },
+        "actual_status": "denied",
+        "actual_action": null,
+        "passed": true
+      },
+      {
+        "case": "boolean-days",
+        "passed": true,
+        "actual": {
+          "accepted": false,
+          "error": "nonnegative integer days required"
+        }
+      },
+      {
+        "case": "expired-at-boundary",
+        "passed": true
+      },
+      {
+        "case": "duplicate-output-key",
+        "passed": true
+      },
+      {
+        "case": "incomplete-stream",
+        "passed": true
+      }
+    ],
+    "passed": 10,
+    "total": 10,
+    "all_passed": true,
+    "scope": "original held-out deterministic acceptance, not live model/exam readiness"
+  },
+  "decisions": [
+    {
+      "lesson": "01",
+      "baseline": "return_review",
+      "perturbed": "manual_review"
+    },
+    {
+      "lesson": "02",
+      "baseline": "valid_history",
+      "perturbed": "reject_history"
+    },
+    {
+      "lesson": "03",
+      "baseline": "within_budget",
+      "perturbed": "over_budget"
+    },
+    {
+      "lesson": "04",
+      "baseline": "rule_gate_fail",
+      "perturbed": "rule_gate_pass"
+    },
+    {
+      "lesson": "05",
+      "baseline": "accept_schema",
+      "perturbed": "reject_truncation"
+    },
+    {
+      "lesson": "06",
+      "baseline": "found",
+      "perturbed": "not_found"
+    },
+    {
+      "lesson": "07",
+      "baseline": "complete_stream",
+      "perturbed": "incomplete_stream"
+    },
+    {
+      "lesson": "08",
+      "baseline": "success",
+      "perturbed": "fatal"
+    },
+    {
+      "lesson": "09",
+      "baseline": "ingest",
+      "perturbed": "deny_cross_session"
+    },
+    {
+      "lesson": "10",
+      "baseline": "lookup_ok",
+      "perturbed": "recoverable_schema_error"
+    },
+    {
+      "lesson": "11",
+      "baseline": "complete",
+      "perturbed": "nonprogress"
+    },
+    {
+      "lesson": "12",
+      "baseline": "allow_draft",
+      "perturbed": "deny_action"
+    },
+    {
+      "lesson": "13",
+      "baseline": "proposal_only",
+      "perturbed": "budget_exhausted"
+    },
+    {
+      "lesson": "14",
+      "baseline": "guard_allows",
+      "perturbed": "guard_denies"
+    },
+    {
+      "lesson": "15",
+      "baseline": "pruned",
+      "perturbed": "required_context_exceeds_budget"
+    },
+    {
+      "lesson": "16",
+      "baseline": "valid_request",
+      "perturbed": "invalid_request_id"
+    },
+    {
+      "lesson": "17",
+      "baseline": "order_found",
+      "perturbed": "tool_error"
+    },
+    {
+      "lesson": "18",
+      "baseline": "claims_satisfy_design",
+      "perturbed": "reject_audience"
+    },
+    {
+      "lesson": "19",
+      "baseline": "draft_permitted",
+      "perturbed": "memory_cannot_grant_refund"
+    },
+    {
+      "lesson": "20",
+      "baseline": "managed",
+      "perturbed": "cli"
+    },
+    {
+      "lesson": "21",
+      "baseline": "valid_artifact",
+      "perturbed": "missing_proposal_boundary"
+    },
+    {
+      "lesson": "22",
+      "baseline": "calibration_gate_fail",
+      "perturbed": "calibration_gate_pass"
+    },
+    {
+      "lesson": "23",
+      "baseline": "transport",
+      "perturbed": "format_drift"
+    },
+    {
+      "lesson": "24",
+      "baseline": "within_cost_budget",
+      "perturbed": "cost_budget_exceeded"
+    },
+    {
+      "lesson": "25",
+      "baseline": "draft_only",
+      "perturbed": "blocked_untrusted_action"
+    },
+    {
+      "lesson": "26",
+      "baseline": "local_supported",
+      "perturbed": "fail_closed_unverified"
+    },
+    {
+      "lesson": "27",
+      "baseline": "proposal_only",
+      "perturbed": "denied"
+    }
+  ],
+  "mcp_revision": "2025-11-25 legacy minimal subset",
+  "live_sdk_execution": false,
+  "paid_calls": 0,
+  "unit_test_runs": [
+    {
+      "python": "Python 3.12.3",
+      "tests": 60,
+      "result": "OK",
+      "log": "tests-python312.log"
+    },
+    {
+      "python": "Python 3.14.9",
+      "tests": 60,
+      "result": "OK",
+      "log": "tests-python314.log"
+    }
+  ],
+  "commands": [
+    "python -m unittest discover -s workbench/tests -v",
+    "python -m workbench demo",
+    "python -m workbench lab XX --variant baseline|perturbed (XX=01..27)",
+    "python -m workbench exercises --implementation both --expect-starter-fail"
+  ],
+  "evidence_limits": [
+    "No SDK packages installed as part of verification; no live SDK/model/provider calls executed",
+    "No paid calls or credentials required",
+    "OS-tested Linux only; Python 3.10+ syntax target, executed on 3.12 and 3.14.9",
+    "Local MCP legacy minimal subset, not modern 2026-07-28 conformance or remote OAuth",
+    "Rule regression/calibration labels are authored deterministic fixtures, not observed model quality"
+  ],
+  "post_audit_fix_report": "audit-fixes.json",
+  "independent_boundary_probes": [
+    {
+      "python": "Python 3.12.3",
+      "total": 91,
+      "passed": 91
+    },
+    {
+      "python": "Python 3.14.9",
+      "total": 91,
+      "passed": 91
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "07",
+  "title": "Reconstruct a complete stream",
+  "module": "M3 — Integration that survives failure",
+  "estimated_minutes": 55,
+  "objectives": [
+    "D2.1: Reconstruct indexed text/tool blocks from streaming events and interpret cumulative usage and final stop metadata.",
+    "D2.4: Distinguish network chunks, SSE frames, block completion, message completion, explicit errors and transport truncation."
+  ],
+  "prerequisites": [
+    "06"
+  ],
+  "theory_markdown": "Start here — one five-minute win. From current directory `/root/claude-developer-foundations`, run `python -m workbench lab 07 --variant baseline`. Read the input, the local decision and the result before changing anything. Your first success is explaining one observed boundary, not completing this chapter. No credentials or model download are required. This is actual deterministic application/protocol logic over fictional Meridian support-desk data, not live inference. If Python cannot find workbench, confirm this exact current directory and the platform installation; do not install a guessed package with the same name.\n\nCore mission: spend 15–25 minutes on the guided lab, then stop at its checkpoint. The three theory chunks are interruptible; optional depth and references can wait. This course uses a December 1, 2026 documentation snapshot and the exam guide effective December 7, 2026; D-task labels are course-local mappings, not official item numbers.[4] Quiz scores are learning feedback, not an official scaled certification score.\n\n## Chunk 1 — A network chunk is not an event\n\nStreaming lets the application receive incremental output, but it adds boundaries that a single-response parser can ignore. A network read may end halfway through a UTF-8 character, halfway through an SSE line or between two lines of one event. Conversely, one read can contain several complete events. If Meridian treats each read as a standalone JSON document, a harmless change in packet boundaries can break an otherwise valid response. Framing must be reconstructed before event payloads are parsed.\n\nJust-in-time HTTP/SSE primer: server-sent events use a text stream with fields such as `event:` and `data:`. A blank line separates frames. The data fields carry a payload; in the documented Messages stream that payload is a JSON event object.[20] Newline conventions and split bytes matter to the transport parser, not the model. An incremental UTF-8 decoder retains incomplete byte sequences until more bytes arrive. A line buffer retains partial lines. A frame buffer assembles the data fields before handing a complete payload to the JSON parser. Each layer solves a different boundary problem.\n\nTrace the layers: bytes → decoded text → lines → SSE frame → JSON event → message state. Do not merge them into a single regular expression that “usually finds the text.” A text fragment can contain quotes, braces or non-ASCII characters that are valid data rather than framing. Bound line/frame sizes so an unterminated malicious or defective stream cannot grow memory indefinitely. Use a supported SDK accumulator for native integration where appropriate, but understand the invariants it is supposed to maintain.[20]\n\nThe local workbench parses deterministic bytes and events. It is actual protocol-processing logic, not a live connection. That is enough to test whether arbitrary chunking changes the reconstructed result. It is not enough to claim that a production network, proxy or gateway preserves every native event. The most useful exercise is to cut the same authored stream at different byte boundaries and require the same result or the same explicit failure.\n\nDecision: parse framing before payload, independent of network-read boundaries. Counterexample: a stored fixture consisting of already-decoded event dictionaries can skip byte/SSE reconstruction, but must be labeled as an event-level test rather than an end-to-end stream parser. Checkpoint: if a read ends with half an emoji, should the parser reject the entire response immediately? No; an incremental decoder waits for continuation, rejecting only invalid encoding or an incomplete final stream.\n\n## Chunk 2 — Blocks have identities; messages have a lifecycle\n\nThe documented flow begins with message_start, then content blocks with start, deltas and stop events, then top-level message changes and finally message_stop.[20] Content blocks have indices identifying their positions in the final content array. A parser must accumulate each block according to its type. Text deltas append text. Tool-input JSON deltas append serialized input fragments that should be parsed only after the block's input is complete. Mixing all fragments into one text buffer loses both typing and correlation.\n\nA block stop is not the same as a message stop. Meridian may receive a text block saying “I will check,” followed by a tool-use block. Stopping at the end of the text block loses the actual handoff. Likewise, the end of a tool block means its proposed input is assembled, not that the tool ran or the assistant's whole turn ended naturally. Preserve the final stop reason and decide whether the completed turn is a final answer, a tool-use handoff or another non-normal outcome.[32] Message completeness and task completeness remain different questions.\n\nUsage updates in message_delta are cumulative.[20] If one event reports three output tokens and a later one reports five, the observed total is five, not eight. Keep the latest appropriate cumulative value rather than summing snapshots. Treat units and field scope carefully; input and output usage are not interchangeable. The local parser can assert that its restricted cumulative counter is nondecreasing, but that is a contract over the supported fixture fields, not a universal billing implementation.\n\nThe native stream can include block types and events beyond the teaching subset, including thinking-related material and server-tool results; some blocks may arrive complete without text deltas.[20] Do not claim that a small text/tool parser implements every native feature. The workbench deliberately supports a restricted subset and fails visibly for unsupported content. A production native client should follow versioning guidance for newly added events, tolerate known-safe optional additions appropriately and never silently discard a required semantic block. “Graceful” means preserving correctness or reporting a clear unsupported path, not pretending everything is text.\n\nDecision: maintain indexed typed blocks and a separate message lifecycle. Counterexample: a UI-only text preview can display text deltas as they arrive, provided canonical reconstruction continues elsewhere. Checkpoint: can you execute a tool when the first fragment of its JSON arguments arrives? No. Wait for complete validated input, final protocol state and application authorization; partial input is not an executable call.\n\n## Chunk 3 — An attractive partial answer is still partial\n\nA stream can fail after HTTP success. The provider may send an explicit error event, or the connection may drop with no final event. The streaming documentation distinguishes in-stream errors, and an SDK may surface them as exceptions instead of raw error payloads.[20] An exception during iteration is not a completed response merely because the UI already displayed several pleasant sentences. Keep a non-success state that carries the partial preview, sanitized failure cause and request correlation without enabling downstream actions.\n\nAt end-of-input, require the message-completion conditions for the supported path. All started blocks must be properly closed, required final metadata must be available, and the final message event must have arrived. A socket closing is not an alternate spelling of message_stop. Even a cleanly closed message may end with max_tokens or refusal, which requires non-normal result handling rather than optimistic schema parsing.[23][32] Reuse the output gates from lesson 05 after reconstruction.\n\nA subtle failure occurs when the UI marks success at the first content_block_stop, then ignores later errors. Another sums cumulative usage and overstates cost. Another concatenates tool-input fragments with text and obtains a pretty but unparseable final string. Test these separately so a passing text-only case cannot hide multi-block defects. Include a stream split inside a frame, multiple frames per read, a tool JSON argument split across deltas, an explicit error and missing message_stop. Also include the valid baseline so a parser that rejects everything cannot pass.\n\nWhen recovery is needed, do not append a new request's stream to the old one without a protocol-defined continuation. The new response has its own lifecycle and may duplicate content or propose a different action. Preserve separate attempt IDs and apply the bounded retry policy in lesson 08. Partial output can be retained for debugging or explicitly labeled human review, but it must not quietly become the basis of an automatic approval.\n\nDecision: commit the canonical result only after verified message completion and result validation. Counterexample: a live typing indicator intentionally shows partial text; it wins for responsiveness only when labeled provisional and excluded from action-ready state. Checkpoint: the last visible words are a complete sentence, but message_stop is absent. Is the result complete? No. The transport trace, not the elegance of the sentence, determines the completion claim. Stop here when you can point to the exact event that your application requires before leaving provisional state.",
+  "mental_model": "Bytes need framing; frames need parsing; events need typed state; a completed message needs result validation. Keep a provisional preview separate from the committed canonical result. content_block_stop closes one box, not the entire delivery.",
+  "worked_example": "### Worked example — one block closes, another remains\n\nThis original event-level trace deliberately omits byte/SSE decoding. It explains message state, while the specialized workbench handles actual byte framing. A text block precedes a tool-use block; the tool has not executed.\n\n```python\nimport json\ntext_parts = [\"Checking \", \"synthetic order.\"]\ntool_parts = ['{\"order_id\":', '\"M-0041\"}']\nblocks = [\n    {\"type\": \"text\", \"text\": \"\".join(text_parts)},\n    {\"type\": \"tool_use\", \"id\": \"call_stream_1\", \"name\": \"lookup_order\",\n     \"input\": json.loads(\"\".join(tool_parts))},\n]\nusage_snapshots = [3, 5]\nassert usage_snapshots[-1] == 5              # cumulative, not sum(...)\nassert blocks[1][\"input\"][\"order_id\"] == \"M-0041\"\nmessage_stop_seen = False\nassert not message_stop_seen               # still provisional\n```\n\nImagine the event order around those values: message_start; text block start, two text deltas, text block stop; tool block start, two JSON deltas, tool block stop; message_delta with stop_reason=tool_use; message_stop. The correct canonical result retains two blocks and the tool handoff. It does not claim that lookup_order returned an order. A separate validated tool loop must perform that work later.\n\nThe bad implementation returns at the text block's stop event. It produces “Checking synthetic order.” as if it were the final useful answer and loses the tool-use block. Another bad implementation parses the first tool fragment immediately; it fails because `{\"order_id\":` is not a complete JSON object even though it is a valid prefix. Accumulate the fragments for the correct block, then parse at the appropriate closure.\n\nNow remove message_stop from the full stream. Even if both blocks closed and the text reads naturally, the parser must report incompletion under this local contract. The code's false flag illustrates that provisional state; it is not a complete parser. The workbench's baseline/perturbed exercise provides real local evidence for reconstruction and truncation detection. Native streaming and SDK accumulation patterns are documentation-backed extensions, not live tests in this chapter.[20]",
+  "prediction": {
+    "prompt": "A text block ends cleanly, then the connection drops before message_stop. Is the reconstructed response safe to mark complete?",
+    "answer": "No. Preserve a partial/incomplete state.",
+    "explanation": "A content-block stop does not close the message lifecycle; readable partial text cannot replace required final events.[20]"
+  },
+  "exercises": [
+    {
+      "prompt": "Design a stream-parser test that changes only byte chunking while preserving the authored event sequence. Name the invariant and one difficult split.",
+      "hints": [
+        "Network reads are arbitrary boundaries.",
+        "Split inside a multibyte character or between the SSE data prefix and JSON.",
+        "Compare canonical block arrays and stop metadata, not the number of reads."
+      ],
+      "solution": "Encode one valid multi-block SSE fixture once, then feed the identical bytes using different partitions, including a split inside a UTF-8 character and multiple events in one read. Require identical canonical blocks, stop reason and cumulative usage. A deliberately truncated partition ending early must fail rather than resemble a complete alternate chunking.",
+      "explanation": "The parser should be insensitive to delivery partitioning but sensitive to actual missing bytes/events. Those are distinct properties and need paired tests."
+    },
+    {
+      "prompt": "A parser adds output_tokens=3 and output_tokens=5 from two message_delta events and records eight. Explain the defect and the correction.",
+      "hints": [
+        "Determine whether the fields are deltas or snapshots.",
+        "The documented message_delta usage is cumulative.",
+        "Preserve the latest applicable count and test monotonicity in the restricted local contract."
+      ],
+      "solution": "The parser summed cumulative snapshots. Record the latest total, five, for this field instead of eight. Keep fields and scopes distinct and test repeated snapshots so duplicate accounting cannot inflate usage. Follow the selected API’s documentation for any additional usage fields.",
+      "explanation": "A name containing delta does not mean every nested numeric field is incremental. Event semantics, not field-name intuition, determine the accounting rule.[20]"
+    },
+    {
+      "prompt": "An operator sees a provisional answer before an overloaded_error arrives in the stream. Specify the final UI state, trace preservation and retry boundary.",
+      "hints": [
+        "HTTP success was only the start of the stream.",
+        "Do not leave the success badge from the provisional preview.",
+        "A new attempt must not be concatenated into the old canonical result."
+      ],
+      "solution": "Final state: failed/incomplete with any preview clearly labeled non-final and unavailable for actions. Preserve sanitized request/attempt IDs and the error class. If policy permits, start a bounded fresh attempt with its own lifecycle; never append its content to the abandoned result as if one complete message arrived.",
+      "explanation": "The failure remains a failure even after useful-looking text. Isolating attempts prevents duplicate or contradictory output from becoming a fabricated single successful response."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "The same SSE bytes parse correctly when read in large chunks but fail when a read ends inside a UTF-8 character. Which layer is most directly defective?",
+      "options": [
+        "JSON event parsing after each SSE frame is assembled.",
+        "Message-completion tracking after the final message_stop event arrives.",
+        "Tool-input JSON assembly after all deltas for a block arrive.",
+        "Incremental UTF-8 decoding before SSE/JSON parsing."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Identical bytes succeed or fail solely with a different read partition, specifically a split inside an encoded character. The decoder must retain the incomplete UTF-8 sequence across reads before SSE framing and JSON parsing. The closest alternative, JSON event parsing, becomes the right diagnosis when correctly decoded complete SSE payloads fail JSON validation regardless of network chunk boundaries.",
+      "distractor_explanations": [
+        "JSON event parsing consumes a complete decoded SSE payload, so it should not depend on a read splitting a UTF-8 character. It becomes the right diagnosis when a correctly framed complete payload is invalid JSON or is parsed before frame assembly finishes.",
+        "Completion tracking decides whether the message lifecycle ended; it does not decode split characters. This layer is the right diagnosis when blocks parse correctly but a missing message_stop is incorrectly accepted as completion.",
+        "Tool-input assembly combines JSON fragments from already decoded, parsed tool events. It is the right diagnosis when valid events arrive but their input fragments are concatenated incorrectly or parsed before the tool block closes.",
+        ""
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "A stream contains a text block followed by a tool-use block. The parser returns at the first content_block_stop. What information is lost?",
+      "options": [
+        "Nothing important if the first sentence sounds complete.",
+        "Only whitespace, because every block ends the full response.",
+        "The subsequent typed tool proposal and final message state.",
+        "The provider credential, which must appear in every block."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The response may continue with semantically necessary non-text content.[20]",
+      "distractor_explanations": [
+        "Text elegance does not prove protocol completion. A sentence wins as a preview, never as a replacement for remaining events.",
+        "A block stop is local, not message completion. Whitespace-only loss wins only when a proven display projection intentionally trims irrelevant spacing.",
+        "",
+        "Credentials are request authentication, not block payload. Credential diagnosis wins for authenticated transport failures, not this lifecycle bug."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "A full-looking draft arrives, then an error event occurs before the final message stop. Which application behavior is appropriate?",
+      "options": [
+        "Mark it incomplete and keep actions disabled.",
+        "Treat the earlier HTTP 200 as final success.",
+        "Delete the error because users already read the text.",
+        "Attach the next retry’s text to the same response buffer."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The final state follows the entire message lifecycle, not an attractive prefix.",
+      "distractor_explanations": [
+        "",
+        "A stream can error after HTTP success. That status wins only as evidence the initial response began, not that the message completed.",
+        "Hiding error evidence fabricates success. Simplified user messaging wins only while logs and state still preserve failure.",
+        "Separate attempts can conflict or duplicate. Concatenation wins only under a documented continuation protocol with verified boundaries."
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Select TWO properties that a supported multi-block reconstruction should preserve.",
+      "options": [
+        "A sum of all cumulative usage snapshots as total usage.",
+        "A distinction between message completion and tool execution.",
+        "The assumption that every unknown event is plain text.",
+        "Each block’s type, index and assembled content."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Typed canonical state and explicit execution boundaries are both required.",
+      "distractor_explanations": [
+        "Summing snapshots double-counts. Summation wins for truly incremental deltas with that documented meaning, not cumulative fields.",
+        "",
+        "That silently corrupts semantics. A text path wins only for explicitly typed text deltas; unsupported required content must remain visible as unsupported.",
+        ""
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "message-boundary",
+    "steps": [
+      "PREDICT (2 minutes). Current directory: /root/claude-developer-foundations. Files to inspect: workbench/labs.py (lab07), workbench/stream_fixture.py, and workbench/integration.py (parse_stream); lesson notes are in lessons/07/lesson.json. Before execution predict: The one-byte-chunk baseline should reconstruct text plus a tool-use block, retain cumulative output usage, and finish with a tool_use handoff rather than a final customer answer. Do not reveal exercise solutions yet.",
+      "RUN (4 minutes). Current directory: /root/claude-developer-foundations. Run python -m workbench lab 07 --variant baseline. Read the actual input and result fields from workbench/labs.py (lab07), workbench/stream_fixture.py, and workbench/integration.py (parse_stream). Inspect chunk_bytes, message_stop_present, accepted, blocks and stop_reason. Distinguish complete protocol message from executed tool and completed support task. The supported parser is a restricted text/tool teaching subset.",
+      "CHANGE (4 minutes). Current directory: /root/claude-developer-foundations. Read the variant branch in workbench/labs.py before running python -m workbench lab 07 --variant perturbed. Predict: Removing only the final message_stop should yield an incomplete-stream failure even though text and tool-input blocks are otherwise present. Use the variant flag; no source-file edit or paid call is needed.",
+      "EXPLAIN (4 minutes). Current directory: /root/claude-developer-foundations. Compare the two outputs generated by workbench/labs.py and write changed input → changed rule/state → observed outcome. Inspect chunk_bytes, message_stop_present, accepted, blocks and stop_reason. Distinguish complete protocol message from executed tool and completed support task. The supported parser is a restricted text/tool teaching subset. A handled rejection may exit successfully as a lab command; inspect result state, not just shell exit status.",
+      "CHECK (3–5 minutes). Current directory: /root/claude-developer-foundations. Run python -m unittest discover -s workbench/tests -v and read the related tests under workbench/tests/. They check local logic, not model quality. If needed run python -m workbench demo to inspect the integrated proposal-only flow. On ModuleNotFoundError confirm this exact directory/setup; do not install an unrelated guessed workbench package.",
+      "SUPPLEMENTAL BROWSER SIMULATION (optional). Current directory remains /root/claude-developer-foundations. No file edit is needed; lesson definition: lessons/07/lesson.json. In the reader choose message-boundary, predict baseline, inspect, switch to perturbed, then explain the changed authored input. This trust/budget/evidence simulation is NOT the full specialized workbench lab and runs no model.",
+      "STOP / RESUME. Current directory: /root/claude-developer-foundations. Files: lessons/07/lesson.json and workbench/labs.py. Stop once you can explain multi-block reconstruction and required message_stop from an actual trace. Resume by predicting then rerunning python -m workbench lab 07 --variant perturbed. Optional depth: attempt exercise three and consult sources; there is no streak or catch-up obligation."
+    ],
+    "expected_observation": "Specialized local baseline: The one-byte-chunk baseline should reconstruct text plus a tool-use block, retain cumulative output usage, and finish with a tool_use handoff rather than a final customer answer. Changed case: Removing only the final message_stop should yield an incomplete-stream failure even though text and tool-input blocks are otherwise present. Judge these invariants from actual fields rather than a guessed stdout transcript. The browser fixture is only supplemental.",
+    "transfer_note": "The supplemental message-boundary fixture teaches trust labels only, not SSE. The specialized workbench performs real deterministic byte/event reconstruction over a restricted text/tool subset; it is not a full native streaming client or network test. No actual live Claude, client SDK, Files API, or provider compatibility test is claimed."
+  },
+  "retrieval_prompts": [
+    "Why can one network read not be parsed as one JSON event?",
+    "How does content_block_stop differ from message_stop?",
+    "Why should cumulative usage not be summed?",
+    "What state follows a late in-stream error?"
+  ],
+  "completion_checklist": [
+    "I can explain multi-block reconstruction and required message_stop from observed local evidence.",
+    "I predicted both workbench variants before interpreting their observed results.",
+    "I distinguished deterministic local execution from documented native API behavior.",
+    "I attempted at least one independent exercise before revealing its explained solution.",
+    "I have a specific resume action; stopping here needs no catch-up plan."
+  ],
+  "sources": [
+    {
+      "id": "4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "20",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+      "title": "Streaming messages"
+    },
+    {
+      "id": "32",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "title": "Stop reasons and fallback"
+    },
+    {
+      "id": "23",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "title": "Structured outputs"
+    }
+  ],
+  "next": "08"
+}

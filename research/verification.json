@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "snapshot_date": "2026-12-01",
+  "registered_sources": 89,
+  "distinct_canonical_url_resources": 87,
+  "distinct_raw_content_hashes": 88,
+  "distinct_substantive_official_documentation_pages": 45,
+  "distinct_primary_provider_documentation_pages": 7,
+  "sources_with_public_evidence": 89,
+  "domains": 8,
+  "updated_skills": 24,
+  "proposed_modules": 9,
+  "proposed_lessons": 27,
+  "uncovered_tasks": [],
+  "citation_counts": {
+    "COURSE-CONTRACT.md": 58,
+    "research/EXAM-RESEARCH.md": 61,
+    "research/pedagogy.md": 28
+  },
+  "raw_source_hash_and_verbatim_checks": 89,
+  "full_raw_documents_in_public_research": [],
+  "pedagogy_original_sources_mapped": 28,
+  "pedagogy_sources_reused": 5,
+  "pedagogy_sources_newly_retrieved": 23,
+  "converter_pin": {
+    "source_id": 89,
+    "commit": "971ae6389bbb9a0e19e6f099f5353cc8d30f86a6",
+    "raw_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+    "excerpt_sha256": "4fb17b49646cc3cae6f8437febdc68a03a9ddb6890c502bcae25158b513c70d9",
+    "lines": [
+      121,
+      134
+    ],
+    "static_only": true
+  },
+  "audit_fix_evidence": {
+    "review": "review/research-audit.md",
+    "issues_addressed": [
+      "R1",
+      "R2"
+    ],
+    "baseline_registered_sources": 65,
+    "pedagogy_original_sources": 28,
+    "reused_existing_sources": 5,
+    "new_original_pedagogy_sources": 23,
+    "additional_commit_pinned_sources": 1,
+    "changed_scope": "research/ and COURSE-CONTRACT.md only; no lesson/platform/capstone edits",
+    "runtime_verification": "none; public source retrieval and static inspection only"
+  },
+  "recorded_audit_repair_checks": {
+    "recorded": true,
+    "all_commands_passed": true,
+    "commands": 6,
+    "regression_tests_passed": 8,
+    "tested_file_hashes_match": true,
+    "evidence_file": "research/evidence/audit-fix-checks.json"
+  },
+  "not_verified": [
+    "lesson implementation",
+    "live API/provider behavior",
+    "user exam eligibility",
+    "publication or repository state"
+  ],
+  "formatting_refresh": {
+    "changed_file": "research/SOURCE-MANIFEST.md",
+    "prior_sha256": "2efa144e43db149224eb1a15f13a2829d05d98e1c748f6c9ebd63e5ecbff7e2d",
+    "current_sha256": "66d2119438e0b57ad9cb1a5c209792d213eb10cde47f7e8bb503fc97bd445823",
+    "normalization": "Remove ASCII spaces/tabs at each line end; retain line count, LF separators and all other bytes.",
+    "normalized_prior_equals_current": true,
+    "changed_line_count": 9,
+    "changes": [
+      {
+        "line": 232,
+        "removed_trailing_bytes": 1
+      },
+      {
+        "line": 247,
+        "removed_trailing_bytes": 1
+      },
+      {
+        "line": 270,
+        "removed_trailing_bytes": 1
+      },
+      {
+        "line": 283,
+        "removed_trailing_bytes": 1
+      },
+      {
+        "line": 829,
+        "removed_trailing_bytes": 2
+      },
+      {
+        "line": 851,
+        "removed_trailing_bytes": 2
+      },
+      {
+        "line": 852,
+        "removed_trailing_bytes": 2
+      },
+      {
+        "line": 853,
+        "removed_trailing_bytes": 2
+      },
+      {
+        "line": 854,
+        "removed_trailing_bytes": 2
+      }
+    ],
+    "other_previously_tested_files_unchanged": true,
+    "prior_evidence_sha256": "f9c6630bb511d411d8d426a5925782f10522dcd7045414eb399f21d942cbdd12"
+  },
+  "supplemental_legacy_url_validation": {
+    "file": "research/evidence/legacy-mcp-url-validation.json",
+    "sha256": "9e26e3a2cd6c0884da387e0f0db4a9c5c5f2b680bda9232c73e80e1d9c9ec616",
+    "count": 2,
+    "not_in_central_source_total": true
+  },
+  "final_release_checks": [
+    {
+      "command": [
+        "/root/.hermes/cache/scratch/claude-course-research/.venv/bin/python",
+        "-B",
+        "research/verify_research.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"snapshot_date\": \"2026-12-01\",\n  \"registered_sources\": 89,\n  \"distinct_canonical_url_resources\": 87,\n  \"distinct_raw_content_hashes\": 88,\n  \"distinct_substantive_official_documentation_pages\": 45,\n  \"distinct_primary_provider_documentation_pages\": 7,\n  \"sources_with_public_evidence\": 89,\n  \"domains\": 8,\n  \"updated_skills\": 24,\n  \"proposed_modules\": 9,\n  \"proposed_lessons\": 27,\n  \"uncovered_tasks\": [],\n  \"citation_counts\": {\n    \"COURSE-CONTRACT.md\": 58,\n    \"research/EXAM-RESEARCH.md\": 61,\n    \"research/pedagogy.md\": 28\n  },\n  \"raw_source_hash_and_verbatim_checks\": 0,\n  \"full_raw_documents_in_public_research\": [],\n  \"pedagogy_original_sources_mapped\": 28,\n  \"pedagogy_sources_reused\": 5,\n  \"pedagogy_sources_newly_retrieved\": 23,\n  \"converter_pin\": {\n    \"source_id\": 89,\n    \"commit\": \"971ae6389bbb9a0e19e6f099f5353cc8d30f86a6\",\n    \"raw_sha256\": \"8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1\",\n    \"excerpt_sha256\": \"4fb17b49646cc3cae6f8437febdc68a03a9ddb6890c502bcae25158b513c70d9\",\n    \"lines\": [\n      121,\n      134\n    ],\n    \"static_only\": true\n  },\n  \"audit_fix_evidence\": {\n    \"review\": \"review/research-audit.md\",\n    \"issues_addressed\": [\n      \"R1\",\n      \"R2\"\n    ],\n    \"baseline_registered_sources\": 65,\n    \"pedagogy_original_sources\": 28,\n    \"reused_existing_sources\": 5,\n    \"new_original_pedagogy_sources\": 23,\n    \"additional_commit_pinned_sources\": 1,\n    \"changed_scope\": \"research/ and COURSE-CONTRACT.md only; no lesson/platform/capstone edits\",\n    \"runtime_verification\": \"none; public source retrieval and static inspection only\"\n  },\n  \"recorded_audit_repair_checks\": {\n    \"recorded\": true,\n    \"all_commands_passed\": true,\n    \"commands\": 6,\n    \"regression_tests_passed\": 8,\n    \"tested_file_hashes_match\": true,\n    \"evidence_file\": \"research/evidence/audit-fix-checks.json\"\n  },\n  \"not_verified\": [\n    \"lesson implementation\",\n    \"live API/provider behavior\",\n    \"user exam eligibility\",\n    \"publication or repository state\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/root/.hermes/cache/scratch/claude-course-research/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research",
+        "-p",
+        "test_verify_research.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_complete_public_pack_passes (test_verify_research.ProvenanceVerifierTests.test_complete_public_pack_passes) ... ok\ntest_converter_claim_hash_mismatch_rejected (test_verify_research.ProvenanceVerifierTests.test_converter_claim_hash_mismatch_rejected) ... ok\ntest_empty_provider_evidence_rejected (test_verify_research.ProvenanceVerifierTests.test_empty_provider_evidence_rejected) ... ok\ntest_missing_provider_metadata_rejected (test_verify_research.ProvenanceVerifierTests.test_missing_provider_metadata_rejected) ... ok\ntest_mutable_converter_url_rejected (test_verify_research.ProvenanceVerifierTests.test_mutable_converter_url_rejected) ... ok\ntest_unknown_pedagogy_citation_rejected (test_verify_research.ProvenanceVerifierTests.test_unknown_pedagogy_citation_rejected) ... ok\ntest_unmapped_original_source_rejected (test_verify_research.ProvenanceVerifierTests.test_unmapped_original_source_rejected) ... ok\ntest_wrong_pedagogy_source_link_rejected (test_verify_research.ProvenanceVerifierTests.test_wrong_pedagogy_source_link_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.853s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/root/.hermes/cache/scratch/claude-course-research/.venv/bin/python",
+        "-B",
+        "research/verify_research.py",
+        "--raw-dir",
+        "/root/.hermes/cache/scratch/claude-course-research",
+        "--output",
+        "research/verification.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"snapshot_date\": \"2026-12-01\",\n  \"registered_sources\": 89,\n  \"distinct_canonical_url_resources\": 87,\n  \"distinct_raw_content_hashes\": 88,\n  \"distinct_substantive_official_documentation_pages\": 45,\n  \"distinct_primary_provider_documentation_pages\": 7,\n  \"sources_with_public_evidence\": 89,\n  \"domains\": 8,\n  \"updated_skills\": 24,\n  \"proposed_modules\": 9,\n  \"proposed_lessons\": 27,\n  \"uncovered_tasks\": [],\n  \"citation_counts\": {\n    \"COURSE-CONTRACT.md\": 58,\n    \"research/EXAM-RESEARCH.md\": 61,\n    \"research/pedagogy.md\": 28\n  },\n  \"raw_source_hash_and_verbatim_checks\": 89,\n  \"full_raw_documents_in_public_research\": [],\n  \"pedagogy_original_sources_mapped\": 28,\n  \"pedagogy_sources_reused\": 5,\n  \"pedagogy_sources_newly_retrieved\": 23,\n  \"converter_pin\": {\n    \"source_id\": 89,\n    \"commit\": \"971ae6389bbb9a0e19e6f099f5353cc8d30f86a6\",\n    \"raw_sha256\": \"8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1\",\n    \"excerpt_sha256\": \"4fb17b49646cc3cae6f8437febdc68a03a9ddb6890c502bcae25158b513c70d9\",\n    \"lines\": [\n      121,\n      134\n    ],\n    \"static_only\": true\n  },\n  \"audit_fix_evidence\": {\n    \"review\": \"review/research-audit.md\",\n    \"issues_addressed\": [\n      \"R1\",\n      \"R2\"\n    ],\n    \"baseline_registered_sources\": 65,\n    \"pedagogy_original_sources\": 28,\n    \"reused_existing_sources\": 5,\n    \"new_original_pedagogy_sources\": 23,\n    \"additional_commit_pinned_sources\": 1,\n    \"changed_scope\": \"research/ and COURSE-CONTRACT.md only; no lesson/platform/capstone edits\",\n    \"runtime_verification\": \"none; public source retrieval and static inspection only\"\n  },\n  \"recorded_audit_repair_checks\": {\n    \"recorded\": true,\n    \"all_commands_passed\": true,\n    \"commands\": 6,\n    \"regression_tests_passed\": 8,\n    \"tested_file_hashes_match\": true,\n    \"evidence_file\": \"research/evidence/audit-fix-checks.json\"\n  },\n  \"not_verified\": [\n    \"lesson implementation\",\n    \"live API/provider behavior\",\n    \"user exam eligibility\",\n    \"publication or repository state\"\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "source_counts_scope": "89 central registered URLs; two supplemental legacy URL validations are not added to that count."
+}

@@ -1,0 +1,83 @@
+{
+  "snapshot_date": "2026-12-01",
+  "scope": "R1/R2 provenance repair; no paid inference or lesson/platform/capstone verification",
+  "commands": [
+    {
+      "command": [
+        "/root/.hermes/installs/8a4017c4cabfe15f/environments/42a81fde5508408bb6bbfc1dbb6d93dd/venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research",
+        "-p",
+        "test_verify_research.py",
+        "-v"
+      ],
+      "cwd": "repository root",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_complete_public_pack_passes (test_verify_research.ProvenanceVerifierTests.test_complete_public_pack_passes) ... ok\ntest_converter_claim_hash_mismatch_rejected (test_verify_research.ProvenanceVerifierTests.test_converter_claim_hash_mismatch_rejected) ... ok\ntest_empty_provider_evidence_rejected (test_verify_research.ProvenanceVerifierTests.test_empty_provider_evidence_rejected) ... ok\ntest_missing_provider_metadata_rejected (test_verify_research.ProvenanceVerifierTests.test_missing_provider_metadata_rejected) ... ok\ntest_mutable_converter_url_rejected (test_verify_research.ProvenanceVerifierTests.test_mutable_converter_url_rejected) ... ok\ntest_unknown_pedagogy_citation_rejected (test_verify_research.ProvenanceVerifierTests.test_unknown_pedagogy_citation_rejected) ... ok\ntest_unmapped_original_source_rejected (test_verify_research.ProvenanceVerifierTests.test_unmapped_original_source_rejected) ... ok\ntest_wrong_pedagogy_source_link_rejected (test_verify_research.ProvenanceVerifierTests.test_wrong_pedagogy_source_link_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.810s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/root/.hermes/installs/8a4017c4cabfe15f/environments/42a81fde5508408bb6bbfc1dbb6d93dd/venv/bin/python",
+        "/root/.hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "research/ledger.json",
+        "verify",
+        "COURSE-CONTRACT.md",
+        "--evidence"
+      ],
+      "cwd": "repository root",
+      "exit_code": 0,
+      "stdout": "info: stats: 154 prose sentence(s), 64 with declared provenance (42%) — 64 cited, 0 marked [unverified] (a sentence may be both); 58 distinct source(s) cited, 89 in ledger (89 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [1], [6], [9], [13], [14], [15], [16], [26], [27], [59], [60], [66], [67], [68], [69], [70], [71], [72], [73], [74], [75], [76], [77], [78], [79], [80], [81], [82], [83], [85], [87]\ncitations OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/root/.hermes/installs/8a4017c4cabfe15f/environments/42a81fde5508408bb6bbfc1dbb6d93dd/venv/bin/python",
+        "/root/.hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "research/ledger.json",
+        "verify",
+        "research/EXAM-RESEARCH.md",
+        "--evidence"
+      ],
+      "cwd": "repository root",
+      "exit_code": 0,
+      "stdout": "info: stats: 78 prose sentence(s), 38 with declared provenance (49%) — 38 cited, 0 marked [unverified] (a sentence may be both); 61 distinct source(s) cited, 89 in ledger (89 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [6], [13], [14], [15], [16], [26], [27], [60], [66], [67], [68], [69], [70], [71], [72], [73], [74], [75], [76], [77], [78], [79], [80], [81], [82], [83], [85], [87]\ncitations OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/root/.hermes/installs/8a4017c4cabfe15f/environments/42a81fde5508408bb6bbfc1dbb6d93dd/venv/bin/python",
+        "/root/.hermes/skills/research/grounded-citations/scripts/sources.py",
+        "--ledger",
+        "research/ledger.json",
+        "verify",
+        "research/pedagogy.md",
+        "--evidence"
+      ],
+      "cwd": "repository root",
+      "exit_code": 0,
+      "stdout": "info: stats: 208 prose sentence(s), 20 with declared provenance (10%) — 20 cited, 0 marked [unverified] (a sentence may be both); 28 distinct source(s) cited, 89 in ledger (89 with evidence quotes)\nwarn: registered in the ledger but not cited in this draft: [1], [2], [3], [4], [5], [6], [7], [8], [10], [11], [12], [13], [14], [15], [16], [17], [18], [20], [22], [24], [25], [26], [27], [28], [29], [30], [31], [32], [33], [34], [35], [36], [37], [38], [40], [41], [42], [43], [44], [45], [46], [47], [48], [49], [50], [51], [52], [53], [54], [55], [56], [57], [58], [59], [60], [61], [62], [63], [64], [65], [80]\ncitations OK\n",
+      "stderr": ""
+    }
+  ],
+  "regression_tests_passed": 8,
+  "tested_file_sha256": {
+    "COURSE-CONTRACT.md": "9ce43f91faa23249422801c307a421847720888277ddf39044a7cc4dab037f06",
+    "research/EXAM-RESEARCH.md": "f30db15c5a113c78193d785a19e7a986590d587261632c1915a1b62dd099e3cf",
+    "research/pedagogy.md": "732351b5a1eca951c3b4d5195f68960d4a7ad3e3e53e8e5daf66a79541796b45",
+    "research/source-manifest.json": "e2592b0d26ae6b404cacaa01784bb8e2356b6383c3c8729aa9d332625acd6da6",
+    "research/SOURCE-MANIFEST.md": "2efa144e43db149224eb1a15f13a2829d05d98e1c748f6c9ebd63e5ecbff7e2d",
+    "research/ledger.json": "3fc96048fdec64145112dc9059dbee83d6e7f674c28ed20875e6a49367dd6c11",
+    "research/verify_research.py": "c3c0fa5b4626b5ed22d236f0f63fc03ab331b08f3c9e96964109abc8e34cfbcb",
+    "research/test_verify_research.py": "525638f54fc7f187a3876124f5efe1a77808bd4c0d60eeb8b4d35f39e117dcc5",
+    "research/README.md": "355f98944a502af0ef877a0fd905f1cd65cfd2caaa6c331834d43db33220286b",
+    "research/evidence/snippets.jsonl": "7e3356463e3351cb090513fabb385507a1305bd7cfb2112612fac234f189dbc8",
+    "research/evidence/retrievals.json": "e7e8ff7ba57efa397b4e8b20510675dee159d001b5b1f4a6775d80984ba10e18"
+  }
+}

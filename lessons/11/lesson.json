@@ -1,0 +1,185 @@
+{
+  "id": "11",
+  "title": "Own the tool loop",
+  "module": "M4 — Useful tools under hard limits",
+  "estimated_minutes": 40,
+  "objectives": [
+    "D1.2 / D2.1 — Preserve assistant content and correlate client tool_result blocks by tool_use_id in the next user turn.",
+    "D1.3 — Terminate a tool loop with explicit budgets, non-progress detection and honest incomplete outcomes."
+  ],
+  "prerequisites": [
+    "10"
+  ],
+  "theory_markdown": "Start here — find the missing link between a proposed tool call and its result. After lesson 10, you know how a tool handles one request; now you own the conversation around it. Run `python -m workbench lab 11 --variant baseline` from the repository root and inspect the deterministic proposal-script trace. Five minutes is enough to identify a call ID and its matching result. Spend 15–25 minutes on the core; save the remaining exercises for another sitting if helpful. No provider key is needed and the authored messages are not a captured model conversation.\n\n## Chunk 1 — The conversation is a protocol state machine\n\nA client-tool response is not the same as an answer to the user. Claude proposes a structured operation in an assistant message. Your application validates and authorizes it, executes the client tool, then sends its outcome back in a user message containing a `tool_result` block. That block names the original proposal through `tool_use_id`. The model can then interpret the result on another request. A call identifier connects two protocol events; the order identifier inside the input names a business object. Confusing these identifiers can attach a valid result to the wrong request. [source-63]\n\nA useful state model is READY → WAITING_FOR_TOOLS → READY → COMPLETE, with explicit FAILED and INCOMPLETE exits. READY means the transcript can support another model request. WAITING_FOR_TOOLS means there are unresolved proposals. COMPLETE means a final usable response has been validated, not merely that a tool finished. The application must track state independently of the model's text. A sentence saying “all done” inside a tool-use turn is not a sufficient transition to COMPLETE.\n\nThe Messages API is stateless by default. Preserve prior messages, append the response's complete content as an assistant message unchanged, then append the next user message. Content may include multiple blocks; flattening it into a string can discard tool-use structure or alter blocks that the protocol expects to remain intact. Keep the protocol history separate from a human-readable debug summary. A summary can help a support engineer but cannot replace the actual assistant content in the pending tool round. [source-62]\n\nSuppose two calls request order status and policy text. The results may finish in either order. Correlation must use unique call IDs, not list position, tool name or whichever result arrived first. Collect the required results into the next user turn with their original IDs. Tool-result blocks should precede any ordinary text in that turn; do not insert an unrelated assistant message between proposal and results. Errors still need correlation: return an error result for the failed client call, rather than dropping the call and hoping the model infers what happened. [source-63]\n\nCounterexample: a loop puts the lookup result into a new assistant message because “the assistant used the tool.” That describes agency in English but violates the client-tool message shape. The result is application-supplied input to the next inference, so it uses a user turn. Checkpoint: draw one assistant `tool_use` and one user `tool_result` with the same call ID. Explain why the business order ID cannot replace that link. Stop here; next time resume at stop reasons, not by reconstructing every prior paragraph.\n\n## Chunk 2 — Stop reasons decide which transition is legal\n\nBranch on the response's stop reason and content, not on whether it contains printable text. `tool_use` means the model has requested tool execution; the loop must resolve the proposed client calls through the guarded dispatcher. `end_turn` means the model completed its turn, after which your application still validates whether the result meets its own task contract. `max_tokens` is a limit exit, not evidence that the sentence or proposed argument object is complete. A truncated response must not be sent to a sensitive tool merely because a substring looks like JSON. Other documented stop reasons have their own handling; unknown values need an explicit unsupported path rather than a default-success branch. [source-32]\n\nSeparate client tools from provider-executed server tools. A custom `lookup_order` is executed by Meridian's application. A provider server tool is executed on the provider side and can have different blocks and continuation semantics. A universal “execute everything named tool” loop can accidentally rerun an operation already handled elsewhere or reject supported server-tool content as malformed client input. Route by the specific tool contract, and fail visibly when the chosen route is unsupported. This lesson's executable lab is deliberately a custom client-tool harness, not proof of every provider tool feature. [source-9]\n\nBefore execution, validate the entire proposal set. Unknown tool names, duplicate call IDs and wrong argument types are integration problems or denied proposals, not reasons to execute a partial arbitrary subset silently. Preserve an auditable decision for each request. In a read-only parallel batch, independent calls may run concurrently after admission. For stateful operations, dependencies and authorization can require a sequence. Parallelism is a scheduling choice, not evidence of independence.\n\nCounterexample: a response includes one safe lookup and one unauthorized action. The loop executes both before checking permissions to avoid delaying the user. A later error message cannot undo the side effect. The check belongs before dispatch, and sensitive action execution must remain unreachable without authorization. If your policy allows continuing the safe read, record that the write was denied and return the corresponding error result; do not pretend the entire batch succeeded.\n\nCheckpoint: a tool result has arrived, but the model has not yet synthesized an answer. Is the task complete? No. It has completed a tool phase. A final response could still hallucinate an ETA absent from the evidence, so application-level answer checks remain necessary. Conversely, when final synthesis is impossible within budget, preserve the known facts and label the overall task incomplete. Completion is an application contract, not a convenient word in the transcript.\n\n## Chunk 3 — A productive loop must be bounded\n\nThe smallest useful bound is a finite number of model rounds or tool attempts checked in code. But a turn cap alone does not bound wall-clock duration if each tool can hang, and it does not bound cost if one request can allocate arbitrary output. Use separate limits for rounds, tool calls, deadlines and request budgets, with clear counting semantics. State whether the initial model request counts as a round. Check admission before starting another operation; decrementing after dispatch permits one extra call at the boundary.\n\nNon-progress detection catches loops that remain technically within budget but have stopped learning. For a read-only lookup, compare a signature derived from tool name, canonical validated arguments and relevant result state. Repeating the same request with the same result after no meaningful context change is evidence of stagnation. Do not compare raw serialized dictionaries if key order can differ. Also do not assume every repeated call is useless: a retry after an explicitly transient failure or a refresh after a real external update can be meaningful. Make that exception visible in the policy rather than disabling detection globally.\n\nStore the reason for stopping. “Budget exhausted,” “repeated unresolved lookup” and “invalid tool request” suggest different next actions. A safe incomplete outcome can include the facts established so far, unresolved questions and a resumable state reference. It should not claim a final recommendation if mandatory evidence was never obtained. Resume from a persisted safe checkpoint with a new explicit budget, not by accidentally inheriting an infinite counter from a prior process.\n\nCounterexample: the system asks the model to stop after three attempts, but leaves `while True` around the API call. The prompt expresses a preference; it cannot enforce the bound when the model repeats, a gateway alters messages or a developer accidentally removes the instruction. A deterministic counter remains effective even when the next proposal is adversarial. The offline lab uses authored proposals to prove precisely that admission behavior. It cannot establish how often a live model would enter the loop.\n\nCheckpoint: predict the perturbed trace before running it. Identify which invariant should remain true even if the proposal repeats indefinitely: no operation starts after its hard budget or after a definitive deny decision. The core finish line is a correctly correlated round trip plus an explicit bounded exit, not a long transcript. Optional depth: design how cancellation propagates from a user closing the ticket window to an in-flight read and its pending transcript state. Save the last complete turn and stop reason as your resume point; no streak or all-day session is required.",
+  "mental_model": "Assistant proposal → guarded execution → user tool_result with the original call ID → next inference. A tool ending is not a conversation ending; a hard limit ending is not a successful task ending.",
+  "worked_example": "### Worked example — annotated synthetic client-tool turn\n\nThis is an authored protocol sketch, not recorded provider output. It demonstrates the exact location of the result and the correlation link. The tool's synthetic fact is intentionally small so that message structure is the thing being studied.\n\n```python\nassistant_content = [\n    {'type': 'text', 'text': 'I will look up that order.'},\n    {'type': 'tool_use', 'id': 'call-meridian-1',\n     'name': 'lookup_order', 'input': {'order_id': 'M-2041'}}]\nmessages = [{'role': 'user', 'content': 'Has M-2041 shipped?'}]\nmessages.append({'role': 'assistant', 'content': assistant_content})\nmessages.append({'role': 'user', 'content': [\n    {'type': 'tool_result', 'tool_use_id': 'call-meridian-1',\n     'content': '{\"order_id\":\"M-2041\",\"status\":\"shipped\"}'}]})\n\nassert messages[-2]['content'] is assistant_content\nassert messages[-1]['role'] == 'user'\nassert messages[-1]['content'][0]['tool_use_id'] == \\\n       messages[-2]['content'][1]['id']\n```\n\nThe first assertion shows that the content blocks remain unchanged rather than being flattened to text. The second shows the result's role. The third compares the tool-use ID, not `M-2041`: the latter identifies an order and could appear in several calls during the same conversation. A subsequent request would send this preserved history. No request is made by this sketch.\n\nFor the failure case, imagine a second call named `call-meridian-2` asks for a different order. If a slow first result is labeled with the second ID, both the JSON and the business data may be individually valid while the conversation is false. Validate the pending-ID set, reject duplicate or unknown results and associate each result with its admitted request. Mark a failed client execution with an appropriately correlated error result instead of inventing a shipment state.\n\nNow add a two-round admission rule in application code. If a synthetic model script asks for the same lookup indefinitely, the next admission after the limit must fail before executing another lookup. Reporting a safe incomplete exit is the correct result of that test. A different stop reason such as truncation requires its own branch; the presence of a recognizable tool name is not permission to execute partial arguments. This example proves a shape through assertions, not live API acceptance or model reasoning quality.",
+  "prediction": {
+    "prompt": "Two read-only tools complete in reverse order. Should results be linked by completion order or original call IDs?",
+    "answer": "Use each original call ID.",
+    "explanation": "Scheduling changes arrival order. Protocol correlation names the request and survives that reordering."
+  },
+  "exercises": [
+    {
+      "prompt": "For lesson 11, independently repair a batch where assistant calls c-a and c-b but the next user turn contains results c-a and c-a. Give validation and recovery acceptance criteria.",
+      "hints": [
+        "Compare sets only after detecting duplicates.",
+        "Every pending ID must resolve once; no unknown ID may appear.",
+        "Preserve the original assistant turn and build the complete result batch from admitted calls."
+      ],
+      "solution": "Reject the duplicate result batch before sending another model request. Track pending IDs {c-a,c-b}, validate uniqueness, then require the result-ID set to equal the pending set. Recover the actual result for c-b or produce a truthful correlated execution error if it failed. Do not relabel the second c-a result merely to satisfy cardinality.",
+      "explanation": "Two results are not necessarily two resolved calls. Set equality alone can conceal duplicates if the system has already lost the original cardinality. Recovery must restore the real mapping, not only its appearance."
+    },
+    {
+      "prompt": "For lesson 11, define a three-round loop budget including the initial inference. The third response asks for another tool. Specify a safe policy and off-by-one tests.",
+      "hints": [
+        "Separate model rounds from admitted tool calls.",
+        "Choose whether tools may execute when no synthesis round remains.",
+        "Assert no fourth inference and make the incomplete exit explicit."
+      ],
+      "solution": "One defensible policy reserves a synthesis round: after receiving a tool-use response on the final allowed inference, deny additional execution and mark the task incomplete because no further synthesis is funded. Test first and second rounds proceed when allowed, the third tool-use exits incomplete, and no fourth inference or extra tool dispatch starts. If a different policy executes final reads, it must still state that only raw facts, not a completed synthesis, can be returned.",
+      "explanation": "A budget needs counting semantics and an exit contract. There is not one universal policy for final-round reads, but silently running a fourth inference breaks the declared cap. This exercise chooses a conservative policy that avoids gathering evidence it cannot interpret."
+    },
+    {
+      "prompt": "For lesson 11, design non-progress detection that ignores JSON key order but permits one bounded retry after a temporary read failure. Supply a stagnant pair and a legitimate retry pair.",
+      "hints": [
+        "Use validated canonical arguments, not raw serialized text.",
+        "Classify the previous result and record whether retry permission was consumed.",
+        "A repeated successful result without changed state differs from a transient failure followed by success."
+      ],
+      "solution": "Use a canonical signature of tool name and sorted validated argument pairs plus relevant evidence revision. A success for M-2041 followed by an identical success with no state change is stagnant. UNAVAILABLE followed by a permitted retry that succeeds is progress; retain a one-retry counter and deadline. A second unchanged temporary failure exhausts that local retry policy even if the global turn cap remains.",
+      "explanation": "Non-progress is about information gain under a stated policy, not merely repeated spelling. Canonicalization avoids false distinctions from dictionary order. The retry exception stays bounded so that temporary failures cannot become an infinite exemption."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "A custom lookup returns a valid row. The app appends it as an assistant message and immediately requests synthesis. What is the primary repair?",
+      "options": [
+        "Append a user tool_result with the original tool_use_id.",
+        "Put the row into the system prompt to increase priority.",
+        "Rename the business order ID to match the call ID.",
+        "Remove the previous assistant tool_use to shorten context."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Client tool outcomes return in the next user turn as correlated tool_result blocks; keep the assistant proposal intact. [source-63][source-62] Closest-alternative boundary: Pruning old messages can be appropriate after completed tool rounds under a safe context policy; it cannot delete the still-pending assistant proposal.",
+      "distractor_explanations": [
+        "",
+        "System placement is appropriate for trusted application instructions, not for replacing the tool-result protocol.",
+        "Business identifiers and protocol identifiers serve different purposes and must remain separate.",
+        "Pruning completed history may be useful later, but deleting the pending proposal destroys the correlation context."
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "A Meridian agent repeats a successful read with identical validated input and unchanged evidence. The prompt already says stop when done. Which next change addresses the observed failure?",
+      "options": [
+        "Increase output tokens so the model can reason for longer.",
+        "Return a more enthusiastic success message from the read tool.",
+        "Disable this lookup for the session and ask for manual review.",
+        "Add deterministic stagnation detection and an explicit incomplete exit."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The defect is missing runtime progress control. A code-level exit remains effective if the prompt is ignored. Closest-alternative boundary: Manual review becomes the right next task action after a bounded incomplete exit, but the reusable harness still needs the missing non-progress guard.",
+      "distractor_explanations": [
+        "More tokens can help a genuinely truncated reasoning task, but no evidence here indicates truncation.",
+        "Clearer tool output can help interpretation, but cannot guarantee termination under repetition.",
+        "Manual review is appropriate after a safe incomplete exit or for a task outside the tool’s authority. It is not the minimal repair for a reusable harness that lacks progress control.",
+        ""
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "A tool-use response contains complete-looking input but stop_reason is max_tokens. Meridian is about to dispatch a sensitive client operation. What is the safest interpretation?",
+      "options": [
+        "The tool name establishes intent, so execute and validate later.",
+        "Treat the limit exit as incomplete; do not dispatch.",
+        "A tool_result should be fabricated to unblock the next inference.",
+        "The API has completed the user task because it stopped generating."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A limit exit is not a normal complete tool-use transition. Validate completeness and use the documented recovery path before any execution. [source-32] Closest-alternative boundary: Dispatch becomes appropriate only after a complete admitted tool-use proposal and authorization checks, not merely complete-looking input inside a limit exit.",
+      "distractor_explanations": [
+        "Intent is not completeness or authorization. This would be reasonable only after a complete valid proposal and gate checks.",
+        "",
+        "A fabricated result destroys the evidence chain. An actual execution failure may produce a truthful correlated error.",
+        "Transport termination and successful application completion are distinct."
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Meridian parallelizes two admitted reads. Which TWO checks belong in the harness rather than relying on a model instruction? Select two.",
+      "options": [
+        "Demand that faster results always appear first in the UI.",
+        "Assume all server tools must be re-executed locally.",
+        "Require each pending call ID to resolve exactly once.",
+        "Reject admission when the declared hard budget is exhausted."
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "Correlation and admission bounds are deterministic application invariants, independent of generated wording. Closest-alternative boundary: Completion-order display can be a valid UI choice after results have been correlated; it must never determine which call receives which result.",
+      "distractor_explanations": [
+        "A UI can choose completion-order display, but it is not a correlation guarantee.",
+        "Client execution is right for custom client tools, not provider-executed server tools.",
+        "",
+        ""
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "budget-cap",
+    "steps": [
+      "Repo root, lessons/11/lesson.json: five-minute first win. Predict the baseline decision, then run python -m workbench lab 11 --variant baseline. This is deterministic local application logic, not a model response. Read the actual report; do not compare it to invented stdout.",
+      "Repo root, workbench/integration.py: tool_loop; workbench/labs.py: lab11: Baseline authored turns propose lookup call ID one then finish under round_cap=3. Predict complete after two script turns and correlate the internal tool_result to one. The report is a custom harness record, not native Messages wire format.",
+      "Repo root, workbench/integration.py: tool_loop; workbench/labs.py: lab11: Perturbed replaces finish with the same lookup under new call ID two. Predict nonprogress before a duplicate lookup executes. Invariant: changing call ID does not disguise identical business input; external_effects remains zero. Compare the native user tool_result shape in this lesson’s worked example separately.",
+      "Repo root, lessons/11/lesson.json: predict the single changed condition, then run python -m workbench lab 11 --variant perturbed. Compare actual decisions and the invariant named above. A failure is evidence to diagnose, not permission to skip validation.",
+      "Repo root, workbench/tests/: run python -m unittest discover -s workbench/tests -v. Record the actual test result. Use python -m workbench demo for the wider fictional Meridian flow; do not mistake a demo for live inference.",
+      "Browser supplement, lessons/11/lesson.json: open the budget-cap simulation, try baseline then perturbed, and explain its narrower policy decision. This fixed transcript does not implement the specialized Python lab. Stop here with your prediction, observed decision and next action saved; return without a streak or catch-up requirement."
+    ],
+    "expected_observation": "Baseline completes its authored two-turn script; perturbed exits nonprogress after seeing the repeated validated lookup. Internal results retain tool_use_id=one. This is deterministic custom-loop evidence, not a live model or a native Messages request. Browser budget-cap is supplemental arithmetic only.",
+    "transfer_note": "Authored proposal scripts test real application control flow without measuring model agency. The browser cap is arithmetic, not a tool-loop implementation or a billing estimate. No live Messages response or provider server-tool compatibility is claimed. Internal result records contain application objects and are not native Messages content blocks; native message shape is taught in the worked example and requires its own boundary validation."
+  },
+  "retrieval_prompts": [
+    "D1.2 / D2.1 — Preserve assistant content and correlate client tool_result blocks by tool_use_id in the next user turn. Explain the mechanism without looking at the lesson.",
+    "Two read-only tools complete in reverse order. Should results be linked by completion order or original call IDs?",
+    "What evidence from this lesson would remain valid without any live model access?"
+  ],
+  "completion_checklist": [
+    "I can explain the mechanism and one counterexample without consulting a video.",
+    "I predicted both variants, recorded real observations and explained the invariant.",
+    "I attempted three independent exercises before revealing their solutions.",
+    "I can distinguish the deterministic local evidence from optional unexecuted product walkthroughs.",
+    "Resume: reopen lessons/11/lesson.json at the lab comparison; next action is the first unfinished exercise. No daily streak is required."
+  ],
+  "sources": [
+    {
+      "id": "source-63",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md",
+      "title": "Define tools"
+    },
+    {
+      "id": "source-62",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "title": "Using the Messages API"
+    },
+    {
+      "id": "source-32",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "title": "Stop reasons and fallback"
+    },
+    {
+      "id": "source-9",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/tool-use/overview.md",
+      "title": "Tool use with Claude"
+    }
+  ],
+  "next": "12"
+}

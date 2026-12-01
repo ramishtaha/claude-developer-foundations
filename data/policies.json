@@ -1,0 +1,21 @@
+[
+  {
+    "id": "MER-RET-01",
+    "topic": "returns",
+    "title": "Meridian return review",
+    "max_days": 30,
+    "text": "Unused Meridian items delivered at most 30 days ago may receive a return-review proposal. A proposal is not a refund or authorization. Later requests need manual review."
+  },
+  {
+    "id": "MER-SHIP-01",
+    "topic": "shipping",
+    "title": "Meridian delayed delivery",
+    "text": "An undelivered order may receive a delivery-investigation proposal. Do not promise arrival dates or compensation."
+  },
+  {
+    "id": "MER-SEC-01",
+    "topic": "account",
+    "title": "Meridian account safety",
+    "text": "Account access requests require manual review. Never request passwords or disclose another customer order."
+  }
+]

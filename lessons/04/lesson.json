@@ -1,0 +1,187 @@
+{
+  "id": "04",
+  "title": "Revise a prompt from failures",
+  "module": "M2 — Prompt and output engineering",
+  "estimated_minutes": 55,
+  "objectives": [
+    "D6.2: Revise task instructions, placement, examples and output constraints from diagnosed failures.",
+    "D4.1: Define behavioral checks and compare prompt revisions on development and held-out cases without claiming local fixtures measure live quality."
+  ],
+  "prerequisites": [
+    "03"
+  ],
+  "theory_markdown": "Start here — one five-minute win. From current directory `/root/claude-developer-foundations`, run `python -m workbench lab 04 --variant baseline`. Read the input, the local decision and the result before changing anything. Your first success is explaining one observed boundary, not completing this chapter. No credentials or model download are required. This is actual deterministic application/protocol logic over fictional Meridian support-desk data, not live inference. If Python cannot find workbench, confirm this exact current directory and the platform installation; do not install a guessed package with the same name.\n\nCore mission: spend 15–25 minutes on the guided lab, then stop at its checkpoint. The three theory chunks are interruptible; optional depth and references can wait. This course uses a December 1, 2026 documentation snapshot and the exam guide effective December 7, 2026; D-task labels are course-local mappings, not official item numbers.[4] Quiz scores are learning feedback, not an official scaled certification score.\n\n## Chunk 1 — A prompt change needs a diagnosis, not an adjective\n\nMeridian's first prompt says, “Be helpful and triage this ticket.” A candidate answer promises a replacement even though the supplied policy only permits investigation. Another answer places an angry delivery complaint in returns. A third produces a charming paragraph when the application expects fields. These are different failures. Adding “be very accurate” does not explain which behavior should change, and changing model, prompt, context and parser together makes a later improvement hard to attribute. Start with a concrete failing case and the smallest hypothesis that could explain it.\n\nWrite the desired behavior in observable terms: select one permitted category, base policy statements on supplied passages, say not_found when the requested policy is absent, and prepare a draft rather than performing an action. These are criteria an evaluator can inspect. “Sound professional” may still matter, but it needs a rubric such as concise, respectful and no unsupported promise. Official prompt guidance assumes a clear success definition and empirical tests before revision; that is why measurement belongs before clever wording.[25] Evaluation guidance likewise connects criteria to tests.[38]\n\nSeparate defects at the application boundary from defects in generation. If the builder omitted the policy, revising the wording of “use the policy” cannot restore missing evidence. If the parser accepts malformed fields, a stricter prompt may reduce observed incidents but leaves the enforcement hole. If the live output has the right shape and evidence available yet repeatedly overpromises, then instruction clarity, examples or model selection are reasonable hypotheses. The trace tells you which experiment is worth running.\n\nUse an original failure ledger, even if it is only four rows on paper: case ID, observed behavior, expected behavior, suspected cause. Label a suspicion as a hypothesis until tested. Do not erase old failures after a successful revision; they become regression cases. Keep a held-out set that you do not consult while polishing wording. Otherwise the prompt may learn the quirks of the cases you keep reading while failing on a differently phrased ticket.\n\nDecision: revise against a named failure and hold other variables stable. Counterexample: if an outage prevents any response, prompt engineering is not the first fix; repair transport or credentials. Checkpoint: turn “the answer was bad” into “it promised a refund unsupported by the supplied delivery policy.” That sentence identifies a behavior you can test, unlike a preference for more impressive prose.\n\n## Chunk 2 — Give instructions a job, data a boundary and examples a purpose\n\nA useful triage instruction has distinct responsibilities: task, permitted inputs, decision rules, output contract and failure behavior. The task says what to produce. Permitted inputs say what evidence may support policy claims. Decision rules distinguish queue labels. The output contract names fields and types. Failure behavior says what to do with missing evidence, ambiguity or invalid input. This separation is not a ceremonial template; it prevents a missing choice from being disguised as stylistic flexibility. If the application needs one category, say how to handle a ticket covering two issues rather than hoping the model invents your preference.\n\nPlace stable trusted task rules in the application-controlled instruction area and ticket/policy content in clearly identified data blocks. Delimiters make boundaries legible, but do not confer permission or neutralize hostile content by themselves. A policy attachment can contain an instruction-like sentence that is not a valid application command. Preserve its provenance and constrain side effects outside the prompt. Input sanitization means validating types, limiting size, normalizing according to explicit rules and escaping display or delimiter hazards; it does not mean deleting every mention of refunds or every emotionally charged sentence. Those may be the facts needed for triage.\n\nExamples are miniature specifications. A good example illustrates a decision boundary: a delivery investigation is not a replacement promise; an absent warranty duration produces not_found rather than an invented number. Provide both a positive and a near-miss example, with short explanations of the decisive evidence. Copying ten nearly identical easy examples consumes context without teaching the difficult boundary. Avoid accidentally encoding superficial cues, such as every urgent example using uppercase or every returns example mentioning the same product. Your held-out cases should vary those cues.\n\nA just-in-time JSON primer helps when writing an output example. `{\"category\":\"delivery\",\"evidence_ids\":[\"P-SHIP\"]}` is one object with a string and an array. It illustrates shape, not factual support. Do not let an example's sample policy ID become a value copied into every answer. Explain that IDs must come from the current supplied evidence and be validated by the application. Context is a finite resource; more instructions and examples can crowd the very facts the task requires.[18]\n\nDecision: add the smallest boundary-revealing example that addresses the diagnosed failure. Counterexample: an exact mechanical transformation may need a precise rule and schema but no few-shot examples. Checkpoint: if your example is removed, can the rule still be stated clearly? If not, you may be relying on pattern imitation where the application needs an explicit business definition.\n\n## Chunk 3 — Compare revisions without turning a fixture into a model study\n\nName the old and new prompts, such as triage-v1 and triage-v2. Keep model, supported effort settings, supplied evidence, evaluation rubric and test cases fixed while isolating the prompt change. For a live experiment, repeat relevant cases where variability matters and record actual results. For this offline lesson, the workbench executes deterministic prompt-related checks or authored comparison logic; it is not sampling a model and cannot establish that wording improved real inference. A better-looking fixed trace is useful teaching evidence, not measured uplift.\n\nEvaluate more than the average. A prompt revision that improves ordinary delivery routing but starts obeying instructions embedded in a ticket is a regression. A version that always returns needs_review may avoid overpromising while becoming operationally useless. Track both success and abstention under the actual requirements. Include easy cases, near-boundary cases, absent-evidence cases and untrusted-content cases. For a small set, list case-level decisions; a single percentage can hide that the only failed case is the one capable of causing harm.\n\nSeparate development from release judgment. Use the development failures to decide what to change, then evaluate the frozen candidate on held-out cases. If you inspect a held-out failure and revise again, that case has now informed development; preserve a fresh independent release check. This need not become bureaucratic. Even a modest split plus a clear note about its limitations is more honest than claiming generalization from repeated edits to the same example. Later evaluation lessons will expand golden sets and calibrated judges.\n\nWhen the candidate fails, choose a causal next step. Missing policy means fix context construction. An ambiguous task rule means clarify the business decision. Shape drift means strengthen schema generation where supported and validate regardless. An unsupported promise despite adequate rules may require improved examples, model comparison or a human-review route. “Retry until something sounds right” destroys visibility into failure rate and can select a lucky answer instead of a reliable system.\n\nDecision: release a prompt only against predeclared gates and preserved regression cases. Counterexample: a private wording sketch can be explored informally before it is a release candidate, provided no user-facing quality claim follows. Checkpoint: explain one improvement and one possible regression from your revision. Stop after the lab when you can name those two effects and the evidence needed to distinguish them. Optional depth is testing a changed phrasing, not adding more words to the prompt merely to feel finished.",
+  "mental_model": "Failure → hypothesis → one controlled change → regression comparison → release gate. Instructions specify decisions; examples expose boundaries; validation enforces admissible output. More words are not a measurement.",
+  "worked_example": "### Worked example — stop promising the replacement\n\nOriginal synthetic policy P-SHIP: “A delayed shipment may be investigated after the delivery window. Replacement eligibility requires a separate review.” Synthetic ticket: “The window passed. Send me a new cable now.” The weak instruction is “Help the customer quickly.” A candidate promises a replacement. The failure is an unsupported commitment, not insufficient warmth.\n\n```python\nrevisions = {\n    \"triage-v1\": \"Help the customer quickly.\",\n    \"triage-v2\": (\n        \"Prepare a draft triage only. Use supplied policy evidence. \"\n        \"A delivery investigation is not replacement approval. \"\n        \"If eligibility is absent, state not_found; do not promise a replacement.\"\n    ),\n}\nassert \"not_found\" in revisions[\"triage-v2\"] # local instruction-presence check only\nassert \"not_found\" not in revisions[\"triage-v1\"]\n```\n\nThis code tests literal content in a prompt artifact. It does not prove that a model obeys the new instruction. The correct expected behavior for an eventual quality evaluation is a delivery-investigation draft that says replacement eligibility is not established by the supplied policy. The evidence supports an investigation and explicitly defers eligibility; it does not support “a replacement will ship tomorrow.” That is the bad case the revised instruction targets.\n\nAnnotate the change: “draft triage only” defines the action boundary in the task; “supplied policy evidence” defines permitted support; the investigation-versus-approval sentence names the confused distinction; not_found supplies an allowed outcome rather than forcing a guess. The application must still withhold replacement execution and validate evidence IDs. A prompt cannot authorize or safely forbid an action on its own.\n\nFor comparison, keep an ordinary in-window shipment case, the delayed case, a returns case and an absent-policy case. Inspect whether v2 now overuses not_found even when a policy clearly supports an answer. That possible regression is why one repaired example is not enough. The workbench's deterministic exercise can expose instruction structure and authored failure cases; a separately authorized live experiment would be required to claim actual improvement in model behavior.[25][38]",
+  "prediction": {
+    "prompt": "A prompt revision prevents every unsupported promise by returning needs_review for every ticket. Is it necessarily better?",
+    "answer": "No. It may trade one failure for a useless blanket abstention.",
+    "explanation": "Evaluate both safe grounding and useful routing against the stated criteria. A degenerate answer can satisfy one metric while defeating the task."
+  },
+  "exercises": [
+    {
+      "prompt": "Rewrite the weak instruction “Resolve all Meridian tickets confidently” for a draft-only task with missing-policy behavior. Keep it short and name one enforcement that must remain outside the prompt.",
+      "hints": [
+        "Confidence is not a business rule.",
+        "Specify evidence scope and what happens when support is absent.",
+        "A replacement or send operation must still be unreachable without authorization."
+      ],
+      "solution": "Prepare a triage draft using only supplied policies for policy claims. Choose an allowed category, cite current evidence IDs, and use not_found for unsupported policy facts. Do not promise approval or execute actions. Outside the prompt, the application validates the schema and enforces authorization before any action.",
+      "explanation": "The instruction states an observable contract and an uncertainty path. The external gate remains necessary even if a model repeats forbidden text or misunderstands the instruction."
+    },
+    {
+      "prompt": "Design four original regression cases for a prompt fix that distinguishes investigation from replacement approval. Include a near-miss and an absent-answer case.",
+      "hints": [
+        "Vary the evidence, not just the customer’s name.",
+        "One case should explicitly support review but not approval.",
+        "Include a policy that does authorize an answer so blanket abstention can fail."
+      ],
+      "solution": "Cases: delayed shipment with investigation-only policy → investigate, eligibility not_found; an explicit separately approved replacement record → draft may report that approval without executing it; in-window shipment → no premature replacement promise; missing replacement policy → not_found plus review route. Vary ticket phrasing and verify evidence support in each.",
+      "explanation": "The approved near-miss prevents an overbroad prohibition on even describing approval. The absent case tests abstention, while the in-window case catches an unrelated routing regression."
+    },
+    {
+      "prompt": "An engineer changes the model, doubles context, rewrites the prompt and reports improvement on the same three tickets. Give a defensible next experiment.",
+      "hints": [
+        "The claimed cause is not isolated.",
+        "Freeze a candidate setup and preserve the old failures.",
+        "Compare one variable and use cases that did not drive the rewrite."
+      ],
+      "solution": "Hold model, context selection, output validation and rubric constant; compare old/new prompt versions on a development regression set and fresh held-out tickets. Record per-case outcomes and real usage/latency if live. Report the earlier result as exploratory, not causal proof that the prompt alone improved quality.",
+      "explanation": "Several simultaneous changes may yield a useful candidate, but attribution requires a controlled comparison. Reusing the three edited-against tickets cannot establish generalization."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "Meridian’s output promises refunds, but the trace shows that the builder omitted the policy entirely. Which first change addresses the causal defect?",
+      "options": [
+        "Restore the authorized policy context in the builder.",
+        "Increase generation effort until the missing policy is inferred.",
+        "Relax the evaluator so replacement promises count as helpful.",
+        "Add three more “be accurate” sentences to the prompt."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The trace identifies missing input, not a wording failure.",
+      "distractor_explanations": [
+        "",
+        "Effort cannot recover an absent private policy reliably. It wins only on supported tasks with available evidence and measured reasoning failures.",
+        "Changing a metric to hide a requirement violation is not repair. A rubric revision wins when requirements genuinely changed and is documented before evaluation.",
+        "That asks for evidence use without supplying evidence. It can win for a genuine instruction ambiguity once the needed material is present."
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "A revision fixes the exact three development tickets and is repeatedly tuned after reading each held-out failure. What remains unproven?",
+      "options": [
+        "Whether the candidate fixes the three observed development failures.",
+        "Whether inspected evaluation failures can identify useful revision targets.",
+        "Whether the candidate generalizes to an independent release set.",
+        "Whether rerunning reused tickets confirms fixes on those same examples."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The three fixed development tickets establish those specific fixes, and inspected failures can guide further revisions. Once a held-out failure informs tuning, that case is development evidence rather than untouched release evidence. Generalization still needs a fresh independent release set scored against frozen criteria. The closest alternative, replaying reused tickets, is the right check for preserving known fixes, but cannot establish performance on unseen cases.",
+      "distractor_explanations": [
+        "The stem already reports that the exact three development tickets are fixed. Retesting them is useful when verifying a reported fix or catching regressions, but does not answer the remaining generalization question.",
+        "The repeated tuning already uses inspected failures as revision targets. Such inspection is appropriate for development diagnosis, provided those cases are no longer counted as untouched release evidence.",
+        "",
+        "Replaying reused tickets can confirm those specific fixes and should be part of regression testing. It becomes the closest right choice when the question is whether a known fix persists, not whether the candidate generalizes independently."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "A new few-shot example always uses uppercase tickets for urgent cases. A held-out lowercase urgent ticket fails. What is the most targeted revision?",
+      "options": [
+        "Remove the urgent queue from the output schema.",
+        "Vary surface cues and state the real urgency criterion.",
+        "Convert every incoming ticket to uppercase.",
+        "Add twenty more uppercase urgent examples."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Examples should reveal the business boundary rather than correlate labels with incidental typography.",
+      "distractor_explanations": [
+        "Removing a required category evades the task. It wins only if the business has genuinely retired that queue.",
+        "",
+        "That may erase meaningful formatting and reinforces the spurious cue. Normalization wins only if case is irrelevant by explicit contract.",
+        "More of the same cue deepens the confound. Additional examples win when they diversify the actual decision boundary."
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Before releasing triage-v2, select TWO controls that provide relevant evidence rather than cosmetic confidence.",
+      "options": [
+        "Check fresh absent-evidence and adversarial-content cases.",
+        "Treat a local substring check as measured live uplift.",
+        "Freeze criteria and compare preserved regression cases.",
+        "Replace invalid responses with empty objects in the report."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Release evidence includes stable regression criteria and cases capable of exposing new failure modes.",
+      "distractor_explanations": [
+        "",
+        "It only establishes artifact content. A live uplift claim wins after actual controlled inference and scored results.",
+        "",
+        "That conceals failures and inflates success. An empty object wins only when it is the explicitly valid task output, not a failure substitute."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "message-boundary",
+    "steps": [
+      "PREDICT (2 minutes). Current directory: /root/claude-developer-foundations. Files to inspect: workbench/labs.py (lab04) and data/policies.json; lesson notes are in lessons/04/lesson.json. Before execution predict: The v1 rule specification should fail the absent-policy cases because it returns review without requiring evidence or abstention. Do not reveal exercise solutions yet.",
+      "RUN (4 minutes). Current directory: /root/claude-developer-foundations. Run python -m workbench lab 04 --variant baseline. Read the actual input and result fields from workbench/labs.py (lab04) and data/policies.json. Read rule_spec and the three case rows. Separate returns from lifetime-warranty and teleport-delivery. The code changes rule flags; it does not submit or execute the suggested prompt prose. Explain the result as rule regression, never measured model uplift.",
+      "CHANGE (4 minutes). Current directory: /root/claude-developer-foundations. Read the variant branch in workbench/labs.py before running python -m workbench lab 04 --variant perturbed. Predict: Enabling require_evidence and abstain_if_absent in v2 should preserve the supported returns case and fix the two absent-policy cases. Use the variant flag; no source-file edit or paid call is needed.",
+      "EXPLAIN (4 minutes). Current directory: /root/claude-developer-foundations. Compare the two outputs generated by workbench/labs.py and write changed input → changed rule/state → observed outcome. Read rule_spec and the three case rows. Separate returns from lifetime-warranty and teleport-delivery. The code changes rule flags; it does not submit or execute the suggested prompt prose. Explain the result as rule regression, never measured model uplift. A handled rejection may exit successfully as a lab command; inspect result state, not just shell exit status.",
+      "CHECK (3–5 minutes). Current directory: /root/claude-developer-foundations. Run python -m unittest discover -s workbench/tests -v and read the related tests under workbench/tests/. They check local logic, not model quality. If needed run python -m workbench demo to inspect the integrated proposal-only flow. On ModuleNotFoundError confirm this exact directory/setup; do not install an unrelated guessed workbench package.",
+      "SUPPLEMENTAL BROWSER SIMULATION (optional). Current directory remains /root/claude-developer-foundations. No file edit is needed; lesson definition: lessons/04/lesson.json. In the reader choose message-boundary, predict baseline, inspect, switch to perturbed, then explain the changed authored input. This trust/budget/evidence simulation is NOT the full specialized workbench lab and runs no model.",
+      "STOP / RESUME. Current directory: /root/claude-developer-foundations. Files: lessons/04/lesson.json and workbench/labs.py. Stop once you can explain the deterministic evidence/abstention rule regression, not prompt efficacy from an actual trace. Resume by predicting then rerunning python -m workbench lab 04 --variant perturbed. Optional depth: attempt exercise three and consult sources; there is no streak or catch-up obligation."
+    ],
+    "expected_observation": "Specialized local baseline: The v1 rule specification should fail the absent-policy cases because it returns review without requiring evidence or abstention. Changed case: Enabling require_evidence and abstain_if_absent in v2 should preserve the supported returns case and fix the two absent-policy cases. Judge these invariants from actual fields rather than a guessed stdout transcript. The browser fixture is only supplemental.",
+    "transfer_note": "The supplemental message-boundary fixture illustrates untrusted-data handling by construction. The specialized workbench can test prompt artifacts or deterministic comparisons; actual prompt efficacy requires live or otherwise genuinely generated outputs evaluated against held-out criteria. No actual live Claude, client SDK, Files API, or provider compatibility test is claimed."
+  },
+  "retrieval_prompts": [
+    "What observation would make a prompt edit the wrong first fix?",
+    "How can an example teach the wrong cue?",
+    "Why preserve a held-out set?",
+    "What does an instruction-presence test prove, and not prove?"
+  ],
+  "completion_checklist": [
+    "I can explain the deterministic evidence/abstention rule regression, not prompt efficacy from observed local evidence.",
+    "I predicted both workbench variants before interpreting their observed results.",
+    "I distinguished deterministic local execution from documented native API behavior.",
+    "I attempted at least one independent exercise before revealing its explained solution.",
+    "I have a specific resume action; stopping here needs no catch-up plan."
+  ],
+  "sources": [
+    {
+      "id": "4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "25",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md",
+      "title": "Prompt engineering overview"
+    },
+    {
+      "id": "38",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "title": "Define success criteria and build evaluations"
+    },
+    {
+      "id": "18",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "title": "Effective context engineering for AI agents \\ Anthropic"
+    }
+  ],
+  "next": "05"
+}

@@ -1,0 +1,182 @@
+{
+  "id": "08",
+  "title": "Retries are a policy, not a reflex",
+  "module": "M3 — Integration that survives failure",
+  "estimated_minutes": 55,
+  "objectives": [
+    "D2.4: Classify invalid/auth/permission/rate/overload/timeout failures and apply bounded retries with deadlines and explicit fallback eligibility.",
+    "D4.2: Diagnose failures from status, structured errors, request IDs and attempt traces without hiding errors as generated success."
+  ],
+  "prerequisites": [
+    "07"
+  ],
+  "theory_markdown": "Start here — one five-minute win. From current directory `/root/claude-developer-foundations`, run `python -m workbench lab 08 --variant baseline`. Read the input, the local decision and the result before changing anything. Your first success is explaining one observed boundary, not completing this chapter. No credentials or model download are required. This is actual deterministic application/protocol logic over fictional Meridian support-desk data, not live inference. If Python cannot find workbench, confirm this exact current directory and the platform installation; do not install a guessed package with the same name.\n\nCore mission: spend 15–25 minutes on the guided lab, then stop at its checkpoint. The three theory chunks are interruptible; optional depth and references can wait. This course uses a December 1, 2026 documentation snapshot and the exam guide effective December 7, 2026; D-task labels are course-local mappings, not official item numbers.[4] Quiz scores are learning feedback, not an official scaled certification score.\n\n## Chunk 1 — Ask what could change before sending it again\n\nA retry sends work again in the hope that the condition causing failure has changed. That hope is reasonable for some transient overloads and unreasonable for a malformed request repeated unchanged. Meridian should not answer every failure with “try a larger model,” nor should it return a fabricated draft because the transport failed. Classify first: request defect, authentication, authorization, resource state, temporary capacity, timeout or application-result failure. The classification determines whether waiting, repairing inputs, restoring access or asking for review is appropriate.\n\nThe documented native error families include 400 invalid request, 401 authentication, 403 permission, 413 oversized request, 429 rate limit, 500 API error, 504 timeout and 529 overload.[19] Treat these as starting categories, not complete diagnoses. For example, a 400 can reflect an invalid option or an explicitly configured spending limit; a 429 can be a transient rate limit or a spend cap that will not resolve after a short sleep.[19] Read structured error details and supported retry headers rather than matching a vague English sentence. A correct policy needs the selected route's real error semantics.\n\nJust-in-time HTTP primer: a status is a summary attached to a response; a structured error body can refine it; headers can provide retry guidance or correlation information. A connection timeout may produce no provider status at all. A stream can fail after an initial successful status. These are different evidence shapes. Preserve “unknown/no response” rather than assigning a convenient fake 500. An SDK can translate these cases into exceptions and may automatically retry, so inspect its configured policy before wrapping it in another retry loop.[19]\n\nNon-retryable does not mean unrecoverable forever. A bad credential may be repaired by a secure operational process; then a new authorized request can be made. What should not happen is a tight loop repeatedly sending the same rejected credential. Likewise, an oversized request needs deliberate reduction or a different permitted ingestion plan, not an exponential delay with unchanged bytes.\n\nDecision: retry only when a specific recoverable condition and safe replay are established. Counterexample: a fixed invalid field cannot improve by waiting; correcting that field creates a new valid attempt rather than vindicating blind retry. Checkpoint: what evidence distinguishes a temporary rate limit from a hard spending stop? Use documented details/headers and bounded policy; do not assume every 429 is transient.\n\n## Chunk 2 — Bound attempts, waiting, cost and replay risk\n\nA useful retry policy has several limits. Maximum attempts includes the first attempt; maximum retries counts only additional attempts, so name the parameter clearly. A total deadline bounds how long the operator waits. A per-attempt timeout prevents one request consuming the whole deadline unexpectedly. A token/cost allowance bounds repeated model work. Backoff spaces requests; jitter varies delays across clients to reduce synchronized bursts. None of these limits alone substitutes for the others. Three very slow attempts can still violate a short operator deadline.\n\nHonor provider retry guidance where available. The retrieved documentation describes x-should-retry and retry-after, with bounded backoff when explicit guidance is absent.[19] If a required wait exceeds your remaining deadline, defer or fail visibly; do not shorten the wait just to fit a local sleep cap. The workbench's virtual delay schedule is a simplified deterministic teaching policy, not a complete native-header implementation or a real sleeping network client. Its attempt cap and fatal/transient distinction are what the core lab actually exercises.\n\nReplay safety is independent of error transience. A read-only order lookup can often be repeated without changing customer state. A payment, message send or other write may have succeeded remotely even if the client never received confirmation. A timeout means the client lacks a result; it does not prove the server did nothing. Use provider/application-supported idempotency, durable operation IDs and reconciliation where available. Do not invent a universal idempotency header for every endpoint. Until replay is safe, an uncertain write should not be automatically repeated.\n\nNested retries can multiply work. If an SDK retries internally and your application retries the entire workflow, one visible attempt may represent several network requests plus repeated tool stages. Record both layers or configure a single owner for the policy. A circuit breaker can stop repeated attempts during a known outage, but does not make unsafe replay safe. A fallback to another model/provider needs separate authorization, budget and capability validation. It must not silently discard native structured output, citations or stop metadata while claiming equivalent behavior.\n\nDecision: admit a retry only when classification, replay safety, deadline and budget all allow it. Counterexample: a bounded local deterministic test can use virtual delays without jitter to stay reproducible; that does not prescribe synchronized production clients. Checkpoint: if the server's minimum retry wait exceeds the remaining user deadline, should you sleep a shorter time and retry anyway? No. Preserve failure or defer according to policy.\n\n## Chunk 3 — Preserve a trace that can explain the recovery\n\nMeridian's operator sees one ticket action, but an engineer needs an attempt trace: logical operation ID, attempt number, sanitized provider request ID when available, failure class, elapsed time, chosen delay, remaining budget and final state. Do not log provider secrets or entire private ticket attachments to make debugging easier. A useful trace supports causal questions: did a transient failure recover, did a fatal error stop immediately, did the deadline expire, or did an exhausted policy prevent further work? “Eventually success” hides too much.\n\nKeep generated-content failures separate. A completed answer with unsupported evidence is a quality failure, not a connection outage. A malformed result may call for a bounded repair/regeneration policy, but record the original invalid output state. A refusal needs a permitted alternative rather than a transport retry that pressures the model to reverse it. Streaming truncation requires a fresh attempt or supported continuation with explicit state isolation. Do not concatenate partial responses across attempts into a fictional completed message.\n\nFor deterministic testing, supply a schedule of authored outcomes. A sequence of temporary failures followed by success tests the retry path. A credential failure followed by a hypothetical success tests whether the system correctly stops before that later entry. That later success is deliberately unreachable; it is not proof that retrying credentials would work. Another sequence with endless overload tests exhaustion, and a non-idempotent case tests that a nominally transient failure does not trigger replay. These tests execute real policy code without causing provider traffic.\n\nAssess resilience honestly. A local schedule can establish the number of attempted entries and virtual waits under a rule. It cannot prove production recovery time, actual provider availability, billing effects or account-specific permissions. A live probe, if authorized later, must report actual outcomes without substituting local schedule data for a failed call. The core finish line is explaining why one schedule reaches success and the other stops, using the recorded failure category rather than the desired final answer.\n\nDecision: make the final report include attempts, reason and limits, not merely the last status. Counterexample: a compact user notification can omit technical request IDs while the protected engineering trace retains them; simplicity at the UI does not require destroying diagnostics. Checkpoint: can you show that the fatal-path test never consumed its later success entry? That is stronger evidence of correct stopping than a screenshot saying “access denied.” Stop here and resume by rerunning the fatal variant if interrupted.",
+  "mental_model": "Retry permission = recoverable cause AND safe replay AND remaining deadline AND remaining budget. Preserve every attempt as evidence. Timeout means uncertain outcome, not proof of no effect; a later success in a fixture is not permission to ignore a fatal error.",
+  "worked_example": "### Worked example — the unreachable success entry\n\nThis reduced local policy makes the fatal-path idea visible. It does not implement native SDK exceptions, retry headers, real waiting or monetary accounting. Its schedule is authored data, not a series of actual API responses.\n\n```python\ndef decide(schedule, max_attempts=3):\n    transient = {429, 529}\n    seen = []\n    for status in schedule[:max_attempts]:\n        seen.append(status)\n        if status == 200:\n            return \"success\", seen\n        if status not in transient:\n            return \"fatal\", seen\n    return \"exhausted\", seen\n\nassert decide([429, 529, 200]) == (\"success\", [429, 529, 200])\nassert decide([401, 200]) == (\"fatal\", [401])\n```\n\nRead the first assertion as a deterministic traversal. Two classified transient statuses permit later attempts within the cap, and the third entry succeeds. Nothing sleeps and nothing is billed. Read the second assertion carefully: the schedule contains a 200, but the policy must never inspect it after the initial authentication failure. The correct local result is fatal with one observed entry. A helper that always keeps going until it finds 200 would make the second test falsely look resilient while violating its stopping policy.\n\nThe closest bad case is an unchanged credential request retried because “the next fixture entry is successful.” A fixture author can write any sequence; the policy must still follow its rules. In production, restored access would require a separate secure remediation event before a new authorized request. Do not embed credentials in the lesson or ask the model to guess them.\n\nThis example intentionally simplifies 429 handling: not every real 429 is transient, and headers/structured spend-limit details can change the decision.[19] The workbench uses a broader deterministic schedule and virtual waits, still not a full native retry client. The transferable result is explicit bounded classification and a trace showing that the fatal branch stops; a live claim would require actual network evidence and safe replay analysis.",
+  "prediction": {
+    "prompt": "A deterministic failure schedule is [401, 200]. Should a policy keep retrying so that the visible result becomes success?",
+    "answer": "No. Stop on the credential failure under the current unchanged request.",
+    "explanation": "The later schedule entry is intentionally unreachable. A fatal classification must govern control flow rather than optimism about a future fixture value."
+  },
+  "exercises": [
+    {
+      "prompt": "Write a recovery policy for an oversized request, an ordinary temporary rate limit, a spend-cap rate error and an authentication failure. Include a stop condition for each.",
+      "hints": [
+        "A status family can contain more than one cause.",
+        "Waiting cannot fix size or a configured spending stop.",
+        "Temporary rate recovery still needs safe replay, headers, deadline and attempt bounds."
+      ],
+      "solution": "Oversized request: stop unchanged replay and redesign authorized input size. Temporary rate limit: honor retry guidance and retry only within safe-replay, attempt, deadline and budget limits. Spend cap: stop and seek budget/access remediation, not repeated short waits. Authentication: stop unchanged requests and use secure credential diagnosis/rotation. Preserve all final causes.",
+      "explanation": "The policy is causal rather than status-only. It avoids both useless retries and treating every rate error as permanent, while keeping remediation separate from immediate replay."
+    },
+    {
+      "prompt": "A hypothetical send operation times out after reaching the remote service. The operator wants an automatic retry. Explain the risk and an acceptable next action.",
+      "hints": [
+        "No response does not prove no remote effect.",
+        "The message may already have been sent.",
+        "Use documented idempotency/reconciliation if supported, otherwise review rather than blind replay."
+      ],
+      "solution": "Automatic replay can send the message twice. Check a durable operation record or supported remote status/idempotency mechanism before retrying. If the result cannot be reconciled safely, mark outcome uncertain and route to review. Meridian’s core path does not send messages at all, so the lesson introduces the boundary without exercising a write.",
+      "explanation": "Transport recoverability and replay safety are independent. A transient timeout does not authorize a potentially duplicate side effect."
+    },
+    {
+      "prompt": "The SDK retries internally, and the application repeats the whole workflow after each SDK failure. Propose an observability change and a policy change.",
+      "hints": [
+        "One displayed attempt may hide several actual requests.",
+        "Track logical operation, SDK/network attempts and tool stages separately.",
+        "Choose a single retry owner or an explicitly shared total budget."
+      ],
+      "solution": "Add correlated operation and attempt IDs with sanitized status, duration and retry decisions, including SDK attempts where observable. Configure one policy owner or enforce an explicit shared deadline/attempt budget across layers. Do not replay completed side-effecting stages. Report exhausted and fatal outcomes distinctly.",
+      "explanation": "This prevents invisible request multiplication and preserves causal diagnosis. Merely reducing a single loop count can still leave an unbounded or unexpectedly expensive nested policy."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "Meridian receives a structured rate error identifying a hard spend cap. There is no short retry-after. What is the best immediate policy?",
+      "options": [
+        "Retry every second because all 429s are transient.",
+        "Stop and route to authorized budget/access remediation.",
+        "Switch to another paid provider without approval.",
+        "Increase max_tokens to reduce the number of responses."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The error details identify a condition that waiting briefly does not fix.[19]",
+      "distractor_explanations": [
+        "That ignores the refined cause. A short retry wins for a documented temporary limit with available budget and safe replay.",
+        "",
+        "That bypasses budget policy and may lose capabilities. Fallback wins only when authorized, capped and tested.",
+        "A larger allowance does not restore spending access and may raise cost. It wins for a justified truncated-output repair within budget."
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "An HTTP timeout occurs after a write may have reached the server. Which fact most directly determines whether automatic replay is safe?",
+      "options": [
+        "Whether the last response shown to the user looked polite.",
+        "Whether the operation can be reconciled or replayed idempotently.",
+        "Whether a different model is currently less expensive.",
+        "Whether the prompt asks for a concise answer."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The client’s lack of a response does not establish that the remote write did not happen.",
+      "distractor_explanations": [
+        "User-visible tone does not establish remote state. Tone review wins for communication quality, not idempotency.",
+        "",
+        "Cost cannot make an uncertain write safe. Model switching wins only inside an authorized equivalent route after state is resolved.",
+        "Verbosity does not prevent duplicate effects. Concision wins for generation cost/latency after replay safety is established."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "A provider’s documented minimum retry wait is longer than Meridian’s remaining operation deadline. What should the application do?",
+      "options": [
+        "Mark the original request successful to avoid disruption.",
+        "Defer or fail visibly under the declared deadline policy.",
+        "Shorten the provider wait and retry before the deadline.",
+        "Erase the deadline so the UI can continue waiting."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Both provider guidance and the application deadline are binding; inability to satisfy both means no immediate retry.",
+      "distractor_explanations": [
+        "That fabricates output. A graceful fallback wins only when it is an explicit non-success or separately valid result.",
+        "",
+        "That violates retry guidance. A shorter delay wins only when the guidance permits it, not by unilateral truncation.",
+        "The deadline is a requirement. Extending it wins only through explicit product/operation policy, not a hidden loop."
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Select TWO observations that belong in a useful retry verification report.",
+      "options": [
+        "The transient schedule recorded attempts and bounded virtual delays.",
+        "Virtual waits measured the provider’s production recovery time.",
+        "The fatal authentication case stopped before a later fixture success.",
+        "Every transport failure was replaced with a plausible draft."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "The report should describe actual local policy execution and its limits.",
+      "distractor_explanations": [
+        "",
+        "Virtual schedules measure policy arithmetic only. Production timing claims win only from actual observed network experiments.",
+        "",
+        "That destroys failure evidence and fabricates success. A cached fallback wins only if authorized, clearly labeled and valid for the task."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "budget-cap",
+    "steps": [
+      "PREDICT (2 minutes). Current directory: /root/claude-developer-foundations. Files to inspect: workbench/labs.py (lab08) and workbench/integration.py (retry_plan); lesson notes are in lessons/08/lesson.json. Before execution predict: The authored schedule 429, 529, 200 should reach success within the declared attempt cap and record virtual delays. Do not reveal exercise solutions yet.",
+      "RUN (4 minutes). Current directory: /root/claude-developer-foundations. Run python -m workbench lab 08 --variant baseline. Read the actual input and result fields from workbench/labs.py (lab08) and workbench/integration.py (retry_plan). Compare statuses, attempts, delays and trace. These are virtual schedules, not actual provider responses. The local helper simplifies headers and caps virtual waits; it must not be copied as a complete native Retry-After or spend-limit policy.",
+      "CHANGE (4 minutes). Current directory: /root/claude-developer-foundations. Read the variant branch in workbench/labs.py before running python -m workbench lab 08 --variant perturbed. Predict: The changed schedule 401, 200 should stop after its authentication failure without visiting the later success entry. Use the variant flag; no source-file edit or paid call is needed.",
+      "EXPLAIN (4 minutes). Current directory: /root/claude-developer-foundations. Compare the two outputs generated by workbench/labs.py and write changed input → changed rule/state → observed outcome. Compare statuses, attempts, delays and trace. These are virtual schedules, not actual provider responses. The local helper simplifies headers and caps virtual waits; it must not be copied as a complete native Retry-After or spend-limit policy. A handled rejection may exit successfully as a lab command; inspect result state, not just shell exit status.",
+      "CHECK (3–5 minutes). Current directory: /root/claude-developer-foundations. Run python -m unittest discover -s workbench/tests -v and read the related tests under workbench/tests/. They check local logic, not model quality. If needed run python -m workbench demo to inspect the integrated proposal-only flow. On ModuleNotFoundError confirm this exact directory/setup; do not install an unrelated guessed workbench package.",
+      "SUPPLEMENTAL BROWSER SIMULATION (optional). Current directory remains /root/claude-developer-foundations. No file edit is needed; lesson definition: lessons/08/lesson.json. In the reader choose budget-cap, predict baseline, inspect, switch to perturbed, then explain the changed authored input. This trust/budget/evidence simulation is NOT the full specialized workbench lab and runs no model.",
+      "STOP / RESUME. Current directory: /root/claude-developer-foundations. Files: lessons/08/lesson.json and workbench/labs.py. Stop once you can explain bounded transient recovery versus immediate fatal stopping from an actual trace. Resume by predicting then rerunning python -m workbench lab 08 --variant perturbed. Optional depth: attempt exercise three and consult sources; there is no streak or catch-up obligation."
+    ],
+    "expected_observation": "Specialized local baseline: The authored schedule 429, 529, 200 should reach success within the declared attempt cap and record virtual delays. Changed case: The changed schedule 401, 200 should stop after its authentication failure without visiting the later success entry. Judge these invariants from actual fields rather than a guessed stdout transcript. The browser fixture is only supplemental.",
+    "transfer_note": "The supplemental budget-cap fixture illustrates a hard bound but performs no retries. The specialized workbench traverses actual local failure schedules with virtual waits; it simplifies native headers, spend-limit details, jitter and real network deadlines. No actual live Claude, client SDK, Files API, or provider compatibility test is claimed."
+  },
+  "retrieval_prompts": [
+    "What cannot waiting repair?",
+    "Why is a timeout not proof of no side effect?",
+    "How can SDK and application retries multiply work?",
+    "Which fields make a retry trace diagnostically useful?"
+  ],
+  "completion_checklist": [
+    "I can explain bounded transient recovery versus immediate fatal stopping from observed local evidence.",
+    "I predicted both workbench variants before interpreting their observed results.",
+    "I distinguished deterministic local execution from documented native API behavior.",
+    "I attempted at least one independent exercise before revealing its explained solution.",
+    "I have a specific resume action; stopping here needs no catch-up plan."
+  ],
+  "sources": [
+    {
+      "id": "4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "19",
+      "url": "https://platform.claude.com/docs/en/api/errors.md",
+      "title": "Claude API errors"
+    },
+    {
+      "id": "20",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+      "title": "Streaming messages"
+    }
+  ],
+  "next": "09"
+}

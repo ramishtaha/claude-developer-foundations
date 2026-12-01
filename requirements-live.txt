@@ -1,0 +1,4 @@
+# Optional only; PyPI metadata resolved 2026-12-01. NOT installed/live-tested here.
+# Create a separate virtualenv. Offline workbench requires no dependencies.
+anthropic==2.15.0
+claude-agent-sdk==0.2.189

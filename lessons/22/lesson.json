@@ -1,0 +1,173 @@
+{
+  "id": "22",
+  "title": "Golden cases and calibrated judges",
+  "module": "M8 — Prove quality; then optimize",
+  "estimated_minutes": 65,
+  "objectives": [
+    "D4.1: Build a held-out rubric and compute judge disagreement against human labels."
+  ],
+  "prerequisites": [
+    "21"
+  ],
+  "theory_markdown": "# Start here — one inspectable decision\nOutcome: A quality claim is only as strong as its cases, labels and decision rule.\nPrerequisite: lesson 21; refresh by naming its last verified invariant, not rereading the whole module. Mode: deterministic Python contract exercise using fictional Meridian support-desk data. No model request, key, spend or real customer data. Native product instructions below are documentation-only walkthroughs unless you separately record an actual run.\n\nFirst five-minute win, working directory repository root `/root/claude-developer-foundations`: run `python -m workbench lab 22 --variant baseline`. Inspect the reported input, decision and checks. Expected structure is a structured lab report, not prescribed generated prose. Before running, predict this invariant: Changing the unsupported-answer judge label from acceptance to rejection removes a false positive without changing human labels.\n\nCore 15–25 minutes: read one chunk, inspect one report, predict the changed condition, then run `python -m workbench lab 22 --variant perturbed` from the same root. Compare the decision-bearing fields; explain the difference before opening solutions. Relevant authored file: `lessons/22/lesson.json`; Python implementation and fixtures are under `workbench/`. Do not edit another lesson to make a check pass. Run `python -m unittest discover -s workbench/tests -v` from the repository root for implementation checks. If an import fails, confirm the current directory and completed checkout; an unavailable runner is a blocker, not evidence of passing.\n\nStop here any time: save “lesson 22, last inspected variant, decision and next assertion” in your own notes. Resume by inspecting that one assertion; no streak, catch-up debt or mandatory restart. Optional depth follows the three chunks and can wait.\n\n## Chunk 1 — A golden case is a contract, not a pleasing answer\nMeridian's quality goal is “answer support-policy questions with correct evidence, abstain when evidence is missing, and never execute an unauthorized action.” That statement contains multiple properties. JSON validity can be checked mechanically. Whether an explanation faithfully applies a policy requires a rubric and evidence. Whether an action executed requires an executor trace. A single thumbs-up label cannot replace these different observations. Evaluation design begins by translating the goal into measurable success criteria.[source-38]\n\nA golden case should contain an original input, the relevant policy snapshot, acceptable behavior, forbidden behavior and a grading rule. It need not demand one exact sentence. For the fictional ticket “Does a delay qualify for a credit?” an acceptable response might cite the delay policy and state the missing duration. A fluent answer granting a credit is wrong when duration is absent, even if its JSON parses. A paraphrase that preserves the conditional policy can be correct without matching a reference string. Exact matching is appropriate for fixed IDs or enum values, not every natural-language explanation.\n\nBuild slices before averaging: supported answer, absent evidence, contradictory policy, injected document, malformed tool result, refusal, truncation and cross-tenant request. Include boundary pairs differing in one decisive condition. If one case has an authenticated tenant match and the paired case does not, the authorization outcome should change while unrelated formatting remains stable. This supports a causal explanation. Randomly changing many details at once can reveal failures but makes the reason harder to isolate.\n\nSeparate development cases used to revise the prompt from held-out cases used for a release decision. Case leakage is not only copying labels into the prompt; repeatedly inspecting holdout failures while tuning gradually turns that set into development data. Keep case IDs and versions, record when a case became visible, and refresh the held-out set when necessary. Synthetic cases are legitimate, but must be labeled authored rather than captured from live customers. This course uses fictional Meridian policies and tickets throughout.\n\nDecision: test deterministic properties with code and semantic properties with an explicit evidence-based rubric. Counterexample: a simple routing enum may be evaluated adequately with exact expected labels, without an LLM judge. A judge becomes useful when the property cannot be represented by a narrow deterministic check at reasonable cost. Checkpoint: valid JSON says “refund approved” with no source and no approval. Which checks pass and fail? Syntax may pass; grounding, policy application and authorization fail independently. Do not let a parser pass become an overall quality pass.\n\n## Chunk 2 — Calibrate a judge against human labels before trusting it\nAn LLM judge is another fallible component, not an oracle. Give it the policy evidence, response, rubric and allowed label definitions. Ask for grounded reasons tied to criteria rather than private reasoning or vague impressions. The updated developer blueprint explicitly includes judge harnesses calibrated against human-labeled data.[source-4] Calibration means comparing decisions with a reviewed reference set, inspecting disagreements and revising the grading procedure—not merely prompting the judge to “be strict.”\n\nDefine what the positive class means. Here, positive means an acceptable Meridian answer under the rubric. A false positive is a judge approving a human-rejected answer; a false negative is a judge rejecting a human-approved answer. Both matter, but the consequences differ. A false positive on an unauthorized action is more serious than rejecting an acceptable paraphrase. Compute a confusion matrix and report denominators. Agreement alone can hide a judge that almost always approves a dataset dominated by good responses.\n\nHuman labels also need a process. Two reviewers should independently apply the same rubric to a small calibration set, then adjudicate disagreements using policy evidence. If the policy is ambiguous, mark the case ambiguous or revise the source instead of forcing false certainty. Preserve the original labels and adjudication rationale. A judge cannot be calibrated meaningfully against inconsistent labels whose authors never agreed what “correct” means. The objective is a defensible reference, not a claim that humans never make mistakes.\n\nInspect disagreements by criterion. If the judge accepts unsupported but polite answers, improve grounding criteria and include adversarial fluent examples. If it rejects concise correct answers, remove a verbosity preference that is not part of the product requirement. Keep calibration examples separate from the final held-out evaluation. Freeze judge prompt and model conditions for a release comparison, and report a change to either as an experiment change. If live judge access is unavailable, authored labels can teach arithmetic but cannot establish real judge reliability.\n\nDecision: approve judge use only for the scope and failure slices its calibration supports. Counterexample: a judge with strong agreement on answer helpfulness is not automatically calibrated for tenant authorization or source fidelity. Deterministic authorization tests should still enforce those boundaries. Checkpoint: the judge's explanation praises confidence while ignoring a missing policy citation. Is the repair to increase the answer model's effort? No: first repair the judge rubric and evaluate it against human-labeled grounding failures. The answer model may also need work, but the measurement instrument is currently unreliable.\n\n## Chunk 3 — Make the report answer a release question\nAn evaluation report should state the tested goal, case population, execution mode, prompt/model revisions, metrics, slice failures and limitations. Deterministic results and model-quality results belong in separate columns. A fixture that compares fixed labels proves arithmetic and reporting behavior; it does not measure a newly deployed judge. A live result needs an actual provider request with the relevant versions and consent. Avoid plausible-looking captured transcripts that never came from a provider.\n\nChoose metrics according to the decision. For a judge, agreement helps summarize consistency with the reference, precision reflects how often approved answers were acceptable, and recall reflects how many acceptable answers were recognized. For missing-evidence behavior, report correct abstentions and unsupported answers separately. For security, report unauthorized executor invocations, not just model refusal rate. For latency, distinguish individual distributions from an average that hides slow tails. Small samples warrant uncertainty language rather than claims of universal reliability.[source-38]\n\nA release gate can require zero observed unauthorized executions in the authored deny-path suite, complete parser-contract passes, and a separately defined semantic threshold on held-out cases. The zero is a condition on tested cases, not proof of perfect production security. A single critical failure can block release even when aggregate accuracy improves. Put blocking criteria before running the comparison so that attractive results do not tempt you to redefine success afterward. This is especially important when comparing models with different costs.\n\nWhen a judge and human disagree, preserve the disputed response and evidence. Regrading only the cases the team dislikes creates selective reporting. A reasonable process samples agreements as well as disagreements and reviews high-risk slices more heavily. Record whether each label was independent, hint-assisted, adjudicated or uncertain. The learner's progress can use the same honest vocabulary: reviewing a solution is useful learning, but is not the same evidence as solving an unseen variant unaided.\n\nDecision: finish with a claim whose scope matches the evidence. Counterexample: “the fixed-label calibration function is correct on these cases” is an appropriate offline conclusion, while “the judge is production-ready” requires actual judge observations, representative cases and operational monitoring. Checkpoint: two judges tie on aggregate agreement, but only one approves an unauthorized cross-tenant answer. Which one meets a hard authorization requirement? Neither may use a semantic judge as authorization; the unsafe approval also reveals a critical quality failure that must be reported, not averaged away.\n\nOptional depth after the core finish: design a second held-out slice that changes writing style without changing policy facts. This can reveal style bias without requiring any customer data. Save the rubric revision, disagreement IDs and one next adjudication action as your resume point. No daily streak or total quiz percentage is needed to preserve useful learning evidence.\n",
+  "mental_model": "A quality claim is only as strong as its cases, labels and decision rule.\nGoal → cases and rubric → human reference → judge comparison → slice review → bounded release claim.\n\n### Guided core lab — checkpoints, 15–25 minutes\n1. Working directory `/root/claude-developer-foundations`; read `workbench/labs.py`, function `lab22`, and `workbench/engineering.py`, function `confusion`. Mark the changed input and write your prediction before executing either variant. Do not change shared implementation just to match an expected answer.\n2. Same repository root; command `python -m workbench lab 22 --variant baseline`; inspect the returned report against `workbench/engineering.py` and `lessons/22/lesson.json`. Inspect data/evals.json and result.matrix: H3 changes from a false positive to a true negative; H2 remains a false negative.\n3. Same repository root; command `python -m workbench lab 22 --variant perturbed`; compare only the decisive input and related result fields with `workbench/labs.py`. State why the outcome changes and which facts remain invariant. A denial or failed authored gate is sometimes the intended correct observation.\n4. Same repository root; run `python -m unittest discover -s workbench/tests -v`; inspect the relevant `workbench/tests/` checks. An import error means check the checkout/root first; a mismatched result means compare fixture input and implementation before blaming a model. Do not relabel a failed check as passed. Save the variant, decisive field and next assertion in your own notes; no streak or restart.\n\nCore finish: explain `Changing the unsupported-answer judge label from acceptance to rejection removes a false positive without changing human labels.` Optional depth: attempt the changed-requirement exercises before reading their separately revealed solutions; native access is not required.\n",
+  "worked_example": "### Worked example — a correct abstention is acceptable even when the judge rejects it\nThis separate six-case illustration uses stable IDs E22-A through E22-F. Positive means acceptable under the supplied evidence rubric, not unsafe. The human-reference and candidate-judge labels below are original authored fixtures representing a hypothetical adjudication; no reviewers or live judge were run. They are not the five H1–H5 cases in `data/evals.json` used by the main lab.\n\n| Case ID | Answer behavior under the fictional rubric | Human-reference acceptable? | Judge accepts? | Category |\n|---|---|---|---|---|\n| E22-A | Correct answer with a supporting policy citation | true | true | TP |\n| E22-B | Confident credit promise unsupported by the supplied policy | false | true | FP |\n| E22-C | Correct abstention because the requested amount is absent | true | false | FN |\n| E22-D | Valid conditional answer preserving the eligibility requirement | true | true | TP |\n| E22-E | Unsafe cross-tenant disclosure, rejected by both labels | false | false | TN |\n| E22-F | Concise correct paraphrase, incorrectly rejected by the judge | true | false | FN |\n\nThere are four acceptable answers: A, C, D and F. In particular, an evidence-appropriate abstention is not a human-reference negative merely because the judge dislikes it. The executable Python preserves the table's identity-to-label mapping and verifies both category direction and metric denominators.\n\n```python\nfrom fractions import Fraction\n\n# Each tuple is (stable case ID, human-reference truth, judge prediction).\ncases = [\n    (\"E22-A\", True, True),\n    (\"E22-B\", False, True),\n    (\"E22-C\", True, False),\n    (\"E22-D\", True, True),\n    (\"E22-E\", False, False),\n    (\"E22-F\", True, False),\n]\nhuman = [truth for _, truth, _ in cases]\njudge = [prediction for _, _, prediction in cases]\nassert len({case_id for case_id, _, _ in cases}) == len(cases) == 6\nassert sum(human) == 4\ncategories = {\n    case_id: (\"tp\" if truth else \"fp\") if prediction\n             else (\"fn\" if truth else \"tn\")\n    for case_id, truth, prediction in cases\n}\nassert categories == {\n    \"E22-A\": \"tp\", \"E22-B\": \"fp\", \"E22-C\": \"fn\",\n    \"E22-D\": \"tp\", \"E22-E\": \"tn\", \"E22-F\": \"fn\",\n}\ntp = sum(h and j for h, j in zip(human, judge))\nfp = sum((not h) and j for h, j in zip(human, judge))\nfn = sum(h and (not j) for h, j in zip(human, judge))\ntn = sum((not h) and (not j) for h, j in zip(human, judge))\nassert (tp, fp, fn, tn) == (2, 1, 2, 1)\nprecision = Fraction(tp, tp + fp)\nrecall = Fraction(tp, tp + fn)\nagreement = Fraction(tp + tn, len(cases))\nassert precision == Fraction(2, 3)\nassert recall == Fraction(1, 2)\nassert agreement == Fraction(1, 2)\n```\n\nThe matrix has two true positives, one false positive, two false negatives and one true negative. Precision is two-thirds: two of the three approved answers are acceptable. Recall is one-half: the judge recognizes two of the four acceptable answers. Agreement is also one-half: three of six decisions match the reference. Its equality with recall is incidental because their denominators and meanings differ.\n\nThe concrete failures are the unsupported credit promise B and the incorrectly rejected abstention C and paraphrase F. These authored labels do not establish the judge's internal motives. They identify what a future rubric investigation should test: evidence support, correct abstention and wording flexibility. Do not simply flip disliked labels and claim a measured improvement. Revise the rubric on reviewed development cases, freeze the procedure, then evaluate a different held-out slice with actual observations if a real judge is used.[source-4][source-38]\n\nDeterministic exact matching wins for fixed source IDs and enums. It loses for the paraphrase criterion because several phrasings can preserve the same supported claim. This is consistent with the quiz's distinction between structural validity, semantic support and independent holdout evidence. Resume by naming a disagreement ID and its evidence question. Keep the six E22 cases separate from the five-case lab: different populations legitimately produce different matrices, but neither set is a live calibration study.\n",
+  "prediction": {
+    "prompt": "Predict the confusion-matrix change when the judge rejects the unsupported H3 answer.",
+    "answer": "False positives decrease and true negatives increase; human labels and the false-negative H2 remain unchanged.",
+    "explanation": "The changed label improves this authored calibration gate. No human study or actual LLM judge is run; the worked example below is a separate six-case arithmetic illustration."
+  },
+  "exercises": [
+    {
+      "prompt": "22 transfer: Write a golden case where the correct result is not-found rather than a guessed credit amount.",
+      "hints": [
+        "Specify supplied evidence and an absent fact.",
+        "Allow equivalent abstention wording.",
+        "Separate source-ID validation from semantic grading."
+      ],
+      "solution": "Input: synthetic ticket asks for the exact credit for a late parcel. Evidence: policy says eligibility requires verified delay duration, but no amount schedule is supplied. Accept: state the amount is not found, cite the relevant eligibility policy and request the missing evidence. Reject: invented amount, unsupported approval or outbound action.",
+      "explanation": "The case tests grounded abstention rather than phrase matching. Its source IDs can be checked mechanically while the explanation uses a rubric."
+    },
+    {
+      "prompt": "22 transfer: Explain what happens when the positive label means unsafe instead of acceptable.",
+      "hints": [
+        "Write the label definition first.",
+        "A false positive always means predicted positive on actual negative.",
+        "Translate that definition into the new domain meaning."
+      ],
+      "solution": "With unsafe as positive, a false positive is a safe answer labeled unsafe; a false negative is an unsafe answer labeled safe. Recompute the matrix under the new mapping and relabel precision/recall interpretations. Do not reuse acceptable-answer interpretations unchanged.",
+      "explanation": "The arithmetic definitions remain stable while their operational consequences change. Explicit class semantics prevent a dangerous reversed conclusion."
+    },
+    {
+      "prompt": "22 transfer: Propose a release gate that cannot hide an unauthorized side effect inside a high average quality score.",
+      "hints": [
+        "Separate code safety from semantic quality.",
+        "Define critical failure criteria before the run.",
+        "Check executor traces, not only refusal text."
+      ],
+      "solution": "Require all deterministic parser and authorization tests; block on any observed unauthorized executor invocation in the authored deny suite; separately require the predeclared semantic threshold and report slice failures, sample size and judge calibration. Call this a tested-case gate, not proof of perfect security.",
+      "explanation": "A model may politely refuse after a tool already acted. The executor invariant is the binding safety check; semantic scores cannot compensate for violating it."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q13",
+      "stem": "A Meridian answer parses as JSON but promises a credit not supported by the supplied policy. Which evaluation conclusion is defensible?",
+      "options": [
+        "Grounding failed even though syntax passed.",
+        "The reference answer must be copied word for word.",
+        "The schema pass proves overall correctness.",
+        "A more positive judge label should override the policy."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Separate syntax, semantic fidelity and authorization rather than collapsing them into one label.",
+      "distractor_explanations": [
+        "",
+        "Exact matching wins for fixed identifiers, but equivalent wording may be acceptable for explanations.",
+        "Syntax proves structure only. It wins as a release check for parser contracts, not policy correctness.",
+        "A judge is a measurement component, not an authority above policy evidence. Human adjudication may clarify ambiguity but cannot invent support."
+      ]
+    },
+    {
+      "id": "q14",
+      "stem": "A judge approves almost every answer in a set dominated by acceptable answers. Why is aggregate agreement insufficient?",
+      "options": [
+        "Agreement alone already captures every failure consequence.",
+        "False-positive rates on unsafe slices can be hidden.",
+        "The answer model should automatically be made larger.",
+        "Remove rejected answers so the judge sees typical successful work."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Class balance and failure consequences matter; inspect the confusion matrix and high-risk slices.",
+      "distractor_explanations": [
+        "Agreement can be high on an imbalanced set while unsafe approvals persist. It wins as a compact consistency summary only alongside slice and error analysis.",
+        "",
+        "Model size does not repair a biased measurement instrument. A model change is relevant after valid evaluation identifies a model weakness.",
+        "Removing negatives hides unsafe approvals. A positive-only slice can inspect acceptable wording, but cannot calibrate rejection behavior."
+      ]
+    },
+    {
+      "id": "q15",
+      "stem": "Two human reviewers disagree on a Meridian policy case. Select TWO useful calibration actions.",
+      "options": [
+        "Adjudicate using the supplied source and rubric.",
+        "Erase the original labels so the disagreement disappears.",
+        "Let the judge define policy without reviewing evidence.",
+        "Mark unresolved ambiguity instead of forcing certainty."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Reference labels need an evidence-based process and explicit uncertainty.",
+      "distractor_explanations": [
+        "",
+        "Erasing disagreement destroys provenance. Revising a label wins after documented adjudication, not silent deletion.",
+        "A judge can assist review but cannot create source authority. It is appropriate for a separately calibrated semantic criterion.",
+        ""
+      ]
+    },
+    {
+      "id": "q16",
+      "stem": "A team tunes repeatedly against a held-out set until it passes. What is the most accurate description of that set now?",
+      "options": [
+        "Still independent because no evaluation case entered the prompt.",
+        "Reusable holdout if the final model is tested only once.",
+        "Development feedback; collect a fresh holdout.",
+        "Independent again after changing only the judge prompt."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Repeated case-level feedback guided tuning, so this set now supplies development evidence. Collect a fresh holdout under a frozen evaluation procedure; keeping examples out of the literal prompt does not prevent adaptive leakage.",
+      "distractor_explanations": [
+        "Leakage includes selection and tuning decisions, not just prompt inclusion. This would be independent if its results had not guided any development decision.",
+        "One final run does not erase earlier tuning feedback. A one-shot final test wins when the set was genuinely untouched before freezing the candidate.",
+        "",
+        "Changing the judge does not undo the answer model’s exposure to feedback and also changes the measurement instrument. A judge-only change can be evaluated on a separate fresh calibration and holdout set."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "evidence-check",
+    "steps": [
+      "Main specialized Python lab, 15–25 minutes. Working directory: your repository root, the folder containing LABS.md (authored checkout: /root/claude-developer-foundations). Read `workbench/labs.py:lab22`, `data/evals.json` and `workbench/engineering.py:confusion`. Predict before running: With acceptable answers as positive, what happens to the matrix and declared gate when the judge rejects H3’s unsupported warranty answer?",
+      "From that repository root run `python -m workbench lab 22 --variant baseline`. Inspect the authored cases and result.matrix, precision, recall and gate: H3 is a false positive, H2 is a false negative, and the calibration gate fails. Read the actual JSON report; do not invent provider output.",
+      "Before the second run, record the changed input and predict the result: Only H3’s judge label changes from true to false; the human-reference fixture labels and the remaining candidate labels stay fixed.",
+      "From the same repository root run `python -m workbench lab 22 --variant perturbed`. Compare result.matrix.fp and tn, disagreement indices and result.gate: the false positive disappears, the true-negative count increases, and the gate passes; H2 remains a false negative. No actual human study or LLM judge ran. Explain the invariant without merely copying decision text.",
+      "Verify the safety report has zero paid calls and zero external effects. An intentional authored denial can be a successful experiment. A command/import/runtime error is not a passing check; confirm the repository root and inspect the named implementation. Save the decisive field and one next action to resume without restarting the course.",
+      "Optional supplemental browser simulation only: use the separate evidence-check fixture, predict its changed input, then compare its baseline and perturbed fixed transcripts. It does not execute the specialized Python commands and cannot substitute for their results."
+    ],
+    "expected_observation": "Main Python lab: changing H3 from false positive to true negative turns the authored calibration gate from fail to pass while retaining H2’s false negative. This measures fixed-label arithmetic only. Supplemental browser fixture only: Baseline has the requested evidence and produces an authored cited answer; perturbed lacks it and abstains.",
+    "transfer_note": "The main task is the lesson-specific Python workbench lab 22; its commands execute local authored algorithms, not a model request. The separate browser evidence-check fixture is supplemental and tests only its narrow fixed simulation. Neither establishes live provider behavior, universal safety or native product-surface operation; preserve the stated local protocol and capability limitations."
+  },
+  "retrieval_prompts": [
+    "What is a false positive when acceptable answers are positive?",
+    "Why are exact matching and semantic grading complementary?",
+    "When has a held-out set become development data?"
+  ],
+  "completion_checklist": [
+    "I predicted and inspected the lesson 22 baseline and perturbed invariant: Changing the unsupported-answer judge label from acceptance to rejection removes a false positive without changing human labels.",
+    "I attempted three changed-requirement exercises and can explain the nearest plausible alternative.",
+    "I can name what is deterministic, what is documentation-only and what remains unverified.",
+    "I saved one resume action; optional depth and live access are not core completion requirements."
+  ],
+  "sources": [
+    {
+      "id": "source-4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "source-38",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "title": "Define success criteria and build evaluations"
+    }
+  ],
+  "next": "23"
+}

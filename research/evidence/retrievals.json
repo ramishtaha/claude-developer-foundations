@@ -1,0 +1,892 @@
+[
+  {
+    "source_id": 1,
+    "url": "https://yu-wenhao.com/en/blog/anthropic-claude-certifications",
+    "resolved_url": "https://yu-wenhao.com/en/blog/anthropic-claude-certifications/",
+    "status": 200,
+    "raw_sha256": "04b0c7161e73947a427c958dda86afe3c4dded6997ce671d14d71373c6983620",
+    "text_sha256": "a2b888d7867681662fd249e3e1584550cfa89e564da6a726c54189c63db9d367",
+    "private_raw_basename": "source-001.raw",
+    "private_text_basename": "source-001.txt"
+  },
+  {
+    "source_id": 2,
+    "url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
+    "resolved_url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
+    "status": 200,
+    "raw_sha256": "c270e20e02b4d2da1208ff5f50e6ca0f11b480821f8a9c38ba3b6f03a95725ee",
+    "text_sha256": "ddcd21f8b16cb4326bae381d4b22214c912470fd465f604c3926b9fbdc5e61b7",
+    "private_raw_basename": "source-002.raw",
+    "private_text_basename": "source-002.txt"
+  },
+  {
+    "source_id": 3,
+    "url": "https://www.pearsonvue.com/us/en/anthropic.html",
+    "resolved_url": "https://www.pearsonvue.com/us/en/anthropic.html",
+    "status": 200,
+    "raw_sha256": "e709f0fb696fae5d7d5ae49507f46c584809a3b65d85fbaff18071ab4abcaa1e",
+    "text_sha256": "4449473dd7ba848580ee1640c231fd56ecc781cc91e71cf48d2936d803a4916a",
+    "private_raw_basename": "source-003.raw",
+    "private_text_basename": "source-003.txt"
+  },
+  {
+    "source_id": 4,
+    "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "resolved_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "status": 200,
+    "raw_sha256": "4e1dc064795d19cc4a495bfb81089f259eaa324fa662a364198817cbc2bc9200",
+    "text_sha256": "5f11b383096d5304e496f5da0b7f6cab36563a1f036b2f5f5e251f00e0e37682",
+    "private_raw_basename": "source-004.pdf",
+    "private_text_basename": "source-004.txt"
+  },
+  {
+    "source_id": 5,
+    "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf",
+    "resolved_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf",
+    "status": 200,
+    "raw_sha256": "7d5f7a28304978261dcf396cf1c7b43f92a9bf417256799b015686e424db9f29",
+    "text_sha256": "4a8763564250f05ba9d76b162624a3e2b553d9e8e91aecb29924535d68213f5e",
+    "private_raw_basename": "source-005.pdf",
+    "private_text_basename": "source-005.txt"
+  },
+  {
+    "source_id": 6,
+    "url": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
+    "resolved_url": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
+    "status": 200,
+    "raw_sha256": "c93c7d1cd1f10fd12b4e1d200b54e06f7bfccde360f413259d2dbce4d61997df",
+    "text_sha256": "6de6edc68c1a32f015b78da0ff92f73a06ab352ac9651902349c7d796ca33b64",
+    "private_raw_basename": "source-006.raw",
+    "private_text_basename": "source-006.txt"
+  },
+  {
+    "source_id": 7,
+    "url": "https://anthropic-partners.skilljar.com/page/faq-certifications",
+    "resolved_url": "https://anthropic-partners.skilljar.com/page/faq-certifications",
+    "status": 200,
+    "raw_sha256": "85b6c1de08a0878037eaf821efa5210426a151d83e805dd0e4d027ae399b8101",
+    "text_sha256": "9bcf5a31bd2c1cd56a3f1b17ee51478346eb5ee2b25965452fd6acc8966fdb66",
+    "private_raw_basename": "source-007.raw",
+    "private_text_basename": "source-007.txt"
+  },
+  {
+    "source_id": 8,
+    "url": "https://platform.claude.com/docs/en/api/messages.md",
+    "resolved_url": "https://platform.claude.com/docs/en/api/messages.md",
+    "status": 200,
+    "raw_sha256": "5eb44906e3f07558033647ee30e3d8b3e81297cdf402193c0de405d2010b332a",
+    "text_sha256": "5eb44906e3f07558033647ee30e3d8b3e81297cdf402193c0de405d2010b332a",
+    "private_raw_basename": "source-008.raw",
+    "private_text_basename": "source-008.txt"
+  },
+  {
+    "source_id": 9,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/tool-use/overview.md",
+    "resolved_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md",
+    "status": 200,
+    "raw_sha256": "268b824a8b7fc1e863904f40cdc2bd5cf693e59ee431ea9808addc529cc82a14",
+    "text_sha256": "268b824a8b7fc1e863904f40cdc2bd5cf693e59ee431ea9808addc529cc82a14",
+    "private_raw_basename": "source-009.raw",
+    "private_text_basename": "source-009.txt"
+  },
+  {
+    "source_id": 10,
+    "url": "https://github.com/ed-donner/llm_engineering",
+    "resolved_url": "https://github.com/ed-donner/llm_engineering",
+    "status": 200,
+    "raw_sha256": "8cab638f8acfb0d38c1dd2b048020122c6ece757c22ee65b2b7899e6ddc1bddf",
+    "text_sha256": "f4523f0ea7eb899e1102b8fd450ab31e21b8ea876743452ba1055bbe981f32f3",
+    "private_raw_basename": "source-010.raw",
+    "private_text_basename": "source-010.txt"
+  },
+  {
+    "source_id": 11,
+    "url": "https://github.com/ed-donner/agents",
+    "resolved_url": "https://github.com/ed-donner/agents",
+    "status": 200,
+    "raw_sha256": "b99011b75d8eaa60ff1aa8b69070dea9bee9df1a5438d9ee337cbd48e73e2c2b",
+    "text_sha256": "a8e5611a96362ba250f6f04b692da595fcbfe7f7abdd92b91f724bb35e471213",
+    "private_raw_basename": "source-011.raw",
+    "private_text_basename": "source-011.txt"
+  },
+  {
+    "source_id": 12,
+    "url": "https://github.com/ed-donner/production",
+    "resolved_url": "https://github.com/ed-donner/production",
+    "status": 200,
+    "raw_sha256": "a22fceac065285bc01bbcf2ac2ebe63d1d89fdc8a193c1af67d9f4cfac0d4082",
+    "text_sha256": "a401e4e8e9f093fd5f3a73c32182f4b406a7d3918ded990c1c78f94c4e6ebe38",
+    "private_raw_basename": "source-012.raw",
+    "private_text_basename": "source-012.txt"
+  },
+  {
+    "source_id": 13,
+    "url": "https://platform.claude.com/docs/llms.txt",
+    "resolved_url": "https://platform.claude.com/llms.txt",
+    "status": 200,
+    "raw_sha256": "f081a6e820641cbb720f137f1df08195c6a79e387c00329c4902c8b24baf29b3",
+    "text_sha256": "f081a6e820641cbb720f137f1df08195c6a79e387c00329c4902c8b24baf29b3",
+    "private_raw_basename": "source-013.raw",
+    "private_text_basename": "source-013.txt"
+  },
+  {
+    "source_id": 14,
+    "url": "https://code.claude.com/docs/llms.txt",
+    "resolved_url": "https://code.claude.com/docs/llms.txt",
+    "status": 200,
+    "raw_sha256": "3aec1e0d8a22c3ad5df5b35462b3ed48d4fb0945fd8236b074011811160f7d1f",
+    "text_sha256": "3aec1e0d8a22c3ad5df5b35462b3ed48d4fb0945fd8236b074011811160f7d1f",
+    "private_raw_basename": "source-014.raw",
+    "private_text_basename": "source-014.txt"
+  },
+  {
+    "source_id": 15,
+    "url": "https://modelcontextprotocol.io/llms.txt",
+    "resolved_url": "https://modelcontextprotocol.io/llms.txt",
+    "status": 200,
+    "raw_sha256": "87ccba8222b01edc2e3f052844c75195a517f57366c2643afe01789c0c4f2f40",
+    "text_sha256": "87ccba8222b01edc2e3f052844c75195a517f57366c2643afe01789c0c4f2f40",
+    "private_raw_basename": "source-015.raw",
+    "private_text_basename": "source-015.txt"
+  },
+  {
+    "source_id": 16,
+    "url": "https://anthropic.skilljar.com/",
+    "resolved_url": "https://anthropic.skilljar.com/",
+    "status": 200,
+    "raw_sha256": "8e69aacc540fcde44a01557f20ac07daed6f0f538b37068c57e6d80c897e392c",
+    "text_sha256": "818caede9481e2e7eb552edb9805c912e6c89a017cb29e6c20fb757f14e365fc",
+    "private_raw_basename": "source-016.raw",
+    "private_text_basename": "source-016.txt"
+  },
+  {
+    "source_id": 17,
+    "url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "resolved_url": "https://www.anthropic.com/research/building-effective-agents",
+    "status": 200,
+    "raw_sha256": "94a6e1162d9bf71bc550c4f203d852df405ce8f78b97823b84dc2994816b414c",
+    "text_sha256": "041b06a5f243c02dd465598a1fcd88022e22664eb589e9af806abf59d2919379",
+    "private_raw_basename": "source-017.raw",
+    "private_text_basename": "source-017.txt"
+  },
+  {
+    "source_id": 18,
+    "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+    "resolved_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "status": 200,
+    "raw_sha256": "0187fb2c3f89c8b70c1ad654ed441b26fa4fce7e5d736d89a086305cea5df6c3",
+    "text_sha256": "f60f763b925fd28f50525088f464beca507fee5f56a6acc98bc6c33407b08ed8",
+    "private_raw_basename": "source-018.raw",
+    "private_text_basename": "source-018.txt"
+  },
+  {
+    "source_id": 19,
+    "url": "https://platform.claude.com/docs/en/api/errors.md",
+    "resolved_url": "https://platform.claude.com/docs/en/api/errors.md",
+    "status": 200,
+    "raw_sha256": "f90701918e64bd88d227e523e951a86793fc57f1bb3f15ae56a1691fd38bd2e3",
+    "text_sha256": "f90701918e64bd88d227e523e951a86793fc57f1bb3f15ae56a1691fd38bd2e3",
+    "private_raw_basename": "source-019.raw",
+    "private_text_basename": "source-019.txt"
+  },
+  {
+    "source_id": 20,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+    "status": 200,
+    "raw_sha256": "bb7a68d8ced46a15cdca4d240f13a5cbdef85610922247072ac733bc6ad91d3c",
+    "text_sha256": "bb7a68d8ced46a15cdca4d240f13a5cbdef85610922247072ac733bc6ad91d3c",
+    "private_raw_basename": "source-020.raw",
+    "private_text_basename": "source-020.txt"
+  },
+  {
+    "source_id": 21,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+    "status": 200,
+    "raw_sha256": "2ade8f3e7cf2ede51023f206530caf31fba64c15c0da92be55e6796504e3145d",
+    "text_sha256": "2ade8f3e7cf2ede51023f206530caf31fba64c15c0da92be55e6796504e3145d",
+    "private_raw_basename": "source-021.raw",
+    "private_text_basename": "source-021.txt"
+  },
+  {
+    "source_id": 22,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
+    "status": 200,
+    "raw_sha256": "a4a2cc62e6cf0b091b9620a7b886a8af446ad2c932a18758a3d0c156376193fd",
+    "text_sha256": "a4a2cc62e6cf0b091b9620a7b886a8af446ad2c932a18758a3d0c156376193fd",
+    "private_raw_basename": "source-022.raw",
+    "private_text_basename": "source-022.txt"
+  },
+  {
+    "source_id": 23,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+    "status": 200,
+    "raw_sha256": "480c97f5799fd0549689027e519e3691875f3f43852c85ceb81ae8cc66336c7d",
+    "text_sha256": "480c97f5799fd0549689027e519e3691875f3f43852c85ceb81ae8cc66336c7d",
+    "private_raw_basename": "source-023.raw",
+    "private_text_basename": "source-023.txt"
+  },
+  {
+    "source_id": 24,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+    "status": 200,
+    "raw_sha256": "4f72806f1f2ecdd111e728d5591f93ee86675e641f19a967abce3abe2fe30842",
+    "text_sha256": "4f72806f1f2ecdd111e728d5591f93ee86675e641f19a967abce3abe2fe30842",
+    "private_raw_basename": "source-024.raw",
+    "private_text_basename": "source-024.txt"
+  },
+  {
+    "source_id": 25,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md",
+    "status": 200,
+    "raw_sha256": "0dcdf2155778c9ace8ab0f2db4a9515c0a0df9b04ee32f82108cd93a6b42e318",
+    "text_sha256": "0dcdf2155778c9ace8ab0f2db4a9515c0a0df9b04ee32f82108cd93a6b42e318",
+    "private_raw_basename": "source-025.raw",
+    "private_text_basename": "source-025.txt"
+  },
+  {
+    "source_id": 26,
+    "url": "https://platform.claude.com/docs/en/agent-sdk/overview.md",
+    "resolved_url": "https://code.claude.com/docs/en/agent-sdk/overview",
+    "status": 200,
+    "raw_sha256": "f10c6c21a36cac8c0b55409978f407f36941997ea1f8eebf6a583703968018e3",
+    "text_sha256": "e547960938a57e78c63ea49b423696f4708d6af61056499d8656699ee2c35e32",
+    "private_raw_basename": "source-026.raw",
+    "private_text_basename": "source-026.txt"
+  },
+  {
+    "source_id": 27,
+    "url": "https://platform.claude.com/docs/en/agent-sdk/hooks.md",
+    "resolved_url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+    "status": 200,
+    "raw_sha256": "a23753b223b5c34179bc623407f4898f4a4fac5e37fbe40c06a78f2453e8f09d",
+    "text_sha256": "071545aabe49eb9402a03030ff55b7abd3876cd4e105eb4fd2456695a665dcbc",
+    "private_raw_basename": "source-027.raw",
+    "private_text_basename": "source-027.txt"
+  },
+  {
+    "source_id": 28,
+    "url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+    "resolved_url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+    "status": 200,
+    "raw_sha256": "92804ea6467ca3ec7781f38eec266418e155910db9ef3e6fbc21b58d3bf9ea42",
+    "text_sha256": "92804ea6467ca3ec7781f38eec266418e155910db9ef3e6fbc21b58d3bf9ea42",
+    "private_raw_basename": "source-028.raw",
+    "private_text_basename": "source-028.txt"
+  },
+  {
+    "source_id": 29,
+    "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+    "resolved_url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+    "status": 200,
+    "raw_sha256": "8b64998ac7f0bf056e36f66466c8264a0c602b9366c8d054afee101c9062f834",
+    "text_sha256": "8b64998ac7f0bf056e36f66466c8264a0c602b9366c8d054afee101c9062f834",
+    "private_raw_basename": "source-029.raw",
+    "private_text_basename": "source-029.txt"
+  },
+  {
+    "source_id": 30,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+    "status": 200,
+    "raw_sha256": "705e66efff4082704a0f54033d3b654446ede8f311d1291c240bbef5f8f492f9",
+    "text_sha256": "705e66efff4082704a0f54033d3b654446ede8f311d1291c240bbef5f8f492f9",
+    "private_raw_basename": "source-030.raw",
+    "private_text_basename": "source-030.txt"
+  },
+  {
+    "source_id": 31,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
+    "status": 200,
+    "raw_sha256": "0c65067253121187c2534336c7e12699534e7a2ff66545046f9f71c36e2bd9c7",
+    "text_sha256": "0c65067253121187c2534336c7e12699534e7a2ff66545046f9f71c36e2bd9c7",
+    "private_raw_basename": "source-031.raw",
+    "private_text_basename": "source-031.txt"
+  },
+  {
+    "source_id": 32,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+    "status": 200,
+    "raw_sha256": "e73bc3d6dcb8b8593f3fe4d192d2dd573ab0704df82f66fb7ad3d609acff0f4c",
+    "text_sha256": "e73bc3d6dcb8b8593f3fe4d192d2dd573ab0704df82f66fb7ad3d609acff0f4c",
+    "private_raw_basename": "source-032.raw",
+    "private_text_basename": "source-032.txt"
+  },
+  {
+    "source_id": 33,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+    "status": 200,
+    "raw_sha256": "629dc8aa98413558c03c32ec31025055945a1b12c34075c0c217a29f9f773f34",
+    "text_sha256": "629dc8aa98413558c03c32ec31025055945a1b12c34075c0c217a29f9f773f34",
+    "private_raw_basename": "source-033.raw",
+    "private_text_basename": "source-033.txt"
+  },
+  {
+    "source_id": 34,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+    "status": 200,
+    "raw_sha256": "557640f145c6d78ef18eb897b1057c6c327ca3f4e4a5382a59049f0523c095dc",
+    "text_sha256": "557640f145c6d78ef18eb897b1057c6c327ca3f4e4a5382a59049f0523c095dc",
+    "private_raw_basename": "source-034.raw",
+    "private_text_basename": "source-034.txt"
+  },
+  {
+    "source_id": 35,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+    "status": 200,
+    "raw_sha256": "97b187fef4549c13ccfe79465e9d70bd0f1820c6107a0bb4dabca4521fea1b5a",
+    "text_sha256": "97b187fef4549c13ccfe79465e9d70bd0f1820c6107a0bb4dabca4521fea1b5a",
+    "private_raw_basename": "source-035.raw",
+    "private_text_basename": "source-035.txt"
+  },
+  {
+    "source_id": 36,
+    "url": "https://platform.claude.com/docs/en/models/overview.md",
+    "resolved_url": "https://platform.claude.com/docs/en/models/overview.md",
+    "status": 200,
+    "raw_sha256": "c4005cd86b6321bfa11ca7fecd6d969692efd30dacde398894dc6fa5848161ea",
+    "text_sha256": "c4005cd86b6321bfa11ca7fecd6d969692efd30dacde398894dc6fa5848161ea",
+    "private_raw_basename": "source-036.raw",
+    "private_text_basename": "source-036.txt"
+  },
+  {
+    "source_id": 37,
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "resolved_url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+    "status": 200,
+    "raw_sha256": "07b5df43b34efa361864324ca5366778060bd6eff36bb5540f3eb33ee856d566",
+    "text_sha256": "07b5df43b34efa361864324ca5366778060bd6eff36bb5540f3eb33ee856d566",
+    "private_raw_basename": "source-037.raw",
+    "private_text_basename": "source-037.txt"
+  },
+  {
+    "source_id": 38,
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+    "resolved_url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+    "status": 200,
+    "raw_sha256": "2aea015e239606d595f4e02a942f95dc4187e3a9eec9f4150bf45fe040235f0a",
+    "text_sha256": "2aea015e239606d595f4e02a942f95dc4187e3a9eec9f4150bf45fe040235f0a",
+    "private_raw_basename": "source-038.raw",
+    "private_text_basename": "source-038.txt"
+  },
+  {
+    "source_id": 39,
+    "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+    "resolved_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+    "status": 200,
+    "raw_sha256": "6cc36ea7cd1429c61fae7b5fc922ef2b0a5da82f1ce631f04b806c7c4c6e596e",
+    "text_sha256": "6cc36ea7cd1429c61fae7b5fc922ef2b0a5da82f1ce631f04b806c7c4c6e596e",
+    "private_raw_basename": "source-039.raw",
+    "private_text_basename": "source-039.txt"
+  },
+  {
+    "source_id": 40,
+    "url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+    "resolved_url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+    "status": 200,
+    "raw_sha256": "30d7ce45e0d894f03131f5c1c0063aa8ba3e12c303f81622c76ccbfb8a4046f5",
+    "text_sha256": "30d7ce45e0d894f03131f5c1c0063aa8ba3e12c303f81622c76ccbfb8a4046f5",
+    "private_raw_basename": "source-040.raw",
+    "private_text_basename": "source-040.txt"
+  },
+  {
+    "source_id": 41,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/compaction.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/compaction.md",
+    "status": 200,
+    "raw_sha256": "d39e32abdef2a8e3faa8f63c648a9ac4007e203ff9e0cc3d30581ddbe9c57a40",
+    "text_sha256": "d39e32abdef2a8e3faa8f63c648a9ac4007e203ff9e0cc3d30581ddbe9c57a40",
+    "private_raw_basename": "source-041.raw",
+    "private_text_basename": "source-041.txt"
+  },
+  {
+    "source_id": 42,
+    "url": "https://github.com/decolua/9router",
+    "resolved_url": "https://github.com/decolua/9router",
+    "status": 200,
+    "raw_sha256": "d7e9365b6989a78c6c5f4c3b00f10aa2a788d19bad4a9efd401c3af47f79fe7c",
+    "text_sha256": "332de9da4085a88d577a96e39eb2769917ed2cb76c97da2b22188af7159b3cdd",
+    "private_raw_basename": "source-042.raw",
+    "private_text_basename": "source-042.txt"
+  },
+  {
+    "source_id": 43,
+    "url": "https://code.claude.com/docs/en/overview.md",
+    "resolved_url": "https://code.claude.com/docs/en/overview.md",
+    "status": 200,
+    "raw_sha256": "c7a21c8546eabeca62c8650a6029aaaed7e60b749bdb9ce408a9898f5269ce2c",
+    "text_sha256": "c7a21c8546eabeca62c8650a6029aaaed7e60b749bdb9ce408a9898f5269ce2c",
+    "private_raw_basename": "source-043.raw",
+    "private_text_basename": "source-043.txt"
+  },
+  {
+    "source_id": 44,
+    "url": "https://code.claude.com/docs/en/settings.md",
+    "resolved_url": "https://code.claude.com/docs/en/settings.md",
+    "status": 200,
+    "raw_sha256": "9926b88d6dad03c37a82546981d83e35bc64f49ed6a650b6f7dbd098d410a527",
+    "text_sha256": "9926b88d6dad03c37a82546981d83e35bc64f49ed6a650b6f7dbd098d410a527",
+    "private_raw_basename": "source-044.raw",
+    "private_text_basename": "source-044.txt"
+  },
+  {
+    "source_id": 45,
+    "url": "https://code.claude.com/docs/en/memory.md",
+    "resolved_url": "https://code.claude.com/docs/en/memory.md",
+    "status": 200,
+    "raw_sha256": "94d4ed02f1998e6e0b63e707e37b488cf58d93ac07eae448e1e5a0b6a638b4c4",
+    "text_sha256": "94d4ed02f1998e6e0b63e707e37b488cf58d93ac07eae448e1e5a0b6a638b4c4",
+    "private_raw_basename": "source-045.raw",
+    "private_text_basename": "source-045.txt"
+  },
+  {
+    "source_id": 46,
+    "url": "https://code.claude.com/docs/en/permissions.md",
+    "resolved_url": "https://code.claude.com/docs/en/permissions.md",
+    "status": 200,
+    "raw_sha256": "78c17f32b6e4726317da0280a2add7af98669091bdf7856adfe4fdc6fc90ff6f",
+    "text_sha256": "78c17f32b6e4726317da0280a2add7af98669091bdf7856adfe4fdc6fc90ff6f",
+    "private_raw_basename": "source-046.raw",
+    "private_text_basename": "source-046.txt"
+  },
+  {
+    "source_id": 47,
+    "url": "https://code.claude.com/docs/en/hooks.md",
+    "resolved_url": "https://code.claude.com/docs/en/hooks.md",
+    "status": 200,
+    "raw_sha256": "5ea319c1f0e79b08db031ba69e629720125d5378a7c318d855015633b4b76ca0",
+    "text_sha256": "5ea319c1f0e79b08db031ba69e629720125d5378a7c318d855015633b4b76ca0",
+    "private_raw_basename": "source-047.raw",
+    "private_text_basename": "source-047.txt"
+  },
+  {
+    "source_id": 48,
+    "url": "https://code.claude.com/docs/en/skills.md",
+    "resolved_url": "https://code.claude.com/docs/en/skills.md",
+    "status": 200,
+    "raw_sha256": "3e6f064ad891ae44ab84197460861edc74ca3cfa052682bc621179661b10bf9a",
+    "text_sha256": "3e6f064ad891ae44ab84197460861edc74ca3cfa052682bc621179661b10bf9a",
+    "private_raw_basename": "source-048.raw",
+    "private_text_basename": "source-048.txt"
+  },
+  {
+    "source_id": 49,
+    "url": "https://code.claude.com/docs/en/sub-agents.md",
+    "resolved_url": "https://code.claude.com/docs/en/sub-agents.md",
+    "status": 200,
+    "raw_sha256": "61643ff25371c2fc37c8445a34226e2b4a47cbb3065b5496f61c6752ba7a60ca",
+    "text_sha256": "61643ff25371c2fc37c8445a34226e2b4a47cbb3065b5496f61c6752ba7a60ca",
+    "private_raw_basename": "source-049.raw",
+    "private_text_basename": "source-049.txt"
+  },
+  {
+    "source_id": 50,
+    "url": "https://code.claude.com/docs/en/plugins/overview.md",
+    "resolved_url": "https://code.claude.com/docs/en/plugins/overview.md",
+    "status": 200,
+    "raw_sha256": "36825b056a315733a83b41da39b12c331cfe23f2f0bcd91ed1457ec5b0f8f9b1",
+    "text_sha256": "36825b056a315733a83b41da39b12c331cfe23f2f0bcd91ed1457ec5b0f8f9b1",
+    "private_raw_basename": "source-050.raw",
+    "private_text_basename": "source-050.txt"
+  },
+  {
+    "source_id": 51,
+    "url": "https://code.claude.com/docs/en/headless.md",
+    "resolved_url": "https://code.claude.com/docs/en/headless.md",
+    "status": 200,
+    "raw_sha256": "8c65fc9a7ef5a4436a90967e9dee9d0294d2f68dd491779f6f7f107146a08032",
+    "text_sha256": "8c65fc9a7ef5a4436a90967e9dee9d0294d2f68dd491779f6f7f107146a08032",
+    "private_raw_basename": "source-051.raw",
+    "private_text_basename": "source-051.txt"
+  },
+  {
+    "source_id": 52,
+    "url": "https://code.claude.com/docs/en/features-overview.md",
+    "resolved_url": "https://code.claude.com/docs/en/features-overview.md",
+    "status": 200,
+    "raw_sha256": "d7608d5adefaf75bc4c6479a18d883bb45d4aafb68b6a320f565ef0dfb8d7346",
+    "text_sha256": "d7608d5adefaf75bc4c6479a18d883bb45d4aafb68b6a320f565ef0dfb8d7346",
+    "private_raw_basename": "source-052.raw",
+    "private_text_basename": "source-052.txt"
+  },
+  {
+    "source_id": 53,
+    "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md",
+    "resolved_url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md",
+    "status": 200,
+    "raw_sha256": "61f78a1b4ffaefecf0e470700353fc0ceb0aa1f2f3cfb71bb0029592a0fc87e3",
+    "text_sha256": "61f78a1b4ffaefecf0e470700353fc0ceb0aa1f2f3cfb71bb0029592a0fc87e3",
+    "private_raw_basename": "source-053.raw",
+    "private_text_basename": "source-053.txt"
+  },
+  {
+    "source_id": 54,
+    "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server.md",
+    "resolved_url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server.md",
+    "status": 200,
+    "raw_sha256": "356b77e89a73c8ffb91e919d1ee446bd924947d01aa56c65d116fffbf070e174",
+    "text_sha256": "356b77e89a73c8ffb91e919d1ee446bd924947d01aa56c65d116fffbf070e174",
+    "private_raw_basename": "source-054.raw",
+    "private_text_basename": "source-054.txt"
+  },
+  {
+    "source_id": 55,
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md",
+    "resolved_url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md",
+    "status": 200,
+    "raw_sha256": "128f18978b8a3f16bbde6e62bbaf2071e14441409d8dcf9944d434bba1cd4920",
+    "text_sha256": "128f18978b8a3f16bbde6e62bbaf2071e14441409d8dcf9944d434bba1cd4920",
+    "private_raw_basename": "source-055.raw",
+    "private_text_basename": "source-055.txt"
+  },
+  {
+    "source_id": 56,
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/index.md",
+    "resolved_url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/index.md",
+    "status": 200,
+    "raw_sha256": "aaa76e15c4955b3836db7739d6d3176439194a44fe2c36bbacbcb78c3ce2033e",
+    "text_sha256": "aaa76e15c4955b3836db7739d6d3176439194a44fe2c36bbacbcb78c3ce2033e",
+    "private_raw_basename": "source-056.raw",
+    "private_text_basename": "source-056.txt"
+  },
+  {
+    "source_id": 57,
+    "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices.md",
+    "resolved_url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices.md",
+    "status": 200,
+    "raw_sha256": "65dfe1b8774e47cb461fa706998a08aa8ae17b1baed5035f9e3be0489bc9c6e7",
+    "text_sha256": "65dfe1b8774e47cb461fa706998a08aa8ae17b1baed5035f9e3be0489bc9c6e7",
+    "private_raw_basename": "source-057.raw",
+    "private_text_basename": "source-057.txt"
+  },
+  {
+    "source_id": 58,
+    "url": "https://docs.vultr.com/public/doc-assets/pdfs/collection_item/products-serverless-inference-management.pdf",
+    "resolved_url": "https://docs.vultr.com/public/doc-assets/pdfs/collection_item/products-serverless-inference-management.pdf",
+    "status": 200,
+    "raw_sha256": "d788f22af23e6434f1f76a6b10afdd35c011c4ba434dee7b0eacad32deb6bea6",
+    "text_sha256": "002292ae0984b446a5200cc253046a6ea40aa4bde85be8553593dd4483a0f8a4",
+    "private_raw_basename": "source-058.pdf",
+    "private_text_basename": "source-058.txt"
+  },
+  {
+    "source_id": 59,
+    "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+    "resolved_url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+    "status": 200,
+    "raw_sha256": "9a7d031112c9bdb9d6aca11d048d88d70a8b88fd3eaad9644ecb1eb16fa0eb51",
+    "text_sha256": "c13fc7d4722a6a12a457231b62ec4467511683dce1663465aabdc41152ee70f1",
+    "private_raw_basename": "source-059.raw",
+    "private_text_basename": "source-059.txt"
+  },
+  {
+    "source_id": 60,
+    "url": "https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses",
+    "resolved_url": "https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses",
+    "status": 200,
+    "raw_sha256": "2e08a813bab3de74ae9bf2e1ee5dc23d95df72a7d0de223bd3c58ed2350d108b",
+    "text_sha256": "a08ba25b00d4e60cbd5ad857bd7c2346fb2f4e0e6dcad488f8de768ce0189cb7",
+    "private_raw_basename": "source-060.raw",
+    "private_text_basename": "source-060.txt"
+  },
+  {
+    "source_id": 61,
+    "url": "https://anthropic-partners.skilljar.com/page/certification-eligibility",
+    "resolved_url": "https://anthropic-partners.skilljar.com/page/certification-eligibility",
+    "status": 200,
+    "raw_sha256": "8fc73a5a1ddc441a03081d3146af0c90838dd228788ec433fced7e0ffe00f7f1",
+    "text_sha256": "7968ab08c394b1eda81bc2d29f1f39c67b142dd9de76cd2f5fff2caf8948ee21",
+    "private_raw_basename": "source-061.raw",
+    "private_text_basename": "source-061.txt"
+  },
+  {
+    "source_id": 62,
+    "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+    "resolved_url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+    "status": 200,
+    "raw_sha256": "a2d429b9a509f96ef7cee69169b88c61edb42e12ed617088dcc187195d9945df",
+    "text_sha256": "a2d429b9a509f96ef7cee69169b88c61edb42e12ed617088dcc187195d9945df",
+    "private_raw_basename": "source-062.raw",
+    "private_text_basename": "source-062.txt"
+  },
+  {
+    "source_id": 63,
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md",
+    "resolved_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+    "status": 200,
+    "raw_sha256": "1c2c0cbf1b974fd6caf07df6e563fe57da5ef97d77bc66b3118d5e697081f4cb",
+    "text_sha256": "1c2c0cbf1b974fd6caf07df6e563fe57da5ef97d77bc66b3118d5e697081f4cb",
+    "private_raw_basename": "source-063.raw",
+    "private_text_basename": "source-063.txt"
+  },
+  {
+    "source_id": 64,
+    "url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+    "resolved_url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+    "status": 200,
+    "raw_sha256": "6bf994e5897cbf228f19e17b177036fe23cdbd02b790944f72a090f07e80258d",
+    "text_sha256": "6bf994e5897cbf228f19e17b177036fe23cdbd02b790944f72a090f07e80258d",
+    "private_raw_basename": "source-064.raw",
+    "private_text_basename": "source-064.txt"
+  },
+  {
+    "source_id": 65,
+    "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+    "resolved_url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+    "status": 200,
+    "raw_sha256": "3bb9e043eee8ceabc27331e3f45b0f23ed556fe1f9ec87671e5955660d2824bd",
+    "text_sha256": "3bb9e043eee8ceabc27331e3f45b0f23ed556fe1f9ec87671e5955660d2824bd",
+    "private_raw_basename": "source-065.raw",
+    "private_text_basename": "source-065.txt"
+  },
+  {
+    "source_id": 66,
+    "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/README.md",
+    "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/README.md",
+    "status": 200,
+    "raw_sha256": "e1390dee6a837cf6f40128e27731d258d08d63e72c2d28d39d77e5f348f3ad42",
+    "text_sha256": "e1390dee6a837cf6f40128e27731d258d08d63e72c2d28d39d77e5f348f3ad42",
+    "private_raw_basename": "source-066.raw",
+    "private_text_basename": "source-066.txt"
+  },
+  {
+    "source_id": 67,
+    "url": "https://raw.githubusercontent.com/ed-donner/agents/main/README.md",
+    "resolved_url": "https://raw.githubusercontent.com/ed-donner/agents/main/README.md",
+    "status": 200,
+    "raw_sha256": "ced1d5f23638368093f0ca36585120b039e4a9e2652a5b398b0591d324e308cc",
+    "text_sha256": "ced1d5f23638368093f0ca36585120b039e4a9e2652a5b398b0591d324e308cc",
+    "private_raw_basename": "source-067.raw",
+    "private_text_basename": "source-067.txt"
+  },
+  {
+    "source_id": 68,
+    "url": "https://api.github.com/repos/ed-donner/llm_engineering/git/trees/main?recursive=1",
+    "resolved_url": "https://api.github.com/repos/ed-donner/llm_engineering/git/trees/main?recursive=1",
+    "status": 200,
+    "raw_sha256": "d7d8d0ac9578a07275ff2d15b57eeb5180365fb50b99d4a3a3d19d78c1d5afcd",
+    "text_sha256": "e6a6cb966973a6acf80c7bcc29228c84b3a0077b86ffe898731ff3969c2b3026",
+    "private_raw_basename": "source-068.raw",
+    "private_text_basename": "source-068.txt"
+  },
+  {
+    "source_id": 69,
+    "url": "https://api.github.com/repos/ed-donner/agents/git/trees/main?recursive=1",
+    "resolved_url": "https://api.github.com/repos/ed-donner/agents/git/trees/main?recursive=1",
+    "status": 200,
+    "raw_sha256": "ff92ca5f4a9e6eb46d2af7ad70da4817da31eba33a69afa23b0d4b26cb1bf0e5",
+    "text_sha256": "77e91d6ccb06c0363f4f100734bbfcb42ad3dc5a0eca1b3896cc292e61571c23",
+    "private_raw_basename": "source-069.raw",
+    "private_text_basename": "source-069.txt"
+  },
+  {
+    "source_id": 70,
+    "url": "https://raw.githubusercontent.com/decolua/9router/master/README.md",
+    "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/README.md",
+    "status": 200,
+    "raw_sha256": "054c43a1a757f99e67024f720b0e3fe5cf0b28f46571cb58bd13c3ba650439b5",
+    "text_sha256": "054c43a1a757f99e67024f720b0e3fe5cf0b28f46571cb58bd13c3ba650439b5",
+    "private_raw_basename": "source-070.raw",
+    "private_text_basename": "source-070.txt"
+  },
+  {
+    "source_id": 71,
+    "url": "https://docs.vultr.com/how-to-use-vultr-serverless-inference-in-python",
+    "resolved_url": "https://docs.vultr.com/how-to-use-vultr-serverless-inference-in-python",
+    "status": 200,
+    "raw_sha256": "89f44e1b5cccbb9f03a53dcd42acd7c413bed63555c210174b1a9f5a4720f10e",
+    "text_sha256": "765ac3c8fd4d3f298a182b764c8f84dba7d5372c22221f0a261e2dddc5bf8eae",
+    "private_raw_basename": "source-071.raw",
+    "private_text_basename": "source-071.txt"
+  },
+  {
+    "source_id": 72,
+    "url": "https://platform.claude.com/docs/en/api/openai-sdk",
+    "resolved_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk",
+    "status": 200,
+    "raw_sha256": "dffb707f287ee2beae935d0f9eb7a501f09e4393c45de2861f0ae51999fe63e6",
+    "text_sha256": "ba8bc810637a084bebb123b124d7ee6b60b9943346d07daee08136adfb126511",
+    "private_raw_basename": "source-072.raw",
+    "private_text_basename": "source-072.txt"
+  },
+  {
+    "source_id": 73,
+    "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/setup/SETUP-new.md",
+    "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/setup/SETUP-new.md",
+    "status": 200,
+    "raw_sha256": "0f7e4ef38612895b117b5dad429b338b1fcb0db0e290cbb2cf8c47f9325c1475",
+    "text_sha256": "0f7e4ef38612895b117b5dad429b338b1fcb0db0e290cbb2cf8c47f9325c1475",
+    "private_raw_basename": "source-073.raw",
+    "private_text_basename": "source-073.txt"
+  },
+  {
+    "source_id": 74,
+    "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week1/week1%20EXERCISE.ipynb",
+    "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week1/week1%20EXERCISE.ipynb",
+    "status": 200,
+    "raw_sha256": "99db4d75bfc2be835baa9d513e2889e30bbde9789684f0056273f24a5d765593",
+    "text_sha256": "af518978b048cb97ca0dbe22ef16a241061c226da83cb857c6abe407d9e247e8",
+    "private_raw_basename": "source-074.raw",
+    "private_text_basename": "source-074.txt"
+  },
+  {
+    "source_id": 75,
+    "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week5/day1.ipynb",
+    "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week5/day1.ipynb",
+    "status": 200,
+    "raw_sha256": "1407563853098e12056563e9f40d60fe33ae0de47ebabfbed60a764790a9daab",
+    "text_sha256": "92d017e295959d467ffbe3818898118d4750248a20af99cbf688e63d7fee6f7a",
+    "private_raw_basename": "source-075.raw",
+    "private_text_basename": "source-075.txt"
+  },
+  {
+    "source_id": 76,
+    "url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week8/day1.ipynb",
+    "resolved_url": "https://raw.githubusercontent.com/ed-donner/llm_engineering/main/week8/day1.ipynb",
+    "status": 200,
+    "raw_sha256": "1c5d0b7062b73865067e60c11ccc19f14d6e0c7ab8f995e1157108f5f3e327a2",
+    "text_sha256": "03ec44d9d903aaefdc3ffbe749c09b51eee124a9c6ad4796a132191dffbc38c3",
+    "private_raw_basename": "source-076.raw",
+    "private_text_basename": "source-076.txt"
+  },
+  {
+    "source_id": 77,
+    "url": "https://raw.githubusercontent.com/ed-donner/agents/main/1_foundations/1_lab1.ipynb",
+    "resolved_url": "https://raw.githubusercontent.com/ed-donner/agents/main/1_foundations/1_lab1.ipynb",
+    "status": 200,
+    "raw_sha256": "63ef475323aab7325ca309713849c4d0c44ab88f93272bb7e846ef60d26505d9",
+    "text_sha256": "a67a640c51647b30bf59fb74db72ce6ab5e816bc949e891a7b638458788d02cf",
+    "private_raw_basename": "source-077.raw",
+    "private_text_basename": "source-077.txt"
+  },
+  {
+    "source_id": 78,
+    "url": "https://raw.githubusercontent.com/ed-donner/agents/main/6_mcp/1_lab1.ipynb",
+    "resolved_url": "https://raw.githubusercontent.com/ed-donner/agents/main/6_mcp/1_lab1.ipynb",
+    "status": 200,
+    "raw_sha256": "e008bc226d320a6ac35c02db6a23c8737ea24dffba7be30487cf5885e562b0ac",
+    "text_sha256": "c05d9983cbde4d8633d5a24f21b5403a97e3489ceaa2567a9d148ba6ac72bdfa",
+    "private_raw_basename": "source-078.raw",
+    "private_text_basename": "source-078.txt"
+  },
+  {
+    "source_id": 79,
+    "url": "https://raw.githubusercontent.com/decolua/9router/master/src/app/api/v1/messages/route.js",
+    "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/src/app/api/v1/messages/route.js",
+    "status": 200,
+    "raw_sha256": "e2c345c56bf9869222d2ba8fd41e2de72cb405e24966869568ec498a79e16d74",
+    "text_sha256": "e2c345c56bf9869222d2ba8fd41e2de72cb405e24966869568ec498a79e16d74",
+    "private_raw_basename": "source-079.raw",
+    "private_text_basename": "source-079.txt"
+  },
+  {
+    "source_id": 80,
+    "url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/openai-to-claude.js",
+    "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/openai-to-claude.js",
+    "status": 200,
+    "raw_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+    "text_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+    "private_raw_basename": "source-080.raw",
+    "private_text_basename": "source-080.txt"
+  },
+  {
+    "source_id": 81,
+    "url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/claude-to-openai.js",
+    "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/open-sse/translator/request/claude-to-openai.js",
+    "status": 200,
+    "raw_sha256": "9dd92b01cad925b1b77f2887335f40f48e768113d314c8617d5c0b82627fb9ae",
+    "text_sha256": "9dd92b01cad925b1b77f2887335f40f48e768113d314c8617d5c0b82627fb9ae",
+    "private_raw_basename": "source-081.raw",
+    "private_text_basename": "source-081.txt"
+  },
+  {
+    "source_id": 82,
+    "url": "https://raw.githubusercontent.com/decolua/9router/master/tests/unit/claude-foreign-server-tool-use.test.js",
+    "resolved_url": "https://raw.githubusercontent.com/decolua/9router/master/tests/unit/claude-foreign-server-tool-use.test.js",
+    "status": 200,
+    "raw_sha256": "e1097a3d95e712de4129e4670dc776a1d5c57b19391959440944762dd443c209",
+    "text_sha256": "e1097a3d95e712de4129e4670dc776a1d5c57b19391959440944762dd443c209",
+    "private_raw_basename": "source-082.raw",
+    "private_text_basename": "source-082.txt"
+  },
+  {
+    "source_id": 83,
+    "url": "https://api.vultrinference.com/docs/openapi.json",
+    "resolved_url": "https://api.vultrinference.com/docs/openapi.json",
+    "status": 200,
+    "raw_sha256": "4de98ef34ed43f90e7161b98dbeb638c174b67cb95dd88b23e60e63d6ab1a670",
+    "text_sha256": "cf06aecab596d95c6e441af5b4d58b14eabb4ad98a5924c92d3cd1efac6fc388",
+    "private_raw_basename": "source-083.raw",
+    "private_text_basename": "source-083.txt"
+  },
+  {
+    "source_id": 84,
+    "url": "https://api.vultrinference.com/docs/get-started/sdks.md",
+    "resolved_url": "https://api.vultrinference.com/docs/get-started/sdks.md",
+    "status": 200,
+    "raw_sha256": "eaf6a83126663b0c9c23115871571ae91c776f980c5612f7ce8929f4acc9677d",
+    "text_sha256": "eaf6a83126663b0c9c23115871571ae91c776f980c5612f7ce8929f4acc9677d",
+    "private_raw_basename": "source-084.raw",
+    "private_text_basename": "source-084.txt"
+  },
+  {
+    "source_id": 85,
+    "url": "https://api.vultrinference.com/docs/concepts/limits.md",
+    "resolved_url": "https://api.vultrinference.com/docs/concepts/limits.md",
+    "status": 200,
+    "raw_sha256": "507982e1527a7af3f74ae8633b266584ad17cd8c0962c0444286396b02f19dc0",
+    "text_sha256": "507982e1527a7af3f74ae8633b266584ad17cd8c0962c0444286396b02f19dc0",
+    "private_raw_basename": "source-085.raw",
+    "private_text_basename": "source-085.txt"
+  },
+  {
+    "source_id": 86,
+    "url": "https://api.vultrinference.com/docs/reference/create-message.md",
+    "resolved_url": "https://api.vultrinference.com/docs/reference/create-message.md",
+    "status": 200,
+    "raw_sha256": "58542bb58ec00ae1ddf1884fbde9ca4efb1d28c2b65b46b80514c459a5d6dde5",
+    "text_sha256": "58542bb58ec00ae1ddf1884fbde9ca4efb1d28c2b65b46b80514c459a5d6dde5",
+    "private_raw_basename": "source-086.raw",
+    "private_text_basename": "source-086.txt"
+  },
+  {
+    "source_id": 87,
+    "url": "https://api.vultrinference.com/docs/concepts/reasoning.md",
+    "resolved_url": "https://api.vultrinference.com/docs/concepts/reasoning.md",
+    "status": 200,
+    "raw_sha256": "b6cc84b93ae9bb0142d221fe2461e52ac9601dc30b595eaa502f0bbe92724c87",
+    "text_sha256": "b6cc84b93ae9bb0142d221fe2461e52ac9601dc30b595eaa502f0bbe92724c87",
+    "private_raw_basename": "source-087.raw",
+    "private_text_basename": "source-087.txt"
+  },
+  {
+    "source_id": 88,
+    "url": "https://api.vultrinference.com/docs/workflows/claude-code.md",
+    "resolved_url": "https://api.vultrinference.com/docs/workflows/claude-code.md",
+    "status": 200,
+    "raw_sha256": "a6b6e9aea563241571b5102c694b557df35d9ac63350e8820614e86c96a4d0a8",
+    "text_sha256": "a6b6e9aea563241571b5102c694b557df35d9ac63350e8820614e86c96a4d0a8",
+    "private_raw_basename": "source-088.raw",
+    "private_text_basename": "source-088.txt"
+  },
+  {
+    "source_id": 89,
+    "url": "https://raw.githubusercontent.com/decolua/9router/971ae6389bbb9a0e19e6f099f5353cc8d30f86a6/open-sse/translator/request/openai-to-claude.js",
+    "resolved_url": "https://raw.githubusercontent.com/decolua/9router/971ae6389bbb9a0e19e6f099f5353cc8d30f86a6/open-sse/translator/request/openai-to-claude.js",
+    "status": 200,
+    "raw_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+    "text_sha256": "8acbcc9fb30be5dd5fb39ebe478de288c7ef403ca3baed445236817b78fa14d1",
+    "private_raw_basename": "source-089.raw",
+    "private_text_basename": "source-089.txt"
+  }
+]

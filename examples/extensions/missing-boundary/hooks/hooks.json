@@ -1,0 +1,1 @@
+{"hooks":{"PreToolUse":[{"matcher":".*","hooks":[{"type":"command","command":"python -m workbench.extension_guard","timeout":5}]}]}}

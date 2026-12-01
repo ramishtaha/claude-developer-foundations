@@ -1,0 +1,214 @@
+{
+  "id": "20",
+  "title": "Make configuration reproducible",
+  "module": "M7 — Claude Code as an engineering tool",
+  "estimated_minutes": 65,
+  "objectives": [
+    "D2.3: Audit effective settings, prompt versions, dependencies and CI drift.",
+    "D3.1: Explain native configuration scopes without confusing instructions with permission enforcement."
+  ],
+  "prerequisites": [
+    "19"
+  ],
+  "theory_markdown": "# Start here — one inspectable decision\nOutcome: A release is a resolved configuration plus an evidence record, not just a checked-in file.\nPrerequisite: lesson 19; refresh by naming its last verified invariant, not rereading the whole module. Mode: deterministic Python contract exercise using fictional Meridian support-desk data. No model request, key, spend or real customer data. Native product instructions below are documentation-only walkthroughs unless you separately record an actual run.\n\nFirst five-minute win, working directory repository root `/root/claude-developer-foundations`: run `python -m workbench lab 20 --variant baseline`. Inspect the reported input, decision and checks. Expected structure is a structured lab report, not prescribed generated prose. Before running, predict this invariant: Removing the managed scalar model value makes the CLI scalar value win, while prompt_revision retains project provenance.\n\nCore 15–25 minutes: read one chunk, inspect one report, predict the changed condition, then run `python -m workbench lab 20 --variant perturbed` from the same root. Compare the decision-bearing fields; explain the difference before opening solutions. Relevant authored file: `lessons/20/lesson.json`; Python implementation and fixtures are under `workbench/`. Do not edit another lesson to make a check pass. Run `python -m unittest discover -s workbench/tests -v` from the repository root for implementation checks. If an import fails, confirm the current directory and completed checkout; an unavailable runner is a blocker, not evidence of passing.\n\nStop here any time: save “lesson 20, last inspected variant, decision and next assertion” in your own notes. Resume by inspecting that one assertion; no streak, catch-up debt or mandatory restart. Optional depth follows the three chunks and can wait.\n\n## Chunk 1 — Reproducibility starts with the effective configuration\nMeridian has a familiar disagreement: a developer's triage tests pass, while a clean CI checkout fails. Both people point at the same `.claude/settings.json`, but that is only one input. A reproducible configuration is the value actually used after relevant sources, flags and environment variables are considered. Distinguish the configuration file from the resolution process and from the observed runtime behavior. A checked-in default is evidence of intent, not proof of effective state.[source-44]\n\nThe retrieved settings guide lists managed settings, command-line arguments, project-local settings, shared project settings and user settings in descending precedence, with documented exceptions.[source-44] Shared project settings live in `.claude/settings.json`; project-local overrides live in `.claude/settings.local.json`; user preferences live under `~/.claude/`. Managed policy is supplied by the organization. For an ordinary scalar setting in this stack, the highest applicable source determines the value. Record both the value and its provenance. “Model equals candidate-B from project-local settings” is more useful than “the model looks right.”\n\nDo not turn that scalar example into a universal merge algorithm. The settings guide describes arrays, ordered values and security-sensitive exceptions separately. Permission rules also combine according to their own rule semantics; a local allow does not simply erase a broader ask or deny.[source-44][source-46] Managed model defaults must not be confused with the managed restrictions that determine which models may be selected. A lower source cannot be assumed able to override a restriction just because the ordinary scalar stack looks simple. A configuration audit should say which exact key is being resolved.\n\nEnvironment variables are not a sixth universal tier. The settings documentation explicitly treats precedence as key-specific when shell variables and settings overlap.[source-44] A developer can therefore change behavior with an exported variable even though the reviewed JSON file is unchanged. Inspect only relevant names and sanitized values; dumping the entire environment risks exposing credentials. In a diagnosis, report that an override exists without printing a secret. The desired artifact is a minimal effective-configuration record, not a giant unredacted shell transcript.\n\nDecision: reproduce the failure under a controlled environment before changing the prompt. Counterexample: changing an ordinary scalar project-local preference may be appropriate for a personal experiment, but it is not a team fix until the shared contract and CI environment agree. Checkpoint: why can two sessions with identical checked-in files still differ? Name at least user state, local state, command-line choices, environment and managed policy; then distinguish those possibilities from a nondeterministic model response.\n\n## Chunk 2 — Pin the experiment, not just the dependency\nConfiguration reproducibility includes model selection, prompt revision, fixture corpus, schema and application code. A model alias can move, a prompt can change without a package update, and a policy document can introduce a new answer. Pinning Python dependencies alone leaves all three uncontrolled. Meridian's release record therefore pairs a software revision with a prompt revision and a corpus revision. Exact public model identifiers should be selected from the dated model documentation when live access is used; our fictional candidate labels are not advertised API IDs.[source-36]\n\nA useful experiment record contains requested provider and route, requested and actual model identity when observable, SDK/package version, prompt checksum or revision, schema revision, fixture split, output cap, retry policy and relevant settings sources. Unknown actual model identity remains unknown. Never fill it with the requested ID merely because the request succeeded. Thinking and effort settings can also alter resource use or behavior on supported models, so record them rather than treating the model name as the entire experimental condition.[source-34][source-35]\n\n`CLAUDE.md` belongs in this audit, but not as an enforced scalar setting. It contributes contextual instructions, and instruction files can be additive.[source-45][source-52] Review changes to a root file or path-scoped rule as behavior-affecting changes. A prompt revision that says “always answer” can damage abstention even when parser tests still pass. A dependency update that changes retry defaults can multiply requests even when prompt text is unchanged. Reproducibility is the ability to explain these inputs, not a guarantee that a probabilistic model repeats identical wording.\n\nKeep reference data and evaluation data separate. A golden case used to improve a prompt becomes development evidence; it no longer provides clean evidence of generalization by itself. Preserve held-out cases and rerun them after a settings or model change. Deterministic protocol tests should run without secrets; optional live comparisons require explicit opt-in and independent reporting. A clean unit-test run proves code invariants under its cases, not that a newly selected live model is equally accurate.[source-38]\n\nDecision: version a small experiment manifest alongside behavior-affecting changes, then compare one controlled variable at a time when diagnosing a regression. Counterexample: a broad emergency rollback can be justified when a serious failure is active, even before the exact cause is isolated. That rollback should preserve the failed experiment record for later diagnosis, not erase it. Checkpoint: a prompt revision and model change land together; which one caused a new unsupported answer? The combined comparison cannot isolate the cause. Revert or split the changes and test the relevant held-out slice.\n\n## Chunk 3 — CI should reject missing evidence, not reward a familiar machine\nA CI check should begin from a known working directory and a deliberate environment. The same relative settings path can refer to the wrong project when a job starts elsewhere. Confirm the checkout root, expected files and application entry point. Run deterministic tests before optional inference. The course commands are stable entry points; their outputs remain actual execution evidence rather than text copied into a lesson. A machine that has never run the product can still validate JSON and exercise ordinary policy logic.\n\nHeadless Claude Code is a separate, opt-in integration. The documentation describes `claude -p` and structured output for automation.[source-51] A job must bound permissions, turns and spending, preserve its exit status and distinguish a final result from partial events. Non-interactive operation cannot depend on a human noticing a permission dialog. Use explicit narrow allowances or deny operations that need approval; do not solve automation by disabling every guardrail. If the native command or required account is unavailable, mark the integration skipped with a reason while continuing credential-free checks.\n\nThe current settings documentation also warns that remote environments do not simply inherit every local configuration source.[source-44] A local file excluded from version control is especially poor evidence for a clean checkout. Put shared, safe settings into the reviewed project scope, and keep personal preferences and credentials out. A server-side secret store or environment injection supplies credentials at runtime; the public repository should contain only the variable name and setup explanation. A secret scanner is useful but cannot prove that every sensitive value is absent, so inspect likely outputs and logging paths too.\n\nFor ordinary configuration assertions, define expected values and fail clearly on mismatch. If a required model restriction is unknown, a job should report missing evidence rather than silently select another provider. No automatic paid fallback is permitted in this course. If a test requires a native capability, an OpenAI-compatible route that produces plausible text does not satisfy it. Configuration drift can include a changed route even when the visible model label is unchanged.\n\nDecision: make “what ran and why” part of the test report. Counterexample: a flexible personal sandbox may allow experimentation with an unpinned model alias, provided its results are exploratory and not promoted as a reproducible release comparison. A release gate should demand the stronger record. Checkpoint: CI passes because a user-level file on a long-lived runner supplies an undocumented tool allowance. Is the setup reproducible? No: rebuild on a clean runner and place the necessary safe allowance in the correct reviewed scope, then verify both allowed and denied behavior.\n\nOptional depth: audit one behavior-affecting setting using its current reference entry and compare the documented resolution with an installed version in a disposable checkout. Record any difference as a version-specific observation. The core finish line is a truthful configuration ledger and a reproducible deterministic check, not a claim that all native settings have been tested.\n",
+  "mental_model": "A release is a resolved configuration plus an evidence record, not just a checked-in file.\nSources → key-specific resolution → effective value + provenance → controlled test → scoped claim.\n\n### Guided core lab — checkpoints, 15–25 minutes\n1. Working directory `/root/claude-developer-foundations`; read `workbench/labs.py`, function `lab20`, and `workbench/engineering.py`, function `resolve_settings`. Mark the changed input and write your prediction before executing either variant. Do not change shared implementation just to match an expected answer.\n2. Same repository root; command `python -m workbench lab 20 --variant baseline`; inspect the returned report against `workbench/engineering.py` and `lessons/20/lesson.json`. Compare result.values and result.sources: the model source changes from managed to cli; prompt_revision stays project.\n3. Same repository root; command `python -m workbench lab 20 --variant perturbed`; compare only the decisive input and related result fields with `workbench/labs.py`. State why the outcome changes and which facts remain invariant. A denial or failed authored gate is sometimes the intended correct observation.\n4. Same repository root; run `python -m unittest discover -s workbench/tests -v`; inspect the relevant `workbench/tests/` checks. An import error means check the checkout/root first; a mismatched result means compare fixture input and implementation before blaming a model. Do not relabel a failed check as passed. Save the variant, decisive field and next assertion in your own notes; no streak or restart.\n\nCore finish: explain `Removing the managed scalar model value makes the CLI scalar value win, while prompt_revision retains project provenance.` Optional depth: attempt the changed-requirement exercises before reading their separately revealed solutions; native access is not required.\n",
+  "worked_example": "### Worked example — a scalar model choice drifts before CI\nThe Meridian team uses fictional labels `candidate-a`, `candidate-b` and `candidate-c` to reason about a scalar setting. These labels are not valid model IDs promised by any provider. User settings select A, the shared project selects B, and a developer's local override selects C. With no higher applicable source, C is the scalar result. CI lacks that personal override and therefore selects B. The mismatch exists before any model generates an answer.\n\nThe example below is valid executable Python. It deliberately excludes environment variables, arrays, permission merging and managed exceptions; it is an application-side teaching resolver, not a replacement implementation of Claude Code. Returning provenance makes the mismatch inspectable.\n\n```python\nlevels = [  # low to high for this ordinary scalar illustration\n    (\"user\", {\"model\": \"candidate-a\"}),\n    (\"project\", {\"model\": \"candidate-b\"}),\n    (\"local\", {\"model\": \"candidate-c\"}),\n]\n\ndef scalar_value(sources, key):\n    winner = None\n    for scope, values in sources:\n        if key in values:\n            winner = (values[key], scope)\n    return winner\n\nassert scalar_value(levels, \"model\") == (\"candidate-c\", \"local\")\nassert scalar_value(levels[:2], \"model\") == (\"candidate-b\", \"project\")\n# A failing assumption: identical committed files imply identical effective values.\nassert scalar_value(levels, \"model\") != scalar_value(levels[:2], \"model\")\n```\n\nThe failure is not hallucination or flaky generation. It is experimental drift. Repair the release comparison by choosing and recording one explicit permitted model condition, eliminating unintended personal overrides, and pinning prompt and corpus revisions. Do not commit a real developer's local settings merely to copy their machine. Move only safe team requirements into reviewed shared configuration.\n\nNow perturb the scenario: a managed restriction forbids C. You cannot infer acceptance from this simplified resolver. Consult the exact key's documented semantics and record the product's actual effective restriction when available.[source-44] The nearest alternative—letting each developer choose a personal candidate—wins for exploratory work, but not for a release comparison claiming one controlled configuration. The report should preserve that distinction and label native enforcement unverified until exercised. After resuming, inspect the effective-value provenance first; there is no need to reread every prior conversation.\n",
+  "prediction": {
+    "prompt": "Predict the winning scalar model source after the managed model entry is removed.",
+    "answer": "CLI wins in the perturbed fixture; managed wins in baseline.",
+    "explanation": "This restricted scalar resolver excludes permission merging, arrays, environment precedence and managed key exceptions. It is not a full native settings implementation."
+  },
+  "exercises": [
+    {
+      "prompt": "20 transfer: Specify a sanitized experiment manifest for a prompt regression without inventing a live model result.",
+      "hints": [
+        "List inputs capable of changing behavior.",
+        "Separate requested identity from observed identity.",
+        "Include prompt/corpus/schema revisions and retry/output limits."
+      ],
+      "solution": "Record provider and route; requested model; actual model as unknown until observed; software, prompt, corpus and schema revisions; relevant settings provenance; output cap, timeout, retry policy; held-out split; execution mode and skip reason for live access.",
+      "explanation": "This is sufficient to expose common drift without storing secrets. A missing value remains explicit rather than being guessed from a requested alias."
+    },
+    {
+      "prompt": "20 transfer: A shared allow rule and a local deny concern the same sensitive tool. Explain why the scalar resolver cannot decide this case.",
+      "hints": [
+        "Identify what kind of setting this is.",
+        "Permissions are not one ordinary scalar model key.",
+        "Consult native rule combination and verify the deny path."
+      ],
+      "solution": "Do not apply the teaching scalar function. Resolve the documented permission rules for the installed version, inspect managed restrictions and tool matching, and exercise a synthetic forbidden call. Keep the action unavailable while its effective authorization is unclear.",
+      "explanation": "A simplistic overwrite could accidentally remove a restriction. The exact rule semantics and observed gate are the appropriate evidence."
+    },
+    {
+      "prompt": "20 transfer: CI depends on an undocumented user-level allowance on a long-lived runner. Design a repair with a negative test.",
+      "hints": [
+        "Start from a clean environment.",
+        "Move only safe shared requirements into reviewed scope.",
+        "Test required read allowed and unrelated write denied."
+      ],
+      "solution": "Rebuild on a clean runner, inventory required synthetic operations, add only safe project-level configuration, inject secrets separately if an optional job needs them, and assert the expected read succeeds while a forbidden export remains denied. Preserve the command and actual result in CI.",
+      "explanation": "Copying the entire user configuration would reproduce hidden permissions and personal state. A minimal reviewed contract is safer and easier to audit."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q5",
+      "stem": "Meridian CI and a laptop use the same committed project settings, but the laptop has an untracked local scalar override. Which initial diagnosis is strongest?",
+      "options": [
+        "The effective configurations may differ before inference.",
+        "The model has become less deterministic overnight.",
+        "The project file always overrides the local file.",
+        "The prompt corpus must be corrupted in CI."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Resolve effective values and provenance before diagnosing model behavior.",
+      "distractor_explanations": [
+        "",
+        "Nondeterminism is possible but not the first explanation for a known override. It wins after controlled identical inputs still vary.",
+        "The documented ordinary scalar stack places project-local above shared project. Managed restrictions and key-specific exceptions require separate analysis.",
+        "Corpus drift needs evidence. Investigate it if configuration matches and source revisions differ."
+      ]
+    },
+    {
+      "id": "q6",
+      "stem": "A reviewer proposes one universal last-file-wins algorithm for native settings, permissions and CLAUDE.md. What is the best objection?",
+      "options": [
+        "Instruction files are guaranteed to override permissions.",
+        "The mechanisms have different merge and enforcement semantics.",
+        "Only user settings can affect the runtime configuration.",
+        "Every array must be concatenated with no exceptions."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Scalar precedence, permission combination and additive instruction context are not the same mechanism.",
+      "distractor_explanations": [
+        "Instructions are context, not permission grants. An executable gate wins when a requirement must always hold.",
+        "",
+        "Project, local, managed and command-line sources matter too. User-only scope wins for truly personal preferences.",
+        "Array behavior is key-dependent; an ordered list may replace rather than concatenate. Check the exact reference entry."
+      ]
+    },
+    {
+      "id": "q7",
+      "stem": "A release changes both the prompt and candidate model. Select TWO records needed for a defensible regression investigation.",
+      "options": [
+        "Held-out case identities and failing behavior slices.",
+        "A claim that the new SDK version implies identical prompts.",
+        "Only the final aggregate percentage, without case IDs.",
+        "Requested/actual model evidence and prompt revision."
+      ],
+      "correct": [
+        0,
+        3
+      ],
+      "explanation": "Preserve experiment identity and case-level failures; then split variables to identify cause.",
+      "distractor_explanations": [
+        "",
+        "An SDK version does not pin instructions. It matters as one recorded dependency, not as a substitute for prompt identity.",
+        "An aggregate hides changed cases. It is useful as a summary after case-level evidence exists.",
+        ""
+      ]
+    },
+    {
+      "id": "q8",
+      "stem": "A headless integration lacks native credentials, but offline tests pass. How should the CI report read?",
+      "options": [
+        "Replace the missing native result with a plausible JSON object.",
+        "Use a different paid provider without changing the report.",
+        "Native operation verified by the offline parser tests.",
+        "Offline checks passed; native integration skipped with its reason."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A skip honestly describes missing evidence while preserving useful offline verification.",
+      "distractor_explanations": [
+        "Synthetic fixtures are valid only when labeled as such; they cannot replace absent observed output.",
+        "Silent provider fallback changes semantics, cost and experiment identity. An explicitly authorized separate experiment could use another route.",
+        "Offline checks cannot establish authenticated native behavior. Native verification wins after an actual scoped run.",
+        ""
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "tool-allowlist",
+    "steps": [
+      "Main specialized Python lab, 15–25 minutes. Working directory: your repository root, the folder containing LABS.md (authored checkout: /root/claude-developer-foundations). Read `workbench/labs.py:lab20` and `workbench/engineering.py:resolve_settings`. Predict before running: Which model source wins after the managed model entry is removed, and does the separately pinned prompt_revision change?",
+      "From that repository root run `python -m workbench lab 20 --variant baseline`. Inspect inputs.layers, result.values and result.sources: the model comes from managed, and prompt_revision comes from project. Read the actual JSON report; do not invent provider output.",
+      "Before the second run, record the changed input and predict the result: The managed layer changes from a model entry to an empty object; user, project, local and CLI scalar entries remain present.",
+      "From the same repository root run `python -m workbench lab 20 --variant perturbed`. Compare result.sources.model: managed becomes cli. Verify result.sources.prompt_revision remains project and its value remains p2. This scalar exercise does not implement native permission or array merging. Explain the invariant without merely copying decision text.",
+      "Verify the safety report has zero paid calls and zero external effects. An intentional authored denial can be a successful experiment. A command/import/runtime error is not a passing check; confirm the repository root and inspect the named implementation. Save the decisive field and one next action to resume without restarting the course.",
+      "Optional supplemental browser simulation only: use the separate tool-allowlist fixture, predict its changed input, then compare its baseline and perturbed fixed transcripts. It does not execute the specialized Python commands and cannot substitute for their results."
+    ],
+    "expected_observation": "Main Python lab: baseline model provenance is managed; removing that entry makes cli win. The project prompt revision stays p2 in both variants. Supplemental browser fixture only: Baseline proposed tool is allowed by exact lookup; perturbed proposed tool is denied. No tool command executes.",
+    "transfer_note": "The main task is the lesson-specific Python workbench lab 20; its commands execute local authored algorithms, not a model request. The separate browser tool-allowlist fixture is supplemental and tests only its narrow fixed simulation. Neither establishes live provider behavior, universal safety or native product-surface operation; preserve the stated local protocol and capability limitations."
+  },
+  "retrieval_prompts": [
+    "Why is environment precedence key-specific rather than a universal tier?",
+    "What belongs in a reproducible model/prompt experiment record?",
+    "Which evidence distinguishes a native skip from a native pass?"
+  ],
+  "completion_checklist": [
+    "I predicted and inspected the lesson 20 baseline and perturbed invariant: Removing the managed scalar model value makes the CLI scalar value win, while prompt_revision retains project provenance.",
+    "I attempted three changed-requirement exercises and can explain the nearest plausible alternative.",
+    "I can name what is deterministic, what is documentation-only and what remains unverified.",
+    "I saved one resume action; optional depth and live access are not core completion requirements."
+  ],
+  "sources": [
+    {
+      "id": "source-4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "source-34",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+      "title": "Thinking"
+    },
+    {
+      "id": "source-35",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+      "title": "Effort"
+    },
+    {
+      "id": "source-36",
+      "url": "https://platform.claude.com/docs/en/models/overview.md",
+      "title": "Models overview"
+    },
+    {
+      "id": "source-38",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "title": "Define success criteria and build evaluations"
+    },
+    {
+      "id": "source-44",
+      "url": "https://code.claude.com/docs/en/settings.md",
+      "title": "Settings files and precedence"
+    },
+    {
+      "id": "source-45",
+      "url": "https://code.claude.com/docs/en/memory.md",
+      "title": "How Claude remembers your project"
+    },
+    {
+      "id": "source-46",
+      "url": "https://code.claude.com/docs/en/permissions.md",
+      "title": "Configure permissions"
+    },
+    {
+      "id": "source-51",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "title": "Run Claude Code programmatically"
+    },
+    {
+      "id": "source-52",
+      "url": "https://code.claude.com/docs/en/features-overview.md",
+      "title": "Extend Claude Code"
+    }
+  ],
+  "next": "21"
+}

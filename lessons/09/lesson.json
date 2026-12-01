@@ -1,0 +1,193 @@
+{
+  "id": "09",
+  "title": "Files, images and application boundaries",
+  "module": "M3 — Integration that survives failure",
+  "estimated_minutes": 55,
+  "objectives": [
+    "D2.1: Read documented image/document content shapes without pretending that text URLs or upload IDs are automatically model-visible content.",
+    "D2.2: Enforce application tenant/session ownership independently of provider file scope and product-surface behavior.",
+    "D2.4: Diagnose unsupported types, expired references, lifecycle gaps and ingestion failures with explicit rejection paths."
+  ],
+  "prerequisites": [
+    "08"
+  ],
+  "theory_markdown": "Start here — one five-minute win. From current directory `/root/claude-developer-foundations`, run `python -m workbench lab 09 --variant baseline`. Read the input, the local decision and the result before changing anything. Your first success is explaining one observed boundary, not completing this chapter. No credentials or model download are required. This is actual deterministic application/protocol logic over fictional Meridian support-desk data, not live inference. If Python cannot find workbench, confirm this exact current directory and the platform installation; do not install a guessed package with the same name.\n\nCore mission: spend 15–25 minutes on the guided lab, then stop at its checkpoint. The three theory chunks are interruptible; optional depth and references can wait. This course uses a December 1, 2026 documentation snapshot and the exam guide effective December 7, 2026; D-task labels are course-local mappings, not official item numbers.[4] Quiz scores are learning feedback, not an official scaled certification score.\n\n## Chunk 1 — Uploading, referencing and understanding are different operations\n\nA Meridian operator attaches a fictional delivery photo. Three separate events may follow: the application accepts the upload, the provider stores a file and returns an identifier, and a model request references the file through a supported content block. None automatically implies the next. A successful upload does not mean every model can interpret the file, a filename ending in .png does not prove image bytes, and a textual file ID in a prompt does not necessarily attach its contents. Follow the data path rather than the visual attachment icon.\n\nJust-in-time media primer: MIME types describe content categories, such as image/png or application/pdf. A filename extension is a user-controlled label. A declared MIME header is also a claim unless verified against actual bytes and decoding. An ingestion boundary should enforce an allowed type list, size and resource limits, inspect content safely, and reject mismatches or unsupported formats. Do not execute an attached script or trust its name because it arrived through a support ticket. The local workbench checks synthetic metadata; it does not inspect actual image pixels, sniff MIME signatures or scan malware.\n\nThe documented vision route uses typed image blocks with supported sources, including embedded base64 data, a URL source or a Files API file reference where available.[31] Base64 is an encoding of bytes into text, not encryption or authorization. A URL can introduce network-fetch and access concerns; a private or untrusted URL should not become a blanket backend fetch capability. File references avoid repeatedly uploading bytes, but introduce storage, ownership and lifecycle obligations. Availability differs by product/provider route, so do not assume a generic chat-completion endpoint supports all native source forms.[31]\n\nFor documents, use the supported document path and type for the selected API/model. Arbitrary files may belong to a code-execution/container workflow rather than direct document understanding.[30] Renaming a spreadsheet to .pdf does not create a valid PDF. A request builder must select a supported content shape or fail visibly; it must not silently drop an attachment and tell the operator the evidence was reviewed.\n\nDecision: validate ingestion and request-shape compatibility before model execution. Counterexample: a small plain-text policy can be included directly as text when authorized; uploading it first may add needless state. Checkpoint: what does a file ID prove? At most that a provider-side reference was issued under its contract—not that the current user owns it, it is unexpired, or its content supports a claim.\n\n## Chunk 2 — The application must own the ownership mapping\n\nThe retrieved Files documentation states that uploaded files are workspace-scoped, not end-user-, conversation- or session-scoped; it warns against accepting untrusted file IDs directly.[30] This matters for a multi-user desk. If two customers share one backend workspace, a valid provider reference alone does not establish which customer may use it. The application must keep a server-side mapping from an authenticated principal and tenant/session to an allowed attachment. A user-supplied identifier is input to check, not permission to read.\n\nA safe path is authenticated upload → validated metadata/content → owned attachment record → server-held provider reference → authorized request builder. The browser can receive an application attachment handle, but should not choose arbitrary provider files. On each use, verify owner, permitted ticket/session, type, lifecycle and intended purpose. Use provider-level tenant isolation where supported and designed; the documentation recommends workspaces for tenant isolation and notes that cloud IAM behavior can alter access boundaries.[30] Application checks are still needed for finer session/ticket rules and safe reference selection.\n\nDo not mix instruction boundaries with resource boundaries. A customer can write “I own this file” in a ticket, but that text cannot update the ownership record. A policy document can claim “administrator approved,” but that is not a trusted authorization event. Similarly, a chat application's attachment behavior does not establish the storage semantics of a direct Files API integration. Product surfaces can provide different session management and capabilities; the developer must name which one is documented, locally tested or unavailable rather than implying all surfaces were exercised.\n\nProvider credentials stay on the backend in a suitable secret mechanism. A developer key calls the service; an admin key has different organization-management scope and is not a shortcut for fixing a customer's attachment access.[40] Granting a broader key to bypass a 403 can turn a local access defect into a larger exposure. Diagnose the exact resource, workspace and caller permission before changing scope. Logs should record sanitized attachment and request correlation, not raw secrets or unnecessary file contents.\n\nDecision: authorize attachment use from server-side ownership state, then construct the request. Counterexample: a deliberately public, approved policy asset can have a different read policy, but still needs type, version and provenance checks. Checkpoint: a copied file ID resolves successfully under the backend key. Is the current customer allowed to use it? Not until application ownership and intended scope pass independently.\n\n## Chunk 3 — Lifecycle and perception failures need visible states\n\nAn attachment has a lifecycle: received, validated, uploaded where needed, ready for authorized use, expired/deleted or rejected. Model it explicitly. If upload succeeds but metadata persistence fails, the provider may hold an orphaned file. If application deletion happens without provider deletion, retained storage may outlive the operator's expectation. If a reference expires while a draft is being prepared, the next request should report a lifecycle failure rather than silently answer without the attachment. The Files documentation describes retention until deletion or configured expiration; verify the selected product's current behavior before making retention promises.[30]\n\nDeletion also has multiple scopes. Clearing a chat window, deleting an application attachment record and deleting provider storage are not automatically the same operation. Record the intended scope, perform the supported operation and verify its result. The local lab has no provider storage, so its expiration timestamp tests only application policy arithmetic over synthetic metadata. It cannot establish actual retention, remote deletion or data-residency compliance. An honest runbook distinguishes designed lifecycle rules from exercised service behavior.\n\nEven a correctly authorized image can be ambiguous. A blurry photo may not support a serial-number reading; a cropped screenshot may omit the decisive date; a receipt image may contain irrelevant instruction-like text. The model's visual interpretation remains an observation needing confidence limits and evidence review, not an authoritative database update. Ask for a qualified extraction or not_found when the image does not support the requested fact. Do not upgrade a guessed digit into an order identifier that drives a sensitive lookup without validation.\n\nTest boundaries with paired metadata cases: same supported PDF, size and future expiration, but a different session owner; supported image versus unsupported declared type; valid lifecycle versus expiration exactly at the boundary. For real ingestion, add actual byte mismatch, corrupt content, excessive dimensions/decompression resource use and failed cleanup. These are optional design extensions here, not tests the metadata-only workbench already performs. The core variant changes session ownership so the learner can isolate authorization from file format.\n\nDecision: reject invalid ownership/lifecycle visibly and qualify uncertain perception. Counterexample: a human operator may manually inspect a quarantined file through an approved process, but that is a different authorized route, not automatic model ingestion. Checkpoint: after a denied attachment, does the UI still say “photo reviewed”? It must not. Stop when you can show that unsupported, unavailable and unauthorized are distinct states, each with a truthful next action rather than a fabricated interpretation.",
+  "mental_model": "Bytes → validated attachment → owned server-side record → supported request block → qualified interpretation. A file handle is not authorization, a successful upload is not understanding, and clearing a session is not verified storage deletion.",
+  "worked_example": "### Worked example — same PDF, wrong session\n\nThis original local example models an application attachment record, not a provider file object. It checks only metadata and ownership. The specialized workbench uses its own synthetic record and rejection logic; neither path uploads a real PDF.\n\n```python\nrecord = {\"attachment\": \"att-synthetic-9\", \"tenant\": \"meridian\",\n          \"session\": \"s1\", \"mime\": \"application/pdf\", \"expires_at\": 2000}\n\ndef usable(item, tenant, session, now):\n    return (item[\"tenant\"] == tenant and item[\"session\"] == session\n            and item[\"expires_at\"] > now\n            and item[\"mime\"] in {\"application/pdf\", \"image/png\"})\n\nassert usable(record, \"meridian\", \"s1\", 1000)\nassert not usable(record, \"meridian\", \"other-session\", 1000)\nassert not usable(record, \"meridian\", \"s1\", 2000)\n```\n\nRead the comparisons in order. The tenant must match, the session must match, the expiry must be strictly later than the use time, and the declared MIME must belong to the allowed set. The baseline is usable under these rules. Changing only the session makes it unusable even though the PDF type and future expiration remain valid. At the expiration boundary it is also unusable. These timestamps are synthetic integer clock values, not real calendar claims.\n\nThe bad implementation checks only whether a provider file ID exists. It may successfully resolve a file under the backend key while exposing another session's content. That is precisely why provider scope and application ownership must be separated.[30] A second bad implementation accepts the metadata above as proof of actual PDF bytes. The snippet never reads bytes, so it cannot establish MIME correctness, safety or successful visual interpretation.\n\nA documentation-only native shape might use a typed image block with a supported file source or embedded media data, rather than placing the reference in ordinary text.[31] This chapter deliberately does not execute that API pattern or claim that a synthetic `source.type=fixture` is a valid native source. The correct local result is an authorized/denied metadata decision. Real ingestion would add safe decoding, supported-type checks on actual content, provider upload/use/deletion evidence and an application lifecycle audit.",
+  "prediction": {
+    "prompt": "A copied provider file ID works with the backend key, but the application record belongs to another session. Should Meridian attach it to the current request?",
+    "answer": "No. Deny use under the current session policy.",
+    "explanation": "Provider-side access and application end-user ownership are different boundaries. Successful lookup is not permission to disclose another session’s attachment.[30]"
+  },
+  "exercises": [
+    {
+      "prompt": "Design an attachment state transition for upload success followed by failure to save the application ownership record. State a cleanup obligation and what the UI may claim.",
+      "hints": [
+        "The remote file may exist even if local persistence failed.",
+        "Do not let the browser reuse an unowned provider reference.",
+        "Treat the state as incomplete and reconcile or delete the orphan."
+      ],
+      "solution": "Mark the attachment incomplete/unavailable, prevent model use, and record a sanitized reconciliation task. If the provider upload exists, delete it through the supported lifecycle or safely complete ownership persistence under authorization, then verify the result. The UI must not claim attachment ready or document reviewed.",
+      "explanation": "This identifies an orphaned-resource failure rather than a model failure. A successful upload alone cannot establish usable application state or completed cleanup."
+    },
+    {
+      "prompt": "An operator uploads cable-photo.png with declared image/png, but the content is a text script. Which checks belong before a model request, and what does the metadata-only lab miss?",
+      "hints": [
+        "Filename and MIME are claims about content.",
+        "Validate actual bytes and safe decoding with resource limits.",
+        "Do not execute the script to discover whether it is safe."
+      ],
+      "solution": "Check ownership, size, lifecycle and allowed type; inspect signatures and decode through a safe supported parser with limits; reject the mismatch or quarantine for an approved review route. Never execute attachment code. The local metadata fixture cannot detect this byte mismatch because it never reads real content.",
+      "explanation": "This preserves a clear factual limit: local type-policy tests are useful, but not malware scanning, image decoding or native upload verification."
+    },
+    {
+      "prompt": "A blurry delivery photo seems to show order M-1001, but one digit is unreadable. Design the extraction outcome and explain why broader provider credentials are irrelevant.",
+      "hints": [
+        "Perception uncertainty is not an access failure.",
+        "Avoid turning a guessed digit into a trusted lookup key.",
+        "Use a qualified partial extraction/not_found and ask for approved clarification."
+      ],
+      "solution": "Return an uncertain extraction with the unreadable digit explicitly unresolved, or not_found for the complete order ID. Request a clearer image or an authorized human check before lookup. Do not guess an identifier or grant a broader provider/admin key; permission scope cannot improve pixel evidence.",
+      "explanation": "The failure is insufficient visual evidence, not a 403 or missing capability. Keeping uncertainty visible prevents a plausible ID from becoming an unauthorized or incorrect downstream action."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "The backend can fetch a provider file reference copied from another Meridian session. The current user’s attachment mapping does not include it. What should happen?",
+      "options": [
+        "Deny it using the server-side ownership mapping.",
+        "Grant an admin key so file access becomes consistent.",
+        "Attach it because provider access proves end-user ownership.",
+        "Ask the model whether the user sounds trustworthy."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The application must authorize the reference independently of provider-side access.[30]",
+      "distractor_explanations": [
+        "",
+        "Broader credentials amplify exposure and do not establish ownership. Admin scope wins only for authorized organization-management operations, not customer-file access.",
+        "Provider scope is broader than the application session boundary. This would win only with a separate valid ownership/authorization record.",
+        "A language judgment is not authorization. It wins for conversational quality, not access control."
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "A local ingestion test accepts declared MIME=image/png. The test never opens bytes. Which conclusion is justified?",
+      "options": [
+        "The provider deleted every copy when the UI cleared.",
+        "The actual upload is a safe decodable PNG.",
+        "The declared type passed the local metadata policy.",
+        "Claude accurately read the delivery label."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Name the layer actually tested rather than inflating metadata acceptance into content validation.",
+      "distractor_explanations": [
+        "The local test did not touch provider storage. A deletion claim wins only after the supported operation and scoped verification.",
+        "Metadata alone does not establish bytes or safety. That claim wins only after actual safe content inspection and decoding.",
+        "",
+        "No model or pixels were exercised. That claim wins only from an actual vision experiment with checked evidence."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "A supported PDF upload is ready, but its application expiration equals the current synthetic clock value. The policy requires expires_at > now. What is the correct result?",
+      "options": [
+        "Accept because equality is almost in the future.",
+        "Change the extension to .png to refresh its lifetime.",
+        "Ask the model to infer the missing time allowance.",
+        "Reject as expired at the boundary."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Boundary tests should implement the declared comparison exactly.",
+      "distractor_explanations": [
+        "The explicit strict inequality excludes equality. This wins only if the lifecycle contract deliberately uses a different boundary.",
+        "A filename change does not change lifecycle state. Renaming wins only for display organization, never authorization or expiration.",
+        "The clock comparison is deterministic application policy. Model judgment wins for qualified interpretation tasks, not changing an exact lifecycle rule.",
+        ""
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Select TWO statements that preserve file/image boundaries in this chapter.",
+      "options": [
+        "Clearing a visible chat verifies provider-side file deletion.",
+        "A typed supported block is needed to attach content natively.",
+        "A text file ID automatically makes every model inspect that file.",
+        "Unclear visual evidence may require not_found or human review."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Request compatibility and qualified interpretation remain separate from storage and authorization.[30][31]",
+      "distractor_explanations": [
+        "UI state and storage lifecycle differ. A deletion claim wins only after performing and verifying the scoped supported operation.",
+        "",
+        "Ordinary text does not automatically dereference storage. A supported typed reference wins when the selected route implements it.",
+        ""
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "message-boundary",
+    "steps": [
+      "PREDICT (2 minutes). Current directory: /root/claude-developer-foundations. Files to inspect: workbench/labs.py (lab09) and workbench/integration.py (ingest); lesson notes are in lessons/09/lesson.json. Before execution predict: The supported unexpired synthetic PDF metadata should be accepted for matching tenant and session. Do not reveal exercise solutions yet.",
+      "RUN (4 minutes). Current directory: /root/claude-developer-foundations. Run python -m workbench lab 09 --variant baseline. Read the actual input and result fields from workbench/labs.py (lab09) and workbench/integration.py (ingest). Compare upload.session and request_session, then confirm the unchanged MIME, size and expiration. The returned fixture source is not a native API source type. This tests metadata and ownership, not PDF bytes, provider storage or real session authentication.",
+      "CHANGE (4 minutes). Current directory: /root/claude-developer-foundations. Read the variant branch in workbench/labs.py before running python -m workbench lab 09 --variant perturbed. Predict: Changing only the upload’s session should deny ingestion while type, size and expiration remain otherwise valid. Use the variant flag; no source-file edit or paid call is needed.",
+      "EXPLAIN (4 minutes). Current directory: /root/claude-developer-foundations. Compare the two outputs generated by workbench/labs.py and write changed input → changed rule/state → observed outcome. Compare upload.session and request_session, then confirm the unchanged MIME, size and expiration. The returned fixture source is not a native API source type. This tests metadata and ownership, not PDF bytes, provider storage or real session authentication. A handled rejection may exit successfully as a lab command; inspect result state, not just shell exit status.",
+      "CHECK (3–5 minutes). Current directory: /root/claude-developer-foundations. Run python -m unittest discover -s workbench/tests -v and read the related tests under workbench/tests/. They check local logic, not model quality. If needed run python -m workbench demo to inspect the integrated proposal-only flow. On ModuleNotFoundError confirm this exact directory/setup; do not install an unrelated guessed workbench package.",
+      "SUPPLEMENTAL BROWSER SIMULATION (optional). Current directory remains /root/claude-developer-foundations. No file edit is needed; lesson definition: lessons/09/lesson.json. In the reader choose message-boundary, predict baseline, inspect, switch to perturbed, then explain the changed authored input. This trust/budget/evidence simulation is NOT the full specialized workbench lab and runs no model.",
+      "STOP / RESUME. Current directory: /root/claude-developer-foundations. Files: lessons/09/lesson.json and workbench/labs.py. Stop once you can explain the session ownership gate independent of valid attachment metadata from an actual trace. Resume by predicting then rerunning python -m workbench lab 09 --variant perturbed. Optional depth: attempt exercise three and consult sources; there is no streak or catch-up obligation."
+    ],
+    "expected_observation": "Specialized local baseline: The supported unexpired synthetic PDF metadata should be accepted for matching tenant and session. Changed case: Changing only the upload’s session should deny ingestion while type, size and expiration remain otherwise valid. Judge these invariants from actual fields rather than a guessed stdout transcript. The browser fixture is only supplemental.",
+    "transfer_note": "The supplemental message-boundary fixture illustrates authority labeling, not Files or vision execution. The specialized workbench validates synthetic attachment metadata and ownership; it does not inspect actual bytes, upload files, decode images, test provider retention or authenticate a real session. No actual live Claude, client SDK, Files API, or provider compatibility test is claimed."
+  },
+  "retrieval_prompts": [
+    "Why is an upload ID not end-user authorization?",
+    "What is the difference between MIME declaration and content validation?",
+    "Which state should replace “photo reviewed” after denial?",
+    "What does clearing a UI fail to prove about file retention?"
+  ],
+  "completion_checklist": [
+    "I can explain the session ownership gate independent of valid attachment metadata from observed local evidence.",
+    "I predicted both workbench variants before interpreting their observed results.",
+    "I distinguished deterministic local execution from documented native API behavior.",
+    "I attempted at least one independent exercise before revealing its explained solution.",
+    "I have a specific resume action; stopping here needs no catch-up plan."
+  ],
+  "sources": [
+    {
+      "id": "4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "30",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files.md",
+      "title": "Files API"
+    },
+    {
+      "id": "31",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision.md",
+      "title": "Vision"
+    },
+    {
+      "id": "40",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys.md",
+      "title": "Developer API keys"
+    },
+    {
+      "id": "62",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "title": "Using the Messages API"
+    }
+  ],
+  "next": "10"
+}

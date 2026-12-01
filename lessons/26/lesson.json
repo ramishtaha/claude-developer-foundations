@@ -1,0 +1,230 @@
+{
+  "id": "26",
+  "title": "Run the right capability on the right route",
+  "module": "M9 — Secure delivery and readiness",
+  "estimated_minutes": 65,
+  "objectives": [
+    "D1.1: Separate architecture, harness ownership, sandbox locality and inference service.",
+    "D2.2: Audit route/model feature semantics and preserve unsupported/unverified states.",
+    "D8.3: Choose tools, Skills or MCP from the location and ownership of capability."
+  ],
+  "prerequisites": [
+    "25"
+  ],
+  "theory_markdown": "# Start here — one inspectable decision\nOutcome: Accepted format is not model identity, and translation is not feature parity.\nPrerequisite: lesson 25; refresh by naming its last verified invariant, not rereading the whole module. Mode: deterministic Python contract exercise using fictional Meridian support-desk data. No model request, key, spend or real customer data. Native product instructions below are documentation-only walkthroughs unless you separately record an actual run.\n\nFirst five-minute win, working directory repository root `/root/claude-developer-foundations`: run `python -m workbench lab 26 --variant baseline`. Inspect the reported input, decision and checks. Expected structure is a structured lab report, not prescribed generated prose. Before running, predict this invariant: The offline streaming_events fixture is allowed, while the unprobed 9router/model combination fails closed with no fallback.\n\nCore 15–25 minutes: read one chunk, inspect one report, predict the changed condition, then run `python -m workbench lab 26 --variant perturbed` from the same root. Compare the decision-bearing fields; explain the difference before opening solutions. Relevant authored file: `lessons/26/lesson.json`; Python implementation and fixtures are under `workbench/`. Do not edit another lesson to make a check pass. Run `python -m unittest discover -s workbench/tests -v` from the repository root for implementation checks. If an import fails, confirm the current directory and completed checkout; an unavailable runner is a blocker, not evidence of passing.\n\nStop here any time: save “lesson 26, last inspected variant, decision and next assertion” in your own notes. Resume by inspecting that one assertion; no streak, catch-up debt or mandatory restart. Optional depth follows the three chunks and can wait.\n\n## Chunk 1 — Protocol shape, model identity and capability are separate claims\nMeridian wants to run the same support workflow on several routes. “It accepts the Anthropic SDK” is not a sufficient compatibility test. Separate five questions: which service receives the request; which wire protocol it accepts; which model actually generates the response; which feature semantics it implements; and which behavior was observed in a scoped test. A route can accept Messages-shaped JSON while using an open model and omitting native cache controls. A successful text response proves neither Claude identity nor complete feature parity.\n\nVultr's current documentation describes both OpenAI/OpenRouter-style chat and an Anthropic-format Messages route, including `/v1/messages`, typed content and client-tool round trips.[pedagogy-31][pedagogy-33] The Claude Code workflow explicitly says the underlying models are not Claude; discovery aliases do not change that identity.[pedagogy-35] Therefore, “Vultr is OpenAI-only” is inaccurate, and “Vultr hosts Claude because an Anthropic client works” is also inaccurate. The older provider PDF supports a historical chat-completions route, not today's complete capability inventory.[source-58]\n\nThe documented Vultr compatibility gaps matter operationally. Its automatic caching does not implement Anthropic `cache_control` semantics; the cited documentation does not offer the native token-counting route, Anthropic server tools or the provider MCP connector.[pedagogy-31][pedagogy-33][pedagogy-35] A built-in tool declaration becoming an ordinary function does not make the provider execute the hosted tool. Native strict-schema guarantees, citations, Files and Batches behavior must not be inferred from request acceptance. Where the sources do not establish equivalence, mark it unverified or unsupported in the chosen portable adapter rather than claiming universal impossibility.\n\n9router is another boundary. Its repository describes format translation between OpenAI and Claude-shaped formats.[source-42] Translation can rename fields, normalize stop states, remove unsupported blocks or turn a schema into an instruction. None of those operations proves constrained decoding, native billing or preserved error semantics. This course has not tested a private deployment, selected upstream or hidden fallback chain. Record requested and actual model identity when available; unknown actual identity remains unknown. Disable silent fallback for evaluation so that changing providers cannot masquerade as repeated observations of one model.\n\nDecision: specify required semantic capabilities before choosing a route. Counterexample: a portable text classification exercise may run well on a documented chat route without native citations or cache controls. A lab specifically teaching those native controls cannot use the same route as equivalent evidence. Checkpoint: an Anthropic-format response includes a tool request. What is established? That this route returned that structure in the observed case—not that the tool executed, the model was Claude or all Anthropic features are supported.\n\n## Chunk 2 — Make compatibility a per-route, per-model evidence table\nUse statuses supported, unsupported and unverified, with the evidence mode beside each. Supported should mean the required behavior is established for the stated route, model and conditions; documentation support and runtime observation must remain distinguishable. Unsupported means the requirement is explicitly unavailable or deliberately rejected by the selected adapter. Unverified means the team lacks sufficient evidence. Treating unverified as supported creates hidden risk; treating it as universally impossible misstates the evidence.\n\nThe audit inventory must cover text, client-tool rounds, streaming event structure, schema output, usage fields, caching, batch lifecycle, citations, files/vision and thinking. Split broad names where semantics differ. `client_tools` is not `hosted_search`; `streaming_text` is not “all native events preserved”; ordinary JSON validation is not native constrained output; provider automatic caching is not native breakpoint control. Vision support for one model does not establish Files API ingestion for every route. Thinking text on one service must not be relabeled native signed thinking behavior without evidence.\n\nFor each cell record source, access date, model conditions and, when actually exercised, the probe ID and sanitized result. Native Anthropic documentation is the reference for its own features, but even native availability is model/account/version dependent.[source-36] A capability probe should test the exact invariant: correlate tool IDs across a round trip, preserve ordered non-text blocks, reject an unavailable feature before network access, report missing usage as unknown, and distinguish refusal or truncation from completed success. A single “hello” request does not cover this inventory.\n\nFail visibly when a required capability is unsupported or unverified. A learner can continue with an explicitly labeled deterministic fixture or a narrower portable exercise, but neither may claim the native lab passed. No automatic paid fallback is permitted. If the selected route does not support native citations, an application may validate its own source IDs in an ordinary schema; that is a different supported design, not native citation blocks. Native citation-enabled documents and `output_config.format` are themselves documented as incompatible in the same request, returning a 400 error.[source-24]\n\nDecision: choose a narrow portable contract and retain native metadata separately. Counterexample: one universal response object that flattens every block into text looks convenient, but destroys tool correlation and stop-state evidence. A flattened text view wins only as a display projection after the complete structured result has been preserved. Checkpoint: usage is absent after translation. Should the adapter manufacture zero counts? No: preserve nullable unknowns, warn about the observability gap and avoid exact cost claims. The capability table should expose the gap rather than hiding it behind a cheerful success message.\n\n## Chunk 3 — Choose the harness and runtime independently of the provider\nA client SDK sends protocol requests; a custom harness owns the loop, context, tools and stopping policy. The Agent SDK embeds Claude Code's agent capabilities in an application process operated by the developer, while the CLI provides a product interface to that agent. Managed Agents supplies a managed harness and infrastructure.[source-64][source-28] These are different responsibility boundaries. Using an SDK does not remove the need to understand authorization, retries, usage and termination; it changes which mechanics are built in and which integration points remain yours.\n\nFor Meridian's bounded triage, a predefined workflow may be easier to audit than a fully dynamic agent. A custom harness can enforce a fixed read → evidence check → proposal sequence with explicit limits. An Agent SDK worker can be appropriate when the project needs the agent's built-in tools, sessions and hooks, provided their version-specific behavior is tested. A managed runtime can reduce infrastructure ownership when the organization accepts its control plane, data boundary and available integrations. Choose from requirements, not from the assumption that more autonomy is always better.[source-17][source-64]\n\nSandbox location is independent of inference location. The managed-environment documentation explains that a self-hosted sandbox runs the worker and tool actions on the developer's machines while Claude still runs on Anthropic's side.[source-29] Do not call that fully local inference. Conversely, a locally operated custom harness may still call a remote provider. An architecture diagram should identify the control plane, model service, tool execution host, credential store and network boundary separately. This is especially important when comparing cloud-platform routes or organization-specific identity requirements.\n\nCloud platforms such as AWS or Google Cloud can be considered as deployment or access choices, but their authentication, model identifiers, feature availability and billing must be verified using the selected platform's current documentation. This lesson makes no account-availability or feature-parity claim for an untested platform. The models reference distinguishes platform-specific identifiers; a name from one route should not be copied blindly into another.[source-36] MCP remains a capability-integration mechanism under pinned revision 2026-07-28, not an inference provider or an authorization bypass.[source-53]\n\nDecision: choose provider/protocol, harness and execution environment as separate axes, then test their actual combination. Counterexample: “we need read-only order data in several hosts” may call for an MCP service rather than an entirely new agent runtime. “We need a reusable review procedure” may need a Skill, not a remote server. Checkpoint: a self-hosted managed sandbox handles local files, but the requirement forbids remote inference. Does it satisfy that requirement? No: tool locality does not establish model locality.\n\nOptional depth: draft an explicit live-probe consent card with destination, actual/unknown model identity, required features, output and call caps, timeout and no-fallback policy. Do not send it automatically. Save the required capability, selected route and unresolved cell as the resume point. The core finish line is a truthful route decision, not a fabricated provider response.\n",
+  "mental_model": "Accepted format is not model identity, and translation is not feature parity.\nProvider/route + actual model + semantic capability + harness/runtime + observed evidence = scoped integration claim.\n\n### Guided core lab — checkpoints, 15–25 minutes\n1. Working directory `/root/claude-developer-foundations`; read `workbench/labs.py`, function `lab26`, and `workbench/engineering.py`, function `require_capability`. Mark the changed input and write your prediction before executing either variant. Do not change shared implementation just to match an expected answer.\n2. Same repository root; command `python -m workbench lab 26 --variant baseline`; inspect the returned report against `workbench/engineering.py` and `lessons/26/lesson.json`. Inspect result.provider, model, feature, status, allowed and fallback. The matrix uses observed-evidence status; documented support alone is not marked live verified.\n3. Same repository root; command `python -m workbench lab 26 --variant perturbed`; compare only the decisive input and related result fields with `workbench/labs.py`. State why the outcome changes and which facts remain invariant. A denial or failed authored gate is sometimes the intended correct observation.\n4. Same repository root; run `python -m unittest discover -s workbench/tests -v`; inspect the relevant `workbench/tests/` checks. An import error means check the checkout/root first; a mismatched result means compare fixture input and implementation before blaming a model. Do not relabel a failed check as passed. Save the variant, decisive field and next assertion in your own notes; no streak or restart.\n\nCore finish: explain `The offline streaming_events fixture is allowed, while the unprobed 9router/model combination fails closed with no fallback.` Optional depth: attempt the changed-requirement exercises before reading their separately revealed solutions; native access is not required.\n",
+  "worked_example": "### Worked example — a translated route fails closed on a native requirement\nMeridian has two different tasks. Task A classifies a synthetic ticket with ordinary text and application-side validation. Task B demonstrates native cache-breakpoint usage. A developer proposes treating Vultr's Anthropic-format route as native Anthropic because both accept a Messages-shaped request. The evidence does not support that conclusion: Vultr documents open models rather than Claude and different cache behavior.[pedagogy-33][pedagogy-35]\n\nThe following valid Python illustrates an application capability gate. These statuses are explicitly scoped teaching records: one offline text capability is supported by local logic, a native cache requirement is unsupported by the portable adapter, and unknown routes remain unverified. They are not captured probe results or a complete provider inventory.\n\n```python\ncapabilities = {\n    (\"offline\", \"synthetic\"): {\"text_fixture\": \"supported\"},\n    (\"portable-vultr\", \"model-not-selected\"): {\n        \"native_cache_controls\": \"unsupported\",\n        \"native_schema_output\": \"unverified\",\n    },\n}\n\ndef require(route, model, feature):\n    status = capabilities.get((route, model), {}).get(feature, \"unverified\")\n    return {\"status\": status, \"allowed\": status == \"supported\", \"fallback\": None}\n\nassert require(\"offline\", \"synthetic\", \"text_fixture\")[\"allowed\"]\nassert not require(\"portable-vultr\", \"model-not-selected\", \"native_cache_controls\")[\"allowed\"]\nassert require(\"unknown\", \"unknown\", \"native_schema_output\")[\"status\"] == \"unverified\"\nassert require(\"unknown\", \"unknown\", \"native_schema_output\")[\"fallback\"] is None\n```\n\nThe failure design uses `status != \"unsupported\"`, accidentally allowing unverified features. Another failure silently substitutes ordinary JSON prompting for native schema constraints and reports the native lesson as complete. The correct gate requires affirmative evidence and preserves a visible skip or narrower mode. Task A may continue as a portable engineering exercise after its own capability requirements are verified; Task B needs the native track or an explicitly labeled cache-accounting fixture.\n\nFor 9router, pin the gateway revision and selected upstream, disable implicit fallback for the comparison and inspect exact preserved fields. A translated success cannot establish native cache controls, usage accuracy or actual model identity. The nearest alternative, a narrow common text contract, wins when the task does not require native semantics. It loses when the goal is to demonstrate those semantics. No live call, cloud account or personal endpoint is involved in this example.\n",
+  "prediction": {
+    "prompt": "Predict the result when streaming_events is requested on the unprobed 9router/model row instead of the offline fixture.",
+    "answer": "The required capability is unverified, allowed is false, and fallback remains null.",
+    "explanation": "This is a capability gate, not a network probe. It does not deny that the route may document streaming; it refuses to invent observed compatibility."
+  },
+  "exercises": [
+    {
+      "prompt": "26 transfer: Draft a per-route/model capability row that includes every audit family without guessing live support.",
+      "hints": [
+        "Split hosted tools from client tool rounds.",
+        "Include metadata and observability, not just text.",
+        "Use unverified where evidence is absent."
+      ],
+      "solution": "Record provider, route, requested model, actual model or unknown, evidence date/mode, and statuses for text, client-tool rounds, streaming events, schema output, usage, cache controls, batch lifecycle, citations, files/vision and thinking. Add source/probe evidence and limits to each status; keep unsupported and unverified distinct.",
+      "explanation": "A broad supports-tools flag hides important differences. Documentation and observed checks must remain separately labeled, and no untested cell should become supported by default."
+    },
+    {
+      "prompt": "26 transfer: Explain two incorrect statements about Vultr and replace them with one evidence-scoped statement.",
+      "hints": [
+        "One mistake denies documented Messages support.",
+        "The other equates format with Claude identity.",
+        "Mention both chat and Messages paths plus native gaps."
+      ],
+      "solution": "Incorrect: Vultr is OpenAI-only. Incorrect: an Anthropic SDK call on Vultr means Claude. Correct: current documentation describes OpenAI/OpenRouter-style and Anthropic-format Messages paths over non-Claude open models, with feature-specific gaps and model conditions; actual selected-route behavior remains unverified until probed.",
+      "explanation": "This reconciles the newer provider docs with the older historical PDF without inventing current model availability or native parity."
+    },
+    {
+      "prompt": "26 transfer: Choose a mechanism for sharing read-only order lookup across two hosts, and contrast it with sharing a review checklist.",
+      "hints": [
+        "Locate the capability and its owner.",
+        "Protocol service and instructions are different artifacts.",
+        "Use pinned MCP reasoning and keep authorization server-side."
+      ],
+      "solution": "A reusable read-only order capability can be exposed through an MCP server with precise schema and backend authorization, using pinned 2026-07-28 protocol assumptions. A review checklist belongs in a Skill or scoped instructions. They may be used together; neither grants permission to perform a sensitive action.",
+      "explanation": "MCP adds a reusable integration boundary; a Skill adds procedural guidance. A new managed runtime is unnecessary unless runtime requirements independently justify it."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q29",
+      "stem": "Vultr accepts an Anthropic-format Messages request. Which identity and capability conclusion follows from the documented evidence?",
+      "options": [
+        "Messages syntax can be supported while models remain non-Claude.",
+        "Vultr cannot support any Messages-format endpoint.",
+        "The underlying model must be Claude.",
+        "Every Anthropic native feature is therefore available."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The current provider docs distinguish accepted format from the open model generating the response.",
+      "distractor_explanations": [
+        "",
+        "The current documentation explicitly describes Messages-format support. The older chat-only tutorial is not a complete inventory.",
+        "SDK or protocol shape does not prove Claude identity. Native Claude claims need actual provider/model evidence.",
+        "Feature semantics require a separate audit. A successful text request is not native cache, batch or citation evidence."
+      ]
+    },
+    {
+      "id": "q30",
+      "stem": "A 9router profile returns text but omits actual upstream identity and usage. What should Meridian report?",
+      "options": [
+        "Requested identity as actual, and missing usage as zero.",
+        "A successful native cache experiment without usage evidence.",
+        "Native feature parity because text looked plausible.",
+        "Unknown identity/usage with explicit limits on conclusions."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Unknown fields must remain unknown; format translation is not semantic or accounting parity.",
+      "distractor_explanations": [
+        "Those substitutions manufacture evidence. Requested identity is useful only when labeled requested.",
+        "A cache claim needs the relevant native behavior and usage observations. A local prefix fixture can teach layout but not hits.",
+        "Plausible text supports neither native identity nor every feature. Exact semantic probes win.",
+        ""
+      ]
+    },
+    {
+      "id": "q31",
+      "stem": "Select TWO correct runtime distinctions for Meridian.",
+      "options": [
+        "Managed tool locality is separate from model-service locality.",
+        "A self-hosted managed sandbox necessarily means local inference.",
+        "A custom harness can own its loop while calling remote inference.",
+        "An Agent SDK and a client SDK have identical responsibility boundaries."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Execution location, harness ownership and model location are separate architecture axes.",
+      "distractor_explanations": [
+        "",
+        "The cited managed environment explicitly keeps Claude on Anthropic’s side. Fully local inference needs a different verified design.",
+        "",
+        "The Agent SDK embeds agent capabilities; a client SDK primarily provides protocol access. Each can be appropriate for different requirements."
+      ]
+    },
+    {
+      "id": "q32",
+      "stem": "A capability cell is unverified for the chosen route/model, and the lesson requires it. What is the correct default?",
+      "options": [
+        "Use a synthetic native-shaped response under the same passed badge.",
+        "Stop that path or offer a labeled narrower exercise.",
+        "Switch to another paid service without asking.",
+        "Allow it unless documentation explicitly forbids it."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Fail closed on an unmet requirement and keep fixture, portable and native claims separate.",
+      "distractor_explanations": [
+        "A synthetic fixture is useful only with a distinct execution label. It cannot inherit the live or native verification badge.",
+        "",
+        "Silent fallback changes cost, destination and experimental identity. A separate consented route choice is possible.",
+        "Absence of a prohibition is not affirmative capability evidence. An explicit exploratory probe may be authorized separately."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "tool-allowlist",
+    "steps": [
+      "Main specialized Python lab, 15–25 minutes. Working directory: your repository root, the folder containing LABS.md (authored checkout: /root/claude-developer-foundations). Read `workbench/labs.py:lab26`, `data/capabilities.json` and `workbench/engineering.py:require_capability`. Predict before running: Will an unprobed 9router/model pair satisfy required streaming_events merely because translated text may work?",
+      "From that repository root run `python -m workbench lab 26 --variant baseline`. Inspect inputs.provider/model/feature and result.status/allowed: offline plus rule-engine-v1 supports the named local streaming algorithm. This is not native Claude parity. Read the actual JSON report; do not invent provider output.",
+      "Before the second run, record the changed input and predict the result: The selected pair changes to 9router plus user-selected-unprobed; required feature remains streaming_events. No network probe is performed.",
+      "From the same repository root run `python -m workbench lab 26 --variant perturbed`. Compare result.status, allowed and fallback: status becomes unverified, allowed is false and fallback stays null. Do not substitute another paid route or claim documented syntax proves observed semantics. Explain the invariant without merely copying decision text.",
+      "Verify the safety report has zero paid calls and zero external effects. An intentional authored denial can be a successful experiment. A command/import/runtime error is not a passing check; confirm the repository root and inspect the named implementation. Save the decisive field and one next action to resume without restarting the course.",
+      "Optional supplemental browser simulation only: use the separate tool-allowlist fixture, predict its changed input, then compare its baseline and perturbed fixed transcripts. It does not execute the specialized Python commands and cannot substitute for their results."
+    ],
+    "expected_observation": "Main Python lab: the tested offline capability is allowed; the unprobed 9router/model requirement fails closed as unverified with null fallback. No live provider request occurs. Supplemental browser fixture only: Baseline proposed tool is allowed by exact lookup; perturbed proposed tool is denied. No tool command executes.",
+    "transfer_note": "The main task is the lesson-specific Python workbench lab 26; its commands execute local authored algorithms, not a model request. The separate browser tool-allowlist fixture is supplemental and tests only its narrow fixed simulation. Neither establishes live provider behavior, universal safety or native product-surface operation; preserve the stated local protocol and capability limitations."
+  },
+  "retrieval_prompts": [
+    "Why can Anthropic-format syntax coexist with a non-Claude model?",
+    "What does format translation fail to establish about native features?",
+    "How do harness ownership and inference locality differ?"
+  ],
+  "completion_checklist": [
+    "I predicted and inspected the lesson 26 baseline and perturbed invariant: The offline streaming_events fixture is allowed, while the unprobed 9router/model combination fails closed with no fallback.",
+    "I attempted three changed-requirement exercises and can explain the nearest plausible alternative.",
+    "I can name what is deterministic, what is documentation-only and what remains unverified.",
+    "I saved one resume action; optional depth and live access are not core completion requirements."
+  ],
+  "sources": [
+    {
+      "id": "source-4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "source-17",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective AI agents \\ Anthropic"
+    },
+    {
+      "id": "source-24",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+      "title": "Citations"
+    },
+    {
+      "id": "source-28",
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+      "title": "Claude Managed Agents overview"
+    },
+    {
+      "id": "source-29",
+      "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
+      "title": "Choosing an agent environment"
+    },
+    {
+      "id": "source-36",
+      "url": "https://platform.claude.com/docs/en/models/overview.md",
+      "title": "Models overview"
+    },
+    {
+      "id": "source-42",
+      "url": "https://github.com/decolua/9router",
+      "title": "GitHub - decolua/9router: Unlimited FREE AI coding. Connect Claude Code, Codex, Cursor, Cline, Copilot, Antigravity to FREE Claude/GPT/Gemini via 40+ providers. Auto-fallback, RTK -40% tokens, never hit limits. · GitHub"
+    },
+    {
+      "id": "source-53",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md",
+      "title": "Architecture overview"
+    },
+    {
+      "id": "source-58",
+      "url": "https://docs.vultr.com/public/doc-assets/pdfs/collection_item/products-serverless-inference-management.pdf",
+      "title": "Vultr Serverless Inference — Management (historical product PDF)"
+    },
+    {
+      "id": "source-64",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+      "title": "Agent SDK overview"
+    },
+    {
+      "id": "pedagogy-31",
+      "url": "https://api.vultrinference.com/docs/get-started/sdks.md",
+      "title": "Vultr SDK compatibility"
+    },
+    {
+      "id": "pedagogy-33",
+      "url": "https://api.vultrinference.com/docs/reference/create-message.md",
+      "title": "Vultr Messages compatibility"
+    },
+    {
+      "id": "pedagogy-35",
+      "url": "https://api.vultrinference.com/docs/workflows/claude-code.md",
+      "title": "Vultr Claude Code workflow and model identity"
+    }
+  ],
+  "next": "27"
+}

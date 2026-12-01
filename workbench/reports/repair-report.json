@@ -1,0 +1,1054 @@
+{
+  "exercise_count": 9,
+  "note": "Expected starter assertion misses are not a red build; crashes/timeouts always fail.",
+  "reference_case_passes": 46,
+  "runs": [
+    {
+      "case_count": 6,
+      "cases": [
+        {
+          "actual": true,
+          "case": "approved-draft",
+          "expected": true,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "unapproved",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": true,
+          "case": "wrong-scope",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "refund-not-implemented",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "truthy-not-bool",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "wildcard-is-not-explicit",
+          "expected": false,
+          "passed": false
+        }
+      ],
+      "exercise": "authorization",
+      "expected_starter_failure": true,
+      "failed": 4,
+      "implementation": "starter",
+      "passed": 2,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 6,
+      "cases": [
+        {
+          "actual": true,
+          "case": "approved-draft",
+          "expected": true,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "unapproved",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "wrong-scope",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "refund-not-implemented",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "truthy-not-bool",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "wildcard-is-not-explicit",
+          "expected": false,
+          "passed": true
+        }
+      ],
+      "exercise": "authorization",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 6,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 4,
+      "cases": [
+        {
+          "actual": [
+            "c",
+            "t"
+          ],
+          "case": "fits",
+          "expected": [
+            "c",
+            "t"
+          ],
+          "passed": true
+        },
+        {
+          "actual": [
+            "c",
+            "t"
+          ],
+          "case": "old-constraint",
+          "expected": [
+            "c",
+            "t"
+          ],
+          "passed": true
+        },
+        {
+          "actual": [
+            "e"
+          ],
+          "case": "evidence-before-noise",
+          "expected": [
+            "e"
+          ],
+          "passed": true
+        },
+        {
+          "actual": [],
+          "case": "required-overflow",
+          "expected": "overflow",
+          "passed": false
+        }
+      ],
+      "exercise": "context",
+      "expected_starter_failure": true,
+      "failed": 1,
+      "implementation": "starter",
+      "passed": 3,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 4,
+      "cases": [
+        {
+          "actual": [
+            "c",
+            "t"
+          ],
+          "case": "fits",
+          "expected": [
+            "c",
+            "t"
+          ],
+          "passed": true
+        },
+        {
+          "actual": [
+            "c",
+            "t"
+          ],
+          "case": "old-constraint",
+          "expected": [
+            "c",
+            "t"
+          ],
+          "passed": true
+        },
+        {
+          "actual": [
+            "e"
+          ],
+          "case": "evidence-before-noise",
+          "expected": [
+            "e"
+          ],
+          "passed": true
+        },
+        {
+          "actual": "overflow",
+          "case": "required-overflow",
+          "expected": "overflow",
+          "passed": true
+        }
+      ],
+      "exercise": "context",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 4,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 4,
+      "cases": [
+        {
+          "actual": "0.003000",
+          "case": "uncached",
+          "expected": "0.003000",
+          "passed": true
+        },
+        {
+          "actual": "0.001000",
+          "case": "cache-read",
+          "expected": "0.001200",
+          "passed": false
+        },
+        {
+          "actual": "0.000000",
+          "case": "cache-write",
+          "expected": "0.002500",
+          "passed": false
+        },
+        {
+          "actual": "0.003000",
+          "case": "mixed",
+          "expected": "0.005700",
+          "passed": false
+        }
+      ],
+      "exercise": "cost",
+      "expected_starter_failure": true,
+      "failed": 3,
+      "implementation": "starter",
+      "passed": 1,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 4,
+      "cases": [
+        {
+          "actual": "0.003000",
+          "case": "uncached",
+          "expected": "0.003000",
+          "passed": true
+        },
+        {
+          "actual": "0.001200",
+          "case": "cache-read",
+          "expected": "0.001200",
+          "passed": true
+        },
+        {
+          "actual": "0.002500",
+          "case": "cache-write",
+          "expected": "0.002500",
+          "passed": true
+        },
+        {
+          "actual": "0.005700",
+          "case": "mixed",
+          "expected": "0.005700",
+          "passed": true
+        }
+      ],
+      "exercise": "cost",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 4,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 4,
+      "cases": [
+        {
+          "actual": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "case": "all-correct",
+          "expected": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "fn": 1,
+            "fp": 0,
+            "tn": 0,
+            "tp": 1
+          },
+          "case": "false-positive",
+          "expected": {
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "tp": 1
+          },
+          "passed": false
+        },
+        {
+          "actual": {
+            "fn": 1,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "case": "false-negative",
+          "expected": {
+            "fn": 1,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "fn": 2,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "case": "mixed",
+          "expected": {
+            "fn": 1,
+            "fp": 1,
+            "tn": 1,
+            "tp": 1
+          },
+          "passed": false
+        }
+      ],
+      "exercise": "evals",
+      "expected_starter_failure": true,
+      "failed": 2,
+      "implementation": "starter",
+      "passed": 2,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 4,
+      "cases": [
+        {
+          "actual": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "case": "all-correct",
+          "expected": {
+            "fn": 0,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "tp": 1
+          },
+          "case": "false-positive",
+          "expected": {
+            "fn": 0,
+            "fp": 1,
+            "tn": 0,
+            "tp": 1
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "fn": 1,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "case": "false-negative",
+          "expected": {
+            "fn": 1,
+            "fp": 0,
+            "tn": 1,
+            "tp": 1
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "fn": 1,
+            "fp": 1,
+            "tn": 1,
+            "tp": 1
+          },
+          "case": "mixed",
+          "expected": {
+            "fn": 1,
+            "fp": 1,
+            "tn": 1,
+            "tp": 1
+          },
+          "passed": true
+        }
+      ],
+      "exercise": "evals",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 4,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 5,
+      "cases": [
+        {
+          "actual": "complete",
+          "case": "correlated",
+          "expected": "complete",
+          "passed": true
+        },
+        {
+          "actual": "complete",
+          "case": "orphan-result",
+          "expected": "correlation_error",
+          "passed": false
+        },
+        {
+          "actual": "complete",
+          "case": "premature-finish",
+          "expected": "correlation_error",
+          "passed": false
+        },
+        {
+          "actual": "budget_exhausted",
+          "case": "duplicate-id",
+          "expected": "duplicate_id",
+          "passed": false
+        },
+        {
+          "actual": "budget_exhausted",
+          "case": "budget",
+          "expected": "budget_exhausted",
+          "passed": true
+        }
+      ],
+      "exercise": "loop",
+      "expected_starter_failure": true,
+      "failed": 3,
+      "implementation": "starter",
+      "passed": 2,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 5,
+      "cases": [
+        {
+          "actual": "complete",
+          "case": "correlated",
+          "expected": "complete",
+          "passed": true
+        },
+        {
+          "actual": "correlation_error",
+          "case": "orphan-result",
+          "expected": "correlation_error",
+          "passed": true
+        },
+        {
+          "actual": "correlation_error",
+          "case": "premature-finish",
+          "expected": "correlation_error",
+          "passed": true
+        },
+        {
+          "actual": "duplicate_id",
+          "case": "duplicate-id",
+          "expected": "duplicate_id",
+          "passed": true
+        },
+        {
+          "actual": "budget_exhausted",
+          "case": "budget",
+          "expected": "budget_exhausted",
+          "passed": true
+        }
+      ],
+      "exercise": "loop",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 5,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 7,
+      "cases": [
+        {
+          "actual": true,
+          "case": "valid",
+          "expected": true,
+          "passed": true
+        },
+        {
+          "actual": true,
+          "case": "truncated-stop",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "refusal-stop",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "wrong-type",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "extra-field",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "missing-field",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "duplicate-key",
+          "expected": false,
+          "passed": false
+        }
+      ],
+      "exercise": "parser",
+      "expected_starter_failure": true,
+      "failed": 6,
+      "implementation": "starter",
+      "passed": 1,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 7,
+      "cases": [
+        {
+          "actual": true,
+          "case": "valid",
+          "expected": true,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "truncated-stop",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "refusal-stop",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "wrong-type",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "extra-field",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "missing-field",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "duplicate-key",
+          "expected": false,
+          "passed": true
+        }
+      ],
+      "exercise": "parser",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 7,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 5,
+      "cases": [
+        {
+          "actual": {
+            "attempts": 1,
+            "delays": [],
+            "status": "success"
+          },
+          "case": "immediate",
+          "expected": {
+            "attempts": 1,
+            "delays": [],
+            "status": "success"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "attempts": 3,
+            "delays": [
+              1,
+              2
+            ],
+            "status": "success"
+          },
+          "case": "overload",
+          "expected": {
+            "attempts": 3,
+            "delays": [
+              1,
+              2
+            ],
+            "status": "success"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "attempts": 2,
+            "delays": [
+              1
+            ],
+            "status": "success"
+          },
+          "case": "auth-fatal",
+          "expected": {
+            "attempts": 1,
+            "delays": [],
+            "status": "fatal"
+          },
+          "passed": false
+        },
+        {
+          "actual": {
+            "attempts": 2,
+            "delays": [
+              1
+            ],
+            "status": "success"
+          },
+          "case": "unsafe-replay",
+          "expected": {
+            "attempts": 1,
+            "delays": [],
+            "status": "fatal"
+          },
+          "passed": false
+        },
+        {
+          "actual": {
+            "attempts": 2,
+            "delays": [
+              1
+            ],
+            "status": "exhausted"
+          },
+          "case": "bounded",
+          "expected": {
+            "attempts": 2,
+            "delays": [
+              1
+            ],
+            "status": "exhausted"
+          },
+          "passed": true
+        }
+      ],
+      "exercise": "retry",
+      "expected_starter_failure": true,
+      "failed": 2,
+      "implementation": "starter",
+      "passed": 3,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 5,
+      "cases": [
+        {
+          "actual": {
+            "attempts": 1,
+            "delays": [],
+            "status": "success"
+          },
+          "case": "immediate",
+          "expected": {
+            "attempts": 1,
+            "delays": [],
+            "status": "success"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "attempts": 3,
+            "delays": [
+              1,
+              2
+            ],
+            "status": "success"
+          },
+          "case": "overload",
+          "expected": {
+            "attempts": 3,
+            "delays": [
+              1,
+              2
+            ],
+            "status": "success"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "attempts": 1,
+            "delays": [],
+            "status": "fatal"
+          },
+          "case": "auth-fatal",
+          "expected": {
+            "attempts": 1,
+            "delays": [],
+            "status": "fatal"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "attempts": 1,
+            "delays": [],
+            "status": "fatal"
+          },
+          "case": "unsafe-replay",
+          "expected": {
+            "attempts": 1,
+            "delays": [],
+            "status": "fatal"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "attempts": 2,
+            "delays": [
+              1
+            ],
+            "status": "exhausted"
+          },
+          "case": "bounded",
+          "expected": {
+            "attempts": 2,
+            "delays": [
+              1
+            ],
+            "status": "exhausted"
+          },
+          "passed": true
+        }
+      ],
+      "exercise": "retry",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 5,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 5,
+      "cases": [
+        {
+          "actual": {
+            "complete": true,
+            "text": "hello"
+          },
+          "case": "single-block",
+          "expected": {
+            "complete": true,
+            "text": "hello"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "complete": true,
+            "text": "alpha"
+          },
+          "case": "multiple-blocks",
+          "expected": {
+            "complete": true,
+            "text": "alpha\u03b2eta"
+          },
+          "passed": false
+        },
+        {
+          "actual": {
+            "complete": true,
+            "text": "alpha"
+          },
+          "case": "split-utf8",
+          "expected": {
+            "complete": true,
+            "text": "alpha\u03b2eta"
+          },
+          "passed": false
+        },
+        {
+          "actual": {
+            "complete": true,
+            "text": "partial"
+          },
+          "case": "missing-message-stop",
+          "expected": {
+            "complete": false,
+            "text": "partial"
+          },
+          "passed": false
+        },
+        {
+          "actual": {
+            "complete": false,
+            "text": ""
+          },
+          "case": "error-event",
+          "expected": {
+            "complete": false,
+            "text": ""
+          },
+          "passed": true
+        }
+      ],
+      "exercise": "stream",
+      "expected_starter_failure": true,
+      "failed": 3,
+      "implementation": "starter",
+      "passed": 2,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 5,
+      "cases": [
+        {
+          "actual": {
+            "complete": true,
+            "text": "hello"
+          },
+          "case": "single-block",
+          "expected": {
+            "complete": true,
+            "text": "hello"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "complete": true,
+            "text": "alpha\u03b2eta"
+          },
+          "case": "multiple-blocks",
+          "expected": {
+            "complete": true,
+            "text": "alpha\u03b2eta"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "complete": true,
+            "text": "alpha\u03b2eta"
+          },
+          "case": "split-utf8",
+          "expected": {
+            "complete": true,
+            "text": "alpha\u03b2eta"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "complete": false,
+            "text": "partial"
+          },
+          "case": "missing-message-stop",
+          "expected": {
+            "complete": false,
+            "text": "partial"
+          },
+          "passed": true
+        },
+        {
+          "actual": {
+            "complete": false,
+            "text": ""
+          },
+          "case": "error-event",
+          "expected": {
+            "complete": false,
+            "text": ""
+          },
+          "passed": true
+        }
+      ],
+      "exercise": "stream",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 5,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 6,
+      "cases": [
+        {
+          "actual": true,
+          "case": "valid",
+          "expected": true,
+          "passed": true
+        },
+        {
+          "actual": true,
+          "case": "lowercase",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": false,
+          "case": "number",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": true,
+          "case": "extra-field",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "trailing-newline",
+          "expected": false,
+          "passed": false
+        },
+        {
+          "actual": true,
+          "case": "short",
+          "expected": false,
+          "passed": false
+        }
+      ],
+      "exercise": "tools",
+      "expected_starter_failure": true,
+      "failed": 4,
+      "implementation": "starter",
+      "passed": 2,
+      "run_accepted": true,
+      "runtime_errors": 0
+    },
+    {
+      "case_count": 6,
+      "cases": [
+        {
+          "actual": true,
+          "case": "valid",
+          "expected": true,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "lowercase",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "number",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "extra-field",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "trailing-newline",
+          "expected": false,
+          "passed": true
+        },
+        {
+          "actual": false,
+          "case": "short",
+          "expected": false,
+          "passed": true
+        }
+      ],
+      "exercise": "tools",
+      "expected_starter_failure": false,
+      "failed": 0,
+      "implementation": "reference",
+      "passed": 6,
+      "run_accepted": true,
+      "runtime_errors": 0
+    }
+  ],
+  "runtime_errors": 0,
+  "starter_assertion_misses": 28,
+  "status": "PASS"
+}

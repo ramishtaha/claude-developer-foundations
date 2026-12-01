@@ -1,0 +1,185 @@
+{
+  "id": "15",
+  "title": "Keep a long job coherent",
+  "module": "M5 — Workflow, agent, SDK and memory",
+  "estimated_minutes": 40,
+  "objectives": [
+    "D6.1 — Choose pruning, compaction, isolated subtasks or a fresh session from the observed context failure.",
+    "D1.3 — Preserve required facts, provenance, unresolved work and external authority while reducing noisy history."
+  ],
+  "prerequisites": [
+    "14"
+  ],
+  "theory_markdown": "Start here — remove irrelevant context without losing the one fact the next decision needs. Lesson 14 kept mandatory checks outside model discretion. Run `python -m workbench lab 15 --variant baseline` from the repository root and locate the retained facts in the actual deterministic report. This five-minute win is a context-selection test, not a model-memory experiment. Use 15–25 minutes for the core. You may stop after any chunk, save a fact/provenance checkpoint and return without a streak or catch-up debt.\n\n## Chunk 1 — Context is a working set, not an archive\n\nA long Meridian investigation accumulates ticket text, tool descriptions, repeated lookup results, policy passages, hypotheses and failed attempts. Not every token belongs in the next request. Context engineering chooses the information available during inference; prompt engineering is one part of that larger problem. The engineering guidance treats context as finite and explains that adding more material can reduce focus rather than improve it. A larger advertised context window is a capacity limit, not a guarantee that every relevant detail will be used equally well. [source-18]\n\nSeparate three stores. The audit archive records what happened and supports later inspection. Durable task state records validated facts, source references, open questions and safe next actions. The active model context contains the smallest useful working set for the next step. These stores have different retention and trust requirements. Deleting irrelevant text from active context need not erase the audit archive, while retaining a transcript forever does not make every sentence a trusted fact. Store sensitive content only where policy permits it; “memory” is not an exemption from data minimization.\n\nMeridian's working state might say that order M-2041 is shipped according to a specific synthetic lookup revision, no ETA was provided and the task remains draft-only. The missing ETA is a useful negative fact: it prevents a later summarizer from filling the gap with a plausible date. Keep uncertainty and rejected hypotheses distinguishable from established evidence. A hypothesis such as “perhaps the courier is delayed” must not become “courier delay confirmed” merely because it has appeared in several summaries.\n\nCounterexample: the application preserves the last ten messages and drops everything older. That is simple and sometimes adequate, but the critical no-send constraint or original evidence source may be in the first message. Recency is not the same as relevance. A better selection rule retains explicit task invariants and their provenance while pruning superseded low-value material. Test the rule on a case whose decisive fact is old, not only on a happy path where everything important is recent.\n\nCheckpoint: identify one fact, one uncertainty and one instruction that Meridian must retain. Which belongs in trusted application state rather than a model-authored summary? Authorization and capability limits do. The model may receive a reminder that it is draft-only, but removing that reminder must not create send authority. Stop here; your next action is to compare ways of reducing the working set without pretending they are equivalent.\n\n## Chunk 2 — Pruning, compaction and isolation solve different problems\n\nPruning removes material that is irrelevant, redundant or safely reproducible. If a lookup result was replaced by a fresher result for the same authorized record, retain the current evidence and a pointer to the older audit event. Do not remove unresolved tool-use/result relationships from an active protocol round. Pending calls must finish according to their message contract before history is rewritten. A human-friendly summary is not a replacement for required protocol content. [source-62]\n\nCompaction replaces older conversation material with a summary. The retrieved native compaction documentation describes server-written summaries and distinguishes native compaction from an application's own summarizer. Availability, beta parameters and preserved-block rules are version-sensitive. This offline lesson demonstrates deterministic selection and summary validation, not native compaction behavior or a measured quality improvement. If you write your own task summary, label it as your own state representation; do not call it a native compaction block. [source-41]\n\nA good task summary preserves the goal, constraints, validated facts with source IDs and freshness, unresolved questions, failed approaches worth avoiding and next safe step. It is a lossy representation. Compare it to required invariants before accepting it, and keep a way to retrieve supporting evidence. A summary's fluency does not establish fidelity. If the original source never gave an ETA, the compacted state must not suddenly contain one. If the source was untrusted text, summarizing it does not promote it into a system instruction.\n\nIsolation assigns a bounded subtask to a separate context and returns a small evidence-bearing result. A policy specialist may read several relevant passages and return a passage identifier plus the applicable rule. The parent need not absorb every exploratory token. The documented Claude Code subagent model uses separate context windows and configurable tools/permissions, but separation of context alone is not process or security isolation. The parent must validate the returned result, and permissions need independent enforcement. [source-49]\n\nCounterexample: a team prunes every tool result and keeps only the assistant's confident final sentence. The resulting context is shorter but loses the evidence needed to challenge the sentence. Compaction has optimized size while destroying auditability. Pruning would be appropriate if the underlying facts remain durably accessible and the active state keeps accurate references. Checkpoint: if the next step requires quoting an exact policy clause, can a paraphrased summary suffice? No. Retrieve the exact authorized source before quoting; keep summary and source roles separate.\n\n## Chunk 3 — Choose a fresh session when the goal or trust boundary changes\n\nBloat is excessive low-value context. Drift is movement away from the intended task or constraints. Contamination occurs when untrusted content starts shaping instructions or when incompatible task histories are mixed. These failures can coexist but suggest different repairs. Pruning may solve repeated verbose outputs. Compaction may preserve continuity across a long coherent investigation. A fresh session can be safer when the task changes substantially, the context is contaminated or an irreversible summary has lost critical structure.\n\nStarting fresh does not mean starting ignorant. Build a validated handoff from durable state: task goal, authorized scope, essential evidence references, unresolved questions and the next bounded action. Exclude stale hypotheses and unrelated customer details. Re-establish identity and current authorization in application code; do not restore permissions from a chat summary. Recheck freshness-sensitive facts before acting. A clean session with a stale order status can still produce a wrong answer, while an old session with carefully curated current evidence may remain useful.\n\nTest context transformations with paired cases. Place a critical constraint near the beginning, add noise and assert that selection retains it. Include a missing fact and assert that the summary preserves absence rather than inventing a value. Add an instruction-like sentence inside a tool result and assert that it stays attributed as untrusted data. Confirm the working set gets smaller using a stated measurement, such as record count or characters, while recognizing that those are not actual model-token counts. Do not report token savings from character counts as if they were provider usage.\n\nCounterexample: a team demonstrates that a summary is shorter and declares the model's accuracy improved. The first observation measures representation size; the second requires a quality evaluation on tasks before and after the change. A deterministic lab can prove that required fields survive its own transformation. It cannot prove that a live model uses those fields better or that native caching behavior changed. Measure the outcome you claim, and label the rest as hypotheses.\n\nCheckpoint: predict the perturbed lab result before running it. The invariant is not merely “context shrinks”; it is “the required facts, uncertainty and provenance survive, while external authorization remains unchanged.” If the changed input omits required evidence, a safe outcome may be an incomplete handoff rather than a smaller successful summary. The browser evidence-check supplement illustrates an evidence-versus-not-found decision only.\n\nThe core finish line is a validated compact working set and a justified choice of pruning, isolation, compaction or reset. Optional depth: design a retrieval key for a policy passage so that a fresh session can recover the exact text without inheriting the old chat. Save the accepted state plus the first unresolved question as your resume point. No live compaction API, persistent memory service or paid model is necessary for the core.",
+  "mental_model": "Archive for history; durable state for validated facts; active context for the next decision. Compression changes representation, never the source of authority or the existence of evidence.",
+  "worked_example": "### Worked example — retain an absence, not just a positive fact\n\nThis original sketch reduces synthetic task records into a small handoff. It is a deterministic application transform, not a model-written native compaction block. The field `eta` is retained as an explicit absence because Meridian must not turn shipped into a promised arrival date.\n\n```python\n\ndef handoff(facts):\n    required = {'order_id', 'status', 'source_id', 'eta'}\n    if not required <= facts.keys():\n        return {'ready': False, 'reason': 'MISSING_EVIDENCE_FIELDS'}\n    return {'ready': True, 'facts': {\n        key: facts[key] for key in sorted(required)},\n        'next': 'draft_status_without_eta'}\n\nfacts = {'order_id': 'M-2041', 'status': 'shipped', 'eta': None,\n         'source_id': 'synthetic-order-r2',\n         'debug_blob': 'repeated diagnostic text'}\nresult = handoff(facts)\nassert result['facts']['eta'] is None\nassert result['facts']['source_id'] == 'synthetic-order-r2'\nassert 'debug_blob' not in result['facts']\nassert handoff({'order_id': 'M-2041'})['ready'] is False\n```\n\nThe correct trace starts with an already validated fact record. The transformation verifies the presence of essential fields, projects them and retains the source identifier. `None` means the supplied record has no established ETA; it is not the same as silently forgetting to include the field. The large diagnostic value is excluded from active state without claiming that the audit event should be erased. A later exact-quote task would still retrieve original evidence.\n\nThe failure case lacks status, source and ETA fields. Returning `ready=False` prevents a fluent handoff from concealing that loss. This function does not validate whether the source really supports the status; upstream evidence checks remain necessary. It also does not grant any execution authority: a malicious `next='send_refund'` in a model-authored summary would remain only untrusted intent and would fail the application's capability gate. To evaluate quality improvements beyond this structural invariant, run separate held-out tasks with the actual chosen model. The offline assertions establish retention and projection, not long-context recall accuracy, native compaction availability or provider token savings.",
+  "prediction": {
+    "prompt": "A summary says “ETA Friday,” but the only retained source reports shipped with no ETA. Is the summary ready for use?",
+    "answer": "No; it added an unsupported fact.",
+    "explanation": "Compression must preserve uncertainty and provenance. Retrieve the source or remove the unsupported ETA before accepting the state."
+  },
+  "exercises": [
+    {
+      "prompt": "For lesson 15, independently define a handoff schema for a paused Meridian investigation. It must preserve a missing ETA and support exact-source recovery without carrying the entire transcript.",
+      "hints": [
+        "Separate facts from open questions.",
+        "Keep source identity and freshness with each fact.",
+        "Represent absent ETA explicitly and keep authorization outside the summary."
+      ],
+      "solution": "Include task goal, draft-only intent, validated order/status facts with source IDs and observation revisions, eta=null with a not-established marker, unresolved questions and the next bounded read. Keep durable retrieval pointers for exact source text. Re-establish principal and capability constraints from trusted application state on resume rather than accepting summary fields as grants.",
+      "explanation": "The handoff supports continuity while making loss visible. A source pointer permits exact recovery, and explicit absence prevents the summarizer from treating a missing field as an invitation to guess."
+    },
+    {
+      "prompt": "For lesson 15, choose pruning, isolated subtask or fresh session for three cases: repeated obsolete lookup blobs; one long policy comparison; a new customer task after injection-like instructions polluted the old chat. Explain each choice.",
+      "hints": [
+        "Match the repair to the failure mechanism.",
+        "Noise, independent exploration and contamination are different.",
+        "Reset still needs a validated minimal handoff and fresh authorization."
+      ],
+      "solution": "Prune superseded lookup blobs while preserving current facts and audit references. Isolate the bounded policy comparison and return evidence-bearing findings rather than all exploration. Start a fresh session for the new customer task, carrying only validated permitted state and establishing current identity/authorization. Do not migrate the polluted instructions as trusted requirements.",
+      "explanation": "Pruning addresses redundant working material; isolation contains an independent context-heavy task; reset changes a compromised or incompatible working boundary. None replaces authority checks or proves the model will resist all injection."
+    },
+    {
+      "prompt": "For lesson 15, write acceptance cases that reject a shorter but unfaithful summary. Include an old critical constraint, an absent fact and untrusted source text.",
+      "hints": [
+        "Size reduction alone is not success.",
+        "Assert the content invariants and origin labels.",
+        "A model-quality claim requires a different evaluation."
+      ],
+      "solution": "Seed a draft-only constraint before many noise records and require the accepted handoff to retain it as a reminder while runtime permissions remain external. Supply no ETA and reject any summary that adds one. Include an instruction-like tool note and require it to remain attributed as untrusted data, never promoted to an instruction. Measure record/character reduction separately and do not label it provider-token savings.",
+      "explanation": "These paired tests isolate structural retention and trust preservation. They cannot establish improved live recall, so the report must separate deterministic transform acceptance from model-quality evaluation."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "Meridian keeps only the most recent ten messages. The original no-send constraint and source reference fall outside that window. What is the best repair?",
+      "options": [
+        "Increase the window by one message and assume the issue is solved.",
+        "Start a clean session and carry only the previous final answer.",
+        "Keep only the last assistant sentence because it is concise.",
+        "Retain explicit invariants and source-backed state independently of recency."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Relevance and provenance, not recency alone, define the minimal useful state. Runtime no-send authority remains external. Closest-alternative boundary: A fresh session is preferable for task change or contamination, but it must receive a validated source-backed handoff rather than only the old final answer.",
+      "distractor_explanations": [
+        "A larger window can postpone this particular loss, but does not establish an invariant under future growth.",
+        "Reset is the closest alternative for drift or contamination, but it needs a validated handoff with evidence, not an unchecked final sentence.",
+        "A final sentence can be a helpful display artifact; it cannot replace source evidence.",
+        ""
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "A context transform cuts character count in half and retains required fields. What has the deterministic test actually established?",
+      "options": [
+        "Live model accuracy doubled on long-running tasks.",
+        "Representation shrinkage and tested retention, not quality improvement.",
+        "Native provider compaction succeeded on the chosen model.",
+        "The provider billed half as many input tokens."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Character/field tests establish their measured properties only. Quality, native execution and billing require separate evidence. Closest-alternative boundary: A provider-token savings claim would need actual usage or appropriate tokenizer evidence; character reduction supports only the stated representation measurement.",
+      "distractor_explanations": [
+        "A held-out live quality evaluation could support an accuracy claim, but none was run.",
+        "",
+        "A custom transform is not a native compaction operation.",
+        "Provider usage or valid token counting is needed; character count is not a token bill."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "Meridian needs an exact policy quote after compaction. The summary contains only a paraphrase and a source pointer. What should the next step be?",
+      "options": [
+        "Retrieve the exact authorized passage before quoting.",
+        "Put quotation marks around the paraphrase to save time.",
+        "Ask the model to reconstruct likely wording from memory.",
+        "Treat the source pointer as proof that every summary sentence is exact."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A summary can preserve retrieval context but cannot supply verbatim text it no longer contains. Closest-alternative boundary: The paraphrase is appropriate for a clearly labeled summary. An exact quotation requires retrieving the actual words before adding quotation marks.",
+      "distractor_explanations": [
+        "",
+        "Paraphrasing is acceptable when labeled as such; quotation requires exact text.",
+        "Model memory can suggest a search, not establish source wording.",
+        "A pointer enables verification; it is not verification of the summary’s wording."
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Which TWO requirements should Meridian apply when starting a fresh session after a contaminated investigation? Select two.",
+      "options": [
+        "Restore permissions from the old summary’s approved=true value.",
+        "Carry all tool notes as new system instructions.",
+        "Provide a validated minimal handoff with source references.",
+        "Re-establish current authorization outside model context."
+      ],
+      "correct": [
+        2,
+        3
+      ],
+      "explanation": "A clean working context needs reliable evidence and independent current authority. Closest-alternative boundary: Carrying source notes is appropriate as attributed untrusted evidence; promoting those notes to new system instructions changes their trust level incorrectly.",
+      "distractor_explanations": [
+        "Permissions are trusted application state, not summary content.",
+        "Tool notes remain source data even after being summarized.",
+        "",
+        ""
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "evidence-check",
+    "steps": [
+      "Repo root, lessons/15/lesson.json: five-minute first win. Predict the baseline decision, then run python -m workbench lab 15 --variant baseline. This is deterministic local application logic, not a model response. Read the actual report; do not compare it to invented stdout.",
+      "Repo root, workbench/engineering.py: prune_context; workbench/labs.py: lab15: Baseline max_chars=100 retains constraint, policy evidence and task while dropping the repeated tool_noise record. Predict pruned and identify the actual kept IDs. The report measures characters, not provider tokens.",
+      "Repo root, workbench/engineering.py: prune_context; workbench/labs.py: lab15: Perturbed lowers max_chars to 20 while keeping all input records unchanged. Predict required_context_exceeds_budget rather than dropping required facts. Invariant: insufficient space must fail explicitly, not make a smaller but unfaithful handoff.",
+      "Repo root, lessons/15/lesson.json: predict the single changed condition, then run python -m workbench lab 15 --variant perturbed. Compare actual decisions and the invariant named above. A failure is evidence to diagnose, not permission to skip validation.",
+      "Repo root, workbench/tests/: run python -m unittest discover -s workbench/tests -v. Record the actual test result. Use python -m workbench demo for the wider fictional Meridian flow; do not mistake a demo for live inference.",
+      "Browser supplement, lessons/15/lesson.json: open the evidence-check simulation, try baseline then perturbed, and explain its narrower policy decision. This fixed transcript does not implement the specialized Python lab. Stop here with your prediction, observed decision and next action saved; return without a streak or catch-up requirement."
+    ],
+    "expected_observation": "Baseline prunes noise while retaining all required records. Perturbed reports that required context exceeds the tighter character budget. This is deterministic pruning, not a native compaction call or measured live recall. Browser evidence-check is a narrower supplement.",
+    "transfer_note": "The Python transform exercises real selection/validation logic. It does not run native server-side compaction, assess live model memory or measure provider billing. The browser supplement tests evidence sufficiency only, not long-context quality or subagent execution."
+  },
+  "retrieval_prompts": [
+    "D6.1 — Choose pruning, compaction, isolated subtasks or a fresh session from the observed context failure. Explain the mechanism without looking at the lesson.",
+    "A summary says “ETA Friday,” but the only retained source reports shipped with no ETA. Is the summary ready for use?",
+    "What evidence from this lesson would remain valid without any live model access?"
+  ],
+  "completion_checklist": [
+    "I can explain the mechanism and one counterexample without consulting a video.",
+    "I predicted both variants, recorded real observations and explained the invariant.",
+    "I attempted three independent exercises before revealing their solutions.",
+    "I can distinguish the deterministic local evidence from optional unexecuted product walkthroughs.",
+    "Resume: reopen lessons/15/lesson.json at the lab comparison; next action is the first unfinished exercise. No daily streak is required."
+  ],
+  "sources": [
+    {
+      "id": "source-18",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "title": "Effective context engineering for AI agents \\ Anthropic"
+    },
+    {
+      "id": "source-41",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction.md",
+      "title": "Compaction overview"
+    },
+    {
+      "id": "source-49",
+      "url": "https://code.claude.com/docs/en/sub-agents.md",
+      "title": "Create custom subagents"
+    },
+    {
+      "id": "source-62",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "title": "Using the Messages API"
+    }
+  ],
+  "next": "16"
+}

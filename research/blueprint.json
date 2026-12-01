@@ -1,0 +1,977 @@
+{
+  "snapshot_date": "2026-12-01",
+  "course_name": "Developer Foundations",
+  "credential": "Claude Certified Developer – Foundations",
+  "exam_code": "CCDV-F",
+  "target": {
+    "effective_date": "2026-12-07",
+    "printed_version": "1.1",
+    "source_id": 4,
+    "source_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "pdf_sha256": "4e1dc064795d19cc4a495bfb81089f259eaa324fa662a364198817cbc2bc9200",
+    "item_count": 70,
+    "scored_items": 60,
+    "unscored_items": 10,
+    "minutes": 120,
+    "passing_scaled_score": 720,
+    "scale_minimum": 100,
+    "scale_maximum": 1000,
+    "base_fee_usd": 125,
+    "validity_months": 12
+  },
+  "legacy_comparison": {
+    "effective_label": "November 2026",
+    "printed_version": "1.1",
+    "source_id": 5,
+    "source_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf",
+    "pdf_sha256": "7d5f7a28304978261dcf396cf1c7b43f92a9bf417256799b015686e424db9f29",
+    "item_count": 53,
+    "minutes": 120,
+    "named_skill_count": 25,
+    "not_default_for_december_7_onward": true
+  },
+  "objective_id_warning": "D1.1 etc are course-local navigation identifiers. The updated guide has named unnumbered skills and no individual skill weights.",
+  "domains": [
+    {
+      "id": "D1",
+      "official_title": "Agents and Workflows",
+      "weight_percent": 17,
+      "legacy_weight_percent": 14.7,
+      "change_percentage_points": 2.3,
+      "tasks": [
+        {
+          "local_id": "D1.1",
+          "official_skill_heading": "Architecture and Runtime Selection",
+          "guide_page": 4,
+          "summary_original_paraphrase": "choose workflow versus agent from requirements, error tolerance, and auditability; choose orchestration, subagents, and self-hosted versus managed sandboxed runtime.",
+          "required_learning_evidence": "a decision record with alternatives and failure constraints.",
+          "suggested_lesson_ids": [
+            "L13",
+            "L26",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            17,
+            26,
+            28,
+            29,
+            64
+          ]
+        },
+        {
+          "local_id": "D1.2",
+          "official_skill_heading": "Agent SDK Construction and Hooks",
+          "guide_page": 4,
+          "summary_original_paraphrase": "build or repair SDK definitions and custom loops/harnesses; ensure mandatory actions happen in deterministic code/hooks, not merely because a prompt asks.",
+          "required_learning_evidence": "tool trace and negative enforcement tests.",
+          "suggested_lesson_ids": [
+            "L11",
+            "L14",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            26,
+            27,
+            28,
+            64,
+            65
+          ]
+        },
+        {
+          "local_id": "D1.3",
+          "official_skill_heading": "Agent Pattern Diagnosis",
+          "guide_page": 5,
+          "summary_original_paraphrase": "identify missing termination, isolation, memory, or context-management patterns from a faulty trace.",
+          "required_learning_evidence": "minimal reproduction, diagnosis, corrected trace.",
+          "suggested_lesson_ids": [
+            "L11",
+            "L13",
+            "L15",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            17,
+            32,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "official_title": "Applications and Integration",
+      "weight_percent": 20,
+      "legacy_weight_percent": 33.1,
+      "change_percentage_points": -13.1,
+      "tasks": [
+        {
+          "local_id": "D2.1",
+          "official_skill_heading": "Messages API Mechanics",
+          "guide_page": 5,
+          "summary_original_paraphrase": "construct correct messages and tool turns; handle streaming, vision, thinking, caching, structured output, stop reasons, and realtime/batch selection.",
+          "required_learning_evidence": "request/response contracts and protocol tests.",
+          "suggested_lesson_ids": [
+            "L02",
+            "L05",
+            "L07",
+            "L09",
+            "L11",
+            "L24",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            8,
+            9,
+            20,
+            21,
+            22,
+            23,
+            24,
+            30,
+            31,
+            32,
+            34,
+            62,
+            63
+          ]
+        },
+        {
+          "local_id": "D2.2",
+          "official_skill_heading": "Application Boundary and Surface Behavior",
+          "guide_page": 5,
+          "summary_original_paraphrase": "reason about instructions on different Claude surfaces, content crossing trust boundaries, schemas, and session choices.",
+          "required_learning_evidence": "a boundary diagram and cross-surface capability table.",
+          "suggested_lesson_ids": [
+            "L01",
+            "L02",
+            "L06",
+            "L09",
+            "L26",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            31,
+            43,
+            62
+          ]
+        },
+        {
+          "local_id": "D2.3",
+          "official_skill_heading": "Configuration and SDLC Integration",
+          "guide_page": 5,
+          "summary_original_paraphrase": "determine the effective configuration across CLAUDE.md, settings.json, model/prompt versions, dependencies, and CI environments.",
+          "required_learning_evidence": "reproducible config audit plus versioned prompt regression.",
+          "suggested_lesson_ids": [
+            "L20",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            44,
+            51
+          ]
+        },
+        {
+          "local_id": "D2.4",
+          "official_skill_heading": "Integration Resilience",
+          "guide_page": 5,
+          "summary_original_paraphrase": "diagnose malformed streaming handling, retry/fallback error classification, timeouts, and Files API ingestion defects.",
+          "required_learning_evidence": "fault-injected tests and safe recovery logic.",
+          "suggested_lesson_ids": [
+            "L07",
+            "L08",
+            "L09",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            19,
+            20,
+            30,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "official_title": "Claude Code",
+      "weight_percent": 8,
+      "legacy_weight_percent": 3.1,
+      "change_percentage_points": 4.9,
+      "tasks": [
+        {
+          "local_id": "D3.1",
+          "official_skill_heading": "Claude Code Operation",
+          "guide_page": 5,
+          "summary_original_paraphrase": "operate sessions and permissions on CLI, desktop, IDE, web, and mobile; understand instruction hierarchy, settings, headless/streaming operation, and built-in commands.",
+          "required_learning_evidence": "configuration reasoning tests plus an explicitly labeled actual-surface walkthrough where available.",
+          "suggested_lesson_ids": [
+            "L19",
+            "L20",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            43,
+            44,
+            45,
+            46,
+            51
+          ]
+        },
+        {
+          "local_id": "D3.2",
+          "official_skill_heading": "Claude Code Customization and Extension",
+          "guide_page": 6,
+          "summary_original_paraphrase": "select, author, and package Skills, plugins, Rules files, hooks, subagents, or slash commands for a repeatable workflow.",
+          "required_learning_evidence": "a small extension package with mechanism-selection rationale.",
+          "suggested_lesson_ids": [
+            "L21",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            47,
+            48,
+            49,
+            50,
+            52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "official_title": "Eval, Testing, and Debugging",
+      "weight_percent": 10,
+      "legacy_weight_percent": 2.6,
+      "change_percentage_points": 7.4,
+      "tasks": [
+        {
+          "local_id": "D4.1",
+          "official_skill_heading": "Evaluation Design",
+          "guide_page": 6,
+          "summary_original_paraphrase": "turn a quality objective into golden sets, regression and behavioral tests, defensible metrics, and an LLM judge calibrated against human labels.",
+          "required_learning_evidence": "held-out cases, rubric, disagreement analysis, and report.",
+          "suggested_lesson_ids": [
+            "L01",
+            "L04",
+            "L22",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            25,
+            38
+          ]
+        },
+        {
+          "local_id": "D4.2",
+          "official_skill_heading": "Failure-Mode Diagnosis",
+          "guide_page": 6,
+          "summary_original_paraphrase": "distinguish integration defects from hallucination, refusal, under-acting, context loss, format drift, and inconsistency; choose a causal recovery rather than a cosmetic retry.",
+          "required_learning_evidence": "categorized failures and targeted fixes.",
+          "suggested_lesson_ids": [
+            "L08",
+            "L23",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            19,
+            38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "official_title": "Model Selection and Optimization",
+      "weight_percent": 12,
+      "legacy_weight_percent": 16.8,
+      "change_percentage_points": -4.8,
+      "tasks": [
+        {
+          "local_id": "D5.1",
+          "official_skill_heading": "Generation Mechanics and Model Options",
+          "guide_page": 6,
+          "summary_original_paraphrase": "explain tokens, context, sampling/non-determinism, thinking, and effort as causes of observable behavior.",
+          "required_learning_evidence": "annotated experiments and explicit limits on conclusions.",
+          "suggested_lesson_ids": [
+            "L03",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "local_id": "D5.2",
+          "official_skill_heading": "Model Tier Selection and Release Planning",
+          "guide_page": 6,
+          "summary_original_paraphrase": "justify quality/latency/cost tradeoffs under binding constraints; regression-test model changes.",
+          "required_learning_evidence": "measured comparison rather than a universal “best model” claim.",
+          "suggested_lesson_ids": [
+            "L03",
+            "L23",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            35,
+            36,
+            37
+          ]
+        },
+        {
+          "local_id": "D5.3",
+          "official_skill_heading": "Cost Diagnosis and Optimization",
+          "guide_page": 6,
+          "summary_original_paraphrase": "identify dominant cost drivers, place single/layered/rolling cache breakpoints, choose batches and budgets, and calculate impacts.",
+          "required_learning_evidence": "usage-based cost worksheet, cache trace, and budget assertions.",
+          "suggested_lesson_ids": [
+            "L24",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            21,
+            22,
+            33,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "official_title": "Prompt and Context Engineering",
+      "weight_percent": 15,
+      "legacy_weight_percent": 11,
+      "change_percentage_points": 4,
+      "tasks": [
+        {
+          "local_id": "D6.1",
+          "official_skill_heading": "Context Management for Long-Running Sessions",
+          "guide_page": 7,
+          "summary_original_paraphrase": "diagnose bloat/drift and choose compaction, pruning, subagent isolation, or a fresh session.",
+          "required_learning_evidence": "controlled before/after context trace.",
+          "suggested_lesson_ids": [
+            "L15",
+            "L19",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            18,
+            41,
+            45,
+            49
+          ]
+        },
+        {
+          "local_id": "D6.2",
+          "official_skill_heading": "Prompt Revision",
+          "guide_page": 7,
+          "summary_original_paraphrase": "use regression failures to improve clarity, instruction placement, examples, output constraints, and input sanitization.",
+          "required_learning_evidence": "prompt diff plus held-out result comparison.",
+          "suggested_lesson_ids": [
+            "L04",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            18,
+            25
+          ]
+        },
+        {
+          "local_id": "D6.3",
+          "official_skill_heading": "Structured Output and Defensive Parsing",
+          "guide_page": 7,
+          "summary_original_paraphrase": "combine schema/response validation and safe fallback parsing without trusting confident text.",
+          "required_learning_evidence": "invalid, truncated, refusal, missing-field and unexpected-type tests.",
+          "suggested_lesson_ids": [
+            "L05",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            23
+          ]
+        },
+        {
+          "local_id": "D6.4",
+          "official_skill_heading": "Grounding and Source Citation",
+          "guide_page": 7,
+          "summary_original_paraphrase": "answer from supplied material with traceable citations and an explicit not-found outcome; choose full context versus retrieval from corpus size, cost, and freshness.",
+          "required_learning_evidence": "citation audit, absent-answer case, and retrieval decision.",
+          "suggested_lesson_ids": [
+            "L06",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "official_title": "Security and Safety",
+      "weight_percent": 8,
+      "legacy_weight_percent": 8.1,
+      "change_percentage_points": -0.1,
+      "tasks": [
+        {
+          "local_id": "D7.1",
+          "official_skill_heading": "Prompt Injection and Jailbreak Defense",
+          "guide_page": 7,
+          "summary_original_paraphrase": "trace exposure from untrusted content and layer defenses against leakage and unintended actions.",
+          "required_learning_evidence": "adversarial corpus with blocked side effects.",
+          "suggested_lesson_ids": [
+            "L25",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            39,
+            57
+          ]
+        },
+        {
+          "local_id": "D7.2",
+          "official_skill_heading": "Deterministic Guardrails and Least Privilege",
+          "guide_page": 7,
+          "summary_original_paraphrase": "enforce sensitive/destructive boundaries with application authorization, restrictive tools, and deterministic hooks.",
+          "required_learning_evidence": "deny-path tests that remain effective when the model proposes a forbidden action.",
+          "suggested_lesson_ids": [
+            "L12",
+            "L14",
+            "L25",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            27,
+            39,
+            46,
+            47,
+            65
+          ]
+        },
+        {
+          "local_id": "D7.3",
+          "official_skill_heading": "API Key and Credential Handling",
+          "guide_page": 7,
+          "summary_original_paraphrase": "keep credentials server-side; distinguish workspace and admin scope; separate environments and demonstrate rotation/access monitoring.",
+          "required_learning_evidence": "sanitized configuration, redaction tests, and key-lifecycle runbook.",
+          "suggested_lesson_ids": [
+            "L18",
+            "L25",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            40,
+            56,
+            57
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "official_title": "Tools and MCP",
+      "weight_percent": 10,
+      "legacy_weight_percent": 10.6,
+      "change_percentage_points": -0.6,
+      "tasks": [
+        {
+          "local_id": "D8.1",
+          "official_skill_heading": "Tool Design and Response Shaping",
+          "guide_page": 8,
+          "summary_original_paraphrase": "build clear function schemas/descriptions, concise actionable results, errors, client/server execution choice, approvals, and an efficient tool set.",
+          "required_learning_evidence": "schema validation and recovery tests.",
+          "suggested_lesson_ids": [
+            "L10",
+            "L12",
+            "L17",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            9,
+            63
+          ]
+        },
+        {
+          "local_id": "D8.2",
+          "official_skill_heading": "MCP Server Development and Integration",
+          "guide_page": 8,
+          "summary_original_paraphrase": "author and connect tools, resources and prompts; choose stdio versus HTTP and handle authentication.",
+          "required_learning_evidence": "real local protocol round-trip plus documented remote-auth design.",
+          "suggested_lesson_ids": [
+            "L16",
+            "L17",
+            "L18",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            53,
+            54,
+            55,
+            56,
+            57
+          ]
+        },
+        {
+          "local_id": "D8.3",
+          "official_skill_heading": "Capability Mechanism Selection",
+          "guide_page": 8,
+          "summary_original_paraphrase": "choose built-in tool, custom tool, Skill or MCP from capability location, ownership, discovery and invocation.",
+          "required_learning_evidence": "decision matrix applied to several concrete needs.",
+          "suggested_lesson_ids": [
+            "L16",
+            "L18",
+            "L21",
+            "L26",
+            "L27"
+          ],
+          "official_blueprint_source_id": 4,
+          "supporting_source_ids": [
+            48,
+            50,
+            52,
+            53
+          ]
+        }
+      ]
+    }
+  ],
+  "proposed_modules": [
+    {
+      "id": "M1",
+      "title": "First win and the mental model",
+      "lesson_ids": [
+        "L01",
+        "L02",
+        "L03"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Prompt and output engineering",
+      "lesson_ids": [
+        "L04",
+        "L05",
+        "L06"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Integration that survives failure",
+      "lesson_ids": [
+        "L07",
+        "L08",
+        "L09"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Useful tools under hard limits",
+      "lesson_ids": [
+        "L10",
+        "L11",
+        "L12"
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Workflow, agent, SDK and memory",
+      "lesson_ids": [
+        "L13",
+        "L14",
+        "L15"
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "MCP as a reusable boundary",
+      "lesson_ids": [
+        "L16",
+        "L17",
+        "L18"
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "Claude Code as an engineering tool",
+      "lesson_ids": [
+        "L19",
+        "L20",
+        "L21"
+      ]
+    },
+    {
+      "id": "M8",
+      "title": "Prove quality; then optimize",
+      "lesson_ids": [
+        "L22",
+        "L23",
+        "L24"
+      ]
+    },
+    {
+      "id": "M9",
+      "title": "Secure delivery and readiness",
+      "lesson_ids": [
+        "L25",
+        "L26",
+        "L27"
+      ]
+    }
+  ],
+  "proposed_lessons": [
+    {
+      "id": "L01",
+      "module_id": "M1",
+      "title": "A working ticket triage in five minutes",
+      "visible_result": "Run an explicitly synthetic offline fixture; inspect input → request → response → validated result",
+      "task_ids": [
+        "D2.2",
+        "D4.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L02",
+      "module_id": "M1",
+      "title": "Messages are a protocol, not a chat transcript",
+      "visible_result": "Build a stateless multi-turn request; compare raw HTTP to the client SDK",
+      "task_ids": [
+        "D2.1",
+        "D2.2"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L03",
+      "module_id": "M1",
+      "title": "Tokens, models and thinking budgets",
+      "visible_result": "Estimate a request budget; justify a model/effort choice and describe non-determinism",
+      "task_ids": [
+        "D5.1",
+        "D5.2"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L04",
+      "module_id": "M2",
+      "title": "Revise a prompt from failures",
+      "visible_result": "Improve a weak triage prompt with explicit instructions, placement and examples",
+      "task_ids": [
+        "D6.2",
+        "D4.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L05",
+      "module_id": "M2",
+      "title": "Make the output safe for code",
+      "visible_result": "Reject malformed/truncated/refused output and validate a schema",
+      "task_ids": [
+        "D6.3",
+        "D2.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L06",
+      "module_id": "M2",
+      "title": "Answers with evidence, including “not found”",
+      "visible_result": "Compare full-context and retrieval routes; verify original policy citations",
+      "task_ids": [
+        "D6.4",
+        "D2.2"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L07",
+      "module_id": "M3",
+      "title": "Reconstruct a complete stream",
+      "visible_result": "Assemble multi-block SSE; distinguish block-end, message-end and truncation",
+      "task_ids": [
+        "D2.1",
+        "D2.4"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L08",
+      "module_id": "M3",
+      "title": "Retries are a policy, not a reflex",
+      "visible_result": "Classify invalid/auth/rate/overload/timeout failures; cap retries and preserve traces",
+      "task_ids": [
+        "D2.4",
+        "D4.2"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L09",
+      "module_id": "M3",
+      "title": "Files, images and application boundaries",
+      "visible_result": "Validate ingestion types/lifecycle, inspect image/file request shapes, protect sessions",
+      "task_ids": [
+        "D2.1",
+        "D2.2",
+        "D2.4"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L10",
+      "module_id": "M4",
+      "title": "Design an order lookup the model can use",
+      "visible_result": "Implement a precise schema, description, minimal result and recoverable errors",
+      "task_ids": [
+        "D8.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L11",
+      "module_id": "M4",
+      "title": "Own the tool loop",
+      "visible_result": "Correlate tool IDs/results, preserve turns, cap iterations and detect non-progress",
+      "task_ids": [
+        "D1.2",
+        "D1.3",
+        "D2.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L12",
+      "module_id": "M4",
+      "title": "Approval is code",
+      "visible_result": "Add authorization and deny unsafe action proposals independent of model instructions",
+      "task_ids": [
+        "D7.2",
+        "D8.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L13",
+      "module_id": "M5",
+      "title": "Choose the smallest reliable architecture",
+      "visible_result": "Implement a bounded workflow; compare a dynamic agent and runtime alternatives",
+      "task_ids": [
+        "D1.1",
+        "D1.3"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L14",
+      "module_id": "M5",
+      "title": "Build an Agent SDK worker with hooks",
+      "visible_result": "Inspect SDK events and enforce a required check outside model discretion",
+      "task_ids": [
+        "D1.2",
+        "D7.2"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L15",
+      "module_id": "M5",
+      "title": "Keep a long job coherent",
+      "visible_result": "Prune noisy tools, isolate a subtask, compare compaction and fresh-session criteria",
+      "task_ids": [
+        "D1.3",
+        "D6.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L16",
+      "module_id": "M6",
+      "title": "Understand host, client, server and transport",
+      "visible_result": "Trace tools/resources/prompts and choose stdio versus Streamable HTTP",
+      "task_ids": [
+        "D8.2",
+        "D8.3"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L17",
+      "module_id": "M6",
+      "title": "Ship a local MCP order service",
+      "visible_result": "Run a real deterministic local client/server tool round-trip with synthetic data",
+      "task_ids": [
+        "D8.2",
+        "D8.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L18",
+      "module_id": "M6",
+      "title": "Design remote access without leaking tokens",
+      "visible_result": "Explain auth, minimal scopes and remote threats; compare MCP to other mechanisms",
+      "task_ids": [
+        "D8.2",
+        "D8.3",
+        "D7.3"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L19",
+      "module_id": "M7",
+      "title": "Operate sessions, memory and permissions",
+      "visible_result": "Inspect instruction loading and safe modes; contrast documented product surfaces",
+      "task_ids": [
+        "D3.1",
+        "D6.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L20",
+      "module_id": "M7",
+      "title": "Make configuration reproducible",
+      "visible_result": "Resolve scopes/precedence, pin dependencies/model/prompt revisions, add CI checks",
+      "task_ids": [
+        "D2.3",
+        "D3.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L21",
+      "module_id": "M7",
+      "title": "Package a repeatable workflow",
+      "visible_result": "Select and author a Skill, rules, hook and subagent; explain plugin packaging",
+      "task_ids": [
+        "D3.2",
+        "D8.3"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L22",
+      "module_id": "M8",
+      "title": "Golden cases and calibrated judges",
+      "visible_result": "Separate deterministic tests from quality evals; compare judge labels to human labels",
+      "task_ids": [
+        "D4.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L23",
+      "module_id": "M8",
+      "title": "Diagnose traces and model regressions",
+      "visible_result": "Distinguish transport/model/context/tool failures and defend a release decision",
+      "task_ids": [
+        "D4.2",
+        "D5.2"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L24",
+      "module_id": "M8",
+      "title": "Optimize the measured bottleneck",
+      "visible_result": "Analyze input/output/cache usage, layered/rolling breakpoints, batching and budgets",
+      "task_ids": [
+        "D5.3",
+        "D2.1"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L25",
+      "module_id": "M9",
+      "title": "Threat-model the complete workbench",
+      "visible_result": "Attack untrusted policies/tool results; exercise deny paths and credential lifecycle",
+      "task_ids": [
+        "D7.1",
+        "D7.2",
+        "D7.3"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L26",
+      "module_id": "M9",
+      "title": "Run the right capability on the right route",
+      "visible_result": "Audit provider compatibility; distinguish custom harness, Agent SDK, managed runtime and cloud platforms",
+      "task_ids": [
+        "D1.1",
+        "D2.2",
+        "D8.3"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    },
+    {
+      "id": "L27",
+      "module_id": "M9",
+      "title": "Capstone review and independent readiness",
+      "visible_result": "Demonstrate the full build; diagnose unseen failures; complete original scenario assessments",
+      "task_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D2.4",
+        "D3.1",
+        "D3.2",
+        "D4.1",
+        "D4.2",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D6.4",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D8.1",
+        "D8.2",
+        "D8.3"
+      ],
+      "implementation_status": "proposed-not-implemented-by-research"
+    }
+  ],
+  "counts": {
+    "domains": 8,
+    "updated_named_skills": 24,
+    "modules": 9,
+    "lessons": 27
+  },
+  "acceptance_status": "Research/design contract only. No lesson implementation or live-provider verification is implied."
+}

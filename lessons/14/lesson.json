@@ -1,0 +1,180 @@
+{
+  "id": "14",
+  "title": "Build an Agent SDK worker with hooks",
+  "module": "M5 — Workflow, agent, SDK and memory",
+  "estimated_minutes": 40,
+  "objectives": [
+    "D1.2 — Map Agent SDK events and hook decisions to a bounded worker design without confusing a custom harness with native execution.",
+    "D7.2 — Enforce mandatory checks in deterministic application code and cover bypass, missing-evidence and hook-failure cases."
+  ],
+  "prerequisites": [
+    "13"
+  ],
+  "theory_markdown": "Start here — make a required policy check survive a worker that never volunteers to perform it. After lesson 13, you have chosen control flow and runtime ownership. Run `python -m workbench lab 14 --variant baseline` from the repository root and identify the required-check decision in the actual report. This five-minute win uses real deterministic application logic. Native Agent SDK operation is an optional documentation walkthrough here, not a claim that the SDK or a live Claude worker ran. The core takes 15–25 minutes; leave installation and live experiments until explicitly authorized.\n\n## Chunk 1 — Know what the SDK supplies and what you still own\n\nThe Agent SDK embeds Claude Code's agent capabilities in a Python or TypeScript application, in a process the application operator runs. It supplies an agent loop and capabilities such as tools, permissions, sessions and hooks. A Messages client SDK gives API access at a different abstraction level; a custom loop built around that client is not evidence that the native Agent SDK executed. Managed Agents is another arrangement, with a hosted harness. These names matter because each implies different owners for process execution, built-in capabilities and configuration. [source-64]\n\nA worker specification should name its purpose, available tools, permissions, working context, session policy, budget and completion contract. Meridian's worker reads synthetic order evidence and prepares a draft. It does not need a general shell, access to unrelated directories or credentials capable of sending messages. An SDK's convenient built-ins can be useful for a coding worker but unnecessarily broad for a support worker. Start with the capability set the task needs, then separately test each enforcement path. “The framework handles permissions” is not a sufficient explanation of your application's object-level rules.\n\nHooks attach code to lifecycle events. A pre-tool event occurs before the proposed operation; a post-tool event receives the outcome; a stop event observes an attempted end of execution. The documented SDK hook flow collects registered hooks, filters matchers, invokes callbacks and interprets their returned decisions. A callback can deny a proposed operation or contribute context, depending on the supported event and output shape. Hook registration and return semantics are versioned interface details, so pin and test the installed version before making a native behavior claim. [source-65]\n\nCounterexample: a team writes a function named `before_tool` but never registers it with the worker. Unit tests call the function directly and pass, while live execution bypasses it entirely. The policy predicate may be correct, but integration is unproven. Native acceptance needs an observed denied tool event through the actual configured worker, with evidence that the executor did not run. The offline lab instead proves its own application wrapper; it must not borrow credibility from an SDK-shaped function name.\n\nCheckpoint: state which part of your current evidence is a pure policy test, which is an application integration test and which would require a native SDK run. Stop here if needed. Resume at the distinction between “before a tool” and “required even if no tool is called.”\n\n## Chunk 2 — Required checks cannot depend on model initiative\n\nMeridian requires a current policy snapshot before publishing a draft. Asking the worker to fetch the snapshot first is useful guidance, but the requirement is not guaranteed if the model answers directly, calls an unexpected tool or stops early. A pre-tool hook runs only when a matching tool event occurs. If the model emits a final answer without that event, the hook may never run. A mandatory task-level check therefore belongs in application code before the worker starts, at final publication, or both, depending on freshness requirements.\n\nUse the application to obtain and validate the policy snapshot. Pass a safe reference or minimal content to the worker. At completion, verify that the output is bound to the permitted snapshot and task, and withhold publication if mandatory evidence is missing. A pre-tool hook remains useful as a second layer guarding sensitive operations, but it cannot manufacture a task-level guarantee solely by hoping the matching event happens. Separate “the model mentioned policy” from “the application verified the required policy revision.”\n\nFreshness creates a temporal issue. A check at worker start proves what was true then, not necessarily what is true at publication. If the policy can change during a long run and stale output is unsafe, revalidate at the final boundary or bind publication to an immutable approved snapshot. Store the check result outside the model's editable text. A model-written statement saying `checked=true` is no more authoritative than the approval boolean from lesson 12.\n\nCounterexample: a pre-tool callback asks another model whether the call looks safe and labels the answer deterministic enforcement. That callback contains a probabilistic assessment. It can supply an advisory signal, but a guaranteed boundary requires executable checks over trusted state. Similarly, a callback that logs “denied” but returns no blocking decision may allow normal permission handling to proceed. The documented example distinguishes an explicit denial from an empty object that makes no decision. Read return values as control signals, not as comments. [source-65]\n\nCheckpoint: if the worker never calls any tool, does the mandatory policy check still happen? In a correctly designed application wrapper, yes: startup and publication code own the requirement. If the check is unavailable, fail closed for publication while preserving a safe incomplete draft where appropriate. The offline baseline and perturbation should make that application boundary visible without requiring a model to cooperate.\n\n## Chunk 3 — Match the whole authority surface, then test failures\n\nA hook matcher narrows which operations invoke a callback. That can improve clarity and performance, but it can also leave alternate paths unguarded. The documentation warns that a Write/Edit matcher does not block a shell command writing the same file. The protected object, not just the friendly tool name, defines the security requirement. Remove unnecessary alternate capabilities, add sandbox restrictions where applicable and enforce authorization in the actual service implementation so that an unguarded tool alias cannot bypass it. [source-65]\n\nFor Meridian, choose a narrow custom tool with a shared dispatcher rather than a general command runner. The dispatcher validates arguments, resolves trusted identity and denies prohibited actions. A hook can add audit metadata or a second admission check, but the service remains safe if a client invokes it through another route. This is defense in depth: distinct controls cover different failure modes. Repeating the same prompt in several places is not equivalent layering because every copy relies on the same model obedience.\n\nTest startup failure, direct completion without tools, disallowed tool names, missing policy evidence, wrong policy revision and callback exceptions. Decide how timeouts affect admission. For a protected action, an unknown or failed authorization result should not fall through to allow. For optional telemetry, a logging outage may have a different policy; document that choice instead of using one global exception handler for every hook. A hook exception should not be transformed into success merely to keep the conversation moving.\n\nCounterexample: a test asserts that the hook emitted an audit line but never observes the protected executor. The test proves the log path, not prevention. Instrument a synthetic executor count and assert that it remains unchanged for denied actions. Also test a permitted draft path, since a worker that denies everything is secure only in the trivial and useless sense. Keep sensitive values out of audit output: a correlation identifier, decision code and policy revision usually explain the event without dumping tickets or credentials.\n\nCheckpoint: predict the perturbed application's final publication decision. The invariant is that no publishable draft bypasses the mandatory check, even if the proposal claims that the check already happened. Native SDK deep dive, optional and unexecuted: inspect how your pinned version registers a PreToolUse callback and consumes its explicit denial object; then design a real denied-tool integration test before any live use. Do not install dependencies, call a paid model or weaken permissions merely to complete the core. Save the failed case and next boundary check as your resume point. There is no streak and no requirement to finish the optional native experiment today.",
+  "mental_model": "Application lifecycle guarantees what must always happen. Pre-tool hooks guard matching attempted operations. Prompts advise the model; deterministic gates decide whether the application may publish or execute.",
+  "worked_example": "### Worked example — mandatory wrapper plus optional SDK mapping\n\nThe executable concept is a wrapper that runs even when the proposed worker output contains no tools. These are original fictional values. The code demonstrates deterministic publication admission, not a native SDK session or an authentic model event stream.\n\n```python\n\ndef publishable(checked_revision, worker_result):\n    if checked_revision is None:\n        return False\n    return (worker_result.get('policy_revision') == checked_revision\n            and worker_result.get('kind') == 'draft')\n\nassert publishable('policy-r4', {\n    'kind': 'draft', 'policy_revision': 'policy-r4'}) is True\nassert publishable(None, {\n    'kind': 'draft', 'policy_revision': 'policy-r4',\n    'checked': True}) is False\nassert publishable('policy-r4', {\n    'kind': 'draft', 'policy_revision': 'policy-r3'}) is False\n```\n\nThe correct trace is application obtains and validates policy revision r4 → worker proposes a draft → application compares its trusted revision with the output's claimed revision → publication remains draft-only. The missing-check failure has no trusted revision at all. Adding `checked=True` to model-controlled output does not repair the missing trusted fact. The stale-revision failure proves that presence of some policy reference is not enough.\n\nFor the optional native SDK mapping, a PreToolUse callback receives event input, tool-use ID and context. An explicit deny response uses the documented control object shape: `hookSpecificOutput` contains `hookEventName: 'PreToolUse'`, `permissionDecision: 'deny'` and a brief `permissionDecisionReason`. Returning an empty object means no decision, not a guaranteed denial. Register the callback with the pinned SDK's matcher mechanism and verify a real denied operation before relying on it. This paragraph describes the documented interface; it is not a claim of executed SDK code. [source-65]\n\nThe wrapper shown above is intentionally incomplete as a production content validator: matching a revision string does not prove every sentence is grounded. A complete application resolves real evidence, validates the draft's claim/source relationship, enforces identity and retains the no-send capability boundary. The wrapper isolates one mandatory-check invariant so that the negative tests have a clear meaning. A native hook integration test would add different evidence: callback registration, event delivery, returned-decision consumption and absence of the protected effect in the actual worker runtime.",
+  "prediction": {
+    "prompt": "A policy check exists only in a lookup-tool PreToolUse hook. The worker answers without calling that tool. Has the application guaranteed the required check?",
+    "answer": "No.",
+    "explanation": "A hook cannot run for an event that never occurs. Required task-level checks belong in deterministic application lifecycle code."
+  },
+  "exercises": [
+    {
+      "prompt": "For lesson 14, independently design mandatory evidence enforcement when a worker may answer without any tools. Give startup, publication and failed-check behaviors.",
+      "hints": [
+        "Do not rely on the model selecting a tool.",
+        "Keep the trusted check result outside model-editable content.",
+        "Bind final publication to current validated evidence."
+      ],
+      "solution": "Application startup obtains a permitted immutable policy snapshot or reports an incomplete task. The worker receives only necessary evidence. Publication code verifies required evidence exists, belongs to the task and satisfies the chosen freshness policy; it rejects model-provided checked flags as authority. If the check fails, preserve a clearly incomplete permitted draft and do not publish a successful recommendation.",
+      "explanation": "A pre-tool callback is useful for attempted tool operations but cannot guarantee a check on a no-tool answer. Lifecycle enforcement covers that missing event and publication revalidation handles freshness."
+    },
+    {
+      "prompt": "For lesson 14, a Write/Edit hook blocks private-file edits, but the worker can write the same file through a shell tool. Specify two independent corrections and the negative integration test.",
+      "hints": [
+        "Protect the object across all entry paths.",
+        "Remove capabilities the task does not need.",
+        "Assert absence of the file effect, not only a hook log."
+      ],
+      "solution": "Remove shell access from this support worker and restrict filesystem/service permissions so the protected object cannot be changed through alternate routes. Keep pre-execution checks in every necessary write implementation. Submit a synthetic shell-equivalent forbidden proposal through the configured application and verify denial plus unchanged protected state; separately test a permitted draft write.",
+      "explanation": "A name matcher covers names, not every possible effect. Capability reduction and underlying resource enforcement address bypass independently. A native SDK test is required before claiming the same result for an actual installed SDK worker. [source-65]"
+    },
+    {
+      "prompt": "For lesson 14, distinguish an authorization-hook timeout from an optional metrics-hook timeout. Define safe outcomes and evidence without claiming all hooks must share one exception policy.",
+      "hints": [
+        "Which failure affects permission to execute?",
+        "A missing authorization answer cannot become allow.",
+        "Optional telemetry may be buffered or dropped under a documented policy."
+      ],
+      "solution": "On authorization timeout, deny the protected operation, mark the task incomplete and record a sanitized decision reason. On optional metrics timeout, continue only if the application’s documented audit requirements permit it; buffer or drop that metric with a visible operational signal. Test both paths separately and verify protected execution count stays zero after the authorization failure.",
+      "explanation": "Fail-closed is required for uncertain authority. Optional observability has different availability tradeoffs, unless regulation or application policy makes that audit mandatory too. The distinction follows the role of the check, not the event name alone."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "A Meridian worker has a correct policy predicate tested directly, but the callback was never registered with the SDK. What does the passing test establish?",
+      "options": [
+        "Native hook event delivery and denied execution are verified.",
+        "The service-layer predicate protects all native entry paths already.",
+        "The model is guaranteed to remember the required policy.",
+        "Only the predicate’s tested behavior, not native integration."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A pure function test cannot establish registration, event delivery or control-result consumption. Closest-alternative boundary: A service-layer guarantee would be defensible if every native entry path had been observed invoking that gate; direct predicate tests alone do not show that integration.",
+      "distractor_explanations": [
+        "That needs a real configured native worker test observing the protected effect.",
+        "A correctly installed service-layer gate could provide that protection, but direct predicate unit tests do not establish that any worker entry path calls it.",
+        "Model memory is unrelated to whether executable policy was registered.",
+        ""
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "A required policy lookup lives only in a pre-lookup hook. The worker emits a direct final draft. Which change guarantees the task-level check?",
+      "options": [
+        "Enforce required checks in the application lifecycle.",
+        "Require a policy-tool call in the worker’s opening prompt.",
+        "Move evidence validation into the lookup’s post-tool completion hook.",
+        "Accept checked=true only when the draft names a policy revision."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Application startup/publication gates execute independently of whether the model chooses any tool, so they can require trusted policy evidence before accepting a draft. The closest alternative, a post-tool hook, is appropriate for validating the result of a lookup that actually occurred. It cannot guarantee a task-level check on the stated no-tool path; a model-written flag and revision do not supply trusted evidence either.",
+      "distractor_explanations": [
+        "",
+        "A prompt can encourage the desired lookup but cannot guarantee that the model emits the matching event. Prompt guidance is appropriate for improving tool choice when deterministic lifecycle enforcement already guarantees the required check.",
+        "A post-tool hook also requires the lookup to occur, which this direct-answer path skips. It is the right place to validate or audit an actual lookup result, not the sole enforcement point for a check required on every task.",
+        "A model can emit both checked=true and a plausible revision without performing the check. A check record can become evidence only when application code independently verifies its trusted origin, task binding and required freshness; naming a revision alone does none of that."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "A callback logs “denied” and returns an empty object to the documented SDK hook interface. What should the reviewer conclude?",
+      "options": [
+        "The log string deterministically blocks execution.",
+        "The logged denial is sufficient because ordinary permission rules remain active.",
+        "No blocking decision was returned; ordinary permissions still apply.",
+        "The application has completed a native deny-path test."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The documented empty object makes no decision. Return the explicit denial structure and test its actual consumption. [source-65] Closest-alternative boundary: Other permission rules might independently deny the call, but relying on them requires their own tested policy. The callback’s empty object makes no blocking decision.",
+      "distractor_explanations": [
+        "Log wording records text; an explicit control signal is required.",
+        "Other permission rules may independently deny the operation, but the callback’s empty return does not itself enforce the intended denial.",
+        "",
+        "Native prevention needs configured execution evidence and an unchanged protected effect."
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Meridian wants a deny-path test that remains useful if the worker ignores every prompt. Which TWO assertions are required? Select two.",
+      "options": [
+        "The audit record contains the intended denied reason code.",
+        "A forbidden proposal receives a deterministic denial.",
+        "The private executor’s effect counter remains unchanged.",
+        "The callback asks a model judge whether the request sounds safe."
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "The gate decision and absence of the effect are independent of model obedience. Closest-alternative boundary: A denied audit reason is useful to test after enforcement exists; it cannot replace observing that the protected executor stayed idle.",
+      "distractor_explanations": [
+        "A reason-code assertion is useful observability coverage, but without a gate decision and absence of the effect it cannot establish prevention.",
+        "",
+        "",
+        "A judge can be an advisory risk signal but is not deterministic object authorization."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "tool-allowlist",
+    "steps": [
+      "Repo root, lessons/14/lesson.json: five-minute first win. Predict the baseline decision, then run python -m workbench lab 14 --variant baseline. This is deterministic local application logic, not a model response. Read the actual report; do not compare it to invented stdout.",
+      "Repo root, workbench/core.py: required_check; workbench/labs.py: lab14: Baseline completed_checks contains policy_check. Predict guard_allows under fixed draft-only authority. Read the explicit enforcement label: local deterministic guard, not Agent SDK.",
+      "Repo root, workbench/core.py: required_check; workbench/labs.py: lab14: Perturbed removes policy_check without changing the proposed action. Predict guard_denies with a missing-required-check error. Invariant: the application gate cannot be bypassed by a claim in model text. Native SDK installation/events remain optional and unexecuted.",
+      "Repo root, lessons/14/lesson.json: predict the single changed condition, then run python -m workbench lab 14 --variant perturbed. Compare actual decisions and the invariant named above. A failure is evidence to diagnose, not permission to skip validation.",
+      "Repo root, workbench/tests/: run python -m unittest discover -s workbench/tests -v. Record the actual test result. Use python -m workbench demo for the wider fictional Meridian flow; do not mistake a demo for live inference.",
+      "Browser supplement, lessons/14/lesson.json: open the tool-allowlist simulation, try baseline then perturbed, and explain its narrower policy decision. This fixed transcript does not implement the specialized Python lab. Stop here with your prediction, observed decision and next action saved; return without a streak or catch-up requirement."
+    ],
+    "expected_observation": "Baseline guard_allows requires the supplied completed policy check. Perturbed guard_denies rejects its absence. This local trusted-input predicate does not itself fetch or attest a policy document and is not an SDK worker. Browser allowlist is supplemental only.",
+    "transfer_note": "The Python lab supplies deterministic enforcement evidence. Native Agent SDK event shapes and registration are documentation-grounded walkthroughs only unless a separate authorized run records the actual version and deny-path result. A prompt or model-based hook alone is not a hard boundary."
+  },
+  "retrieval_prompts": [
+    "D1.2 — Map Agent SDK events and hook decisions to a bounded worker design without confusing a custom harness with native execution. Explain the mechanism without looking at the lesson.",
+    "A policy check exists only in a lookup-tool PreToolUse hook. The worker answers without calling that tool. Has the application guaranteed the required check?",
+    "What evidence from this lesson would remain valid without any live model access?"
+  ],
+  "completion_checklist": [
+    "I can explain the mechanism and one counterexample without consulting a video.",
+    "I predicted both variants, recorded real observations and explained the invariant.",
+    "I attempted three independent exercises before revealing their solutions.",
+    "I can distinguish the deterministic local evidence from optional unexecuted product walkthroughs.",
+    "Resume: reopen lessons/14/lesson.json at the lab comparison; next action is the first unfinished exercise. No daily streak is required."
+  ],
+  "sources": [
+    {
+      "id": "source-64",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview.md",
+      "title": "Agent SDK overview"
+    },
+    {
+      "id": "source-65",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "title": "Intercept and control agent behavior with hooks"
+    },
+    {
+      "id": "source-4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    }
+  ],
+  "next": "15"
+}

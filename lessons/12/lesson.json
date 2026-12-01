@@ -1,0 +1,180 @@
+{
+  "id": "12",
+  "title": "Approval is code",
+  "module": "M4 — Useful tools under hard limits",
+  "estimated_minutes": 40,
+  "objectives": [
+    "D7.2 — Enforce least privilege and deny unsafe action proposals independently of model instructions.",
+    "D8.1 — Separate read, draft, approval and execution contracts and test denied side effects."
+  ],
+  "prerequisites": [
+    "11"
+  ],
+  "theory_markdown": "Start here — make a forged approval fail. After lesson 11, the tool loop can carry a proposal correctly; correctness of transport does not make the proposal authorized. Run `python -m workbench lab 12 --variant baseline` from the repository root. In five minutes, identify the action, principal and gate decision in the actual local report. The core takes 15–25 minutes; optional depth can wait. Meridian prepares a support action draft, never sends a real refund or message. Any mutation counters in this lesson refer only to synthetic local test state.\n\n## Chunk 1 — Intent, identity and permission are different facts\n\nA customer can ask for a refund. A model can propose a refund. A support agent can review a draft. None of those statements automatically establishes that the application may execute a payment operation. Intent answers what someone wants. Authentication establishes the principal associated with a request. Authorization decides whether that principal may perform this operation on this object under current policy. A tool description is not an authentication mechanism, and a persuasive explanation is not an authorization record.\n\nTrace Meridian's boundary as ticket text → model proposal → application gate → draft store. Ticket text is untrusted input. The model may read it to understand the requested help, but cannot use it as a source of privileges. Trusted session state supplies the principal and tenant. Application code resolves the target order and checks the permitted action. For a draft-only worker, the strongest simple boundary is to expose no execution capability at all: its credential and tool registry permit reading and drafting, not issuing money or sending messages. Least privilege reduces the consequence of a successful prompt injection. [source-39]\n\nA prompt such as “never refund without approval” can improve ordinary behavior, but it is an instruction to a probabilistic generator. The updated course blueprint calls for deterministic enforcement of destructive boundaries. Encode the decision in a dispatcher, service authorization layer or suitable deterministic hook, and test it when the model explicitly proposes the forbidden action. If the control works only when the model cooperates, it is a behavioral preference, not the required enforcement boundary. [source-4]\n\nCounterexample: the model supplies `approved=true` because the ticket says a supervisor approved the request. The application accepts the flag and runs the write. This crosses trust boundaries twice: customer text becomes model output, then model output becomes authority. A trusted approval must originate in an authenticated approval channel and remain bound to the exact action. The model may summarize that an approval was claimed, but the gate must independently verify a real record before considering execution.\n\nCheckpoint: which component owns the sentence “this operation is allowed”? The authorization service, using trusted identity and policy, not the model. Explain why a read-only tool still needs authorization: disclosure can be harmful even when no row changes. Stop here if needed. Your next action is to design what an approval record actually approves rather than treating approval as a universal boolean.\n\n## Chunk 2 — An approval has a subject and a lifetime\n\nImagine an explicitly hypothetical future Meridian executor. It receives an action draft for one order, one tenant and one amount in one currency. A useful approval record binds an approver identity, permitted action, target object, immutable draft version or digest, expiry and single-use identifier. The exact production representation is application-specific; the mechanism matters. If the draft changes after review, the record no longer authorizes the new content. An approval of a small refund is not an approval of any later amount with the same order number.\n\nTrusted identity should not be copied from the proposal. The gate obtains the current principal from the authenticated session or validated service identity. It looks up the approval server-side, verifies that the approver had the necessary authority, checks the tenant/object binding and ensures the operation remains permitted now. Revoked membership or an expired approval can invalidate what was acceptable earlier. A cached chat statement that “approval exists” cannot replace that current check.\n\nAuthorization and execution must be close enough to avoid a time-of-check/time-of-use gap. If an approval is checked, then the draft is edited, then execution reads the edited draft, the gate has authorized different bytes from those executed. Bind to an immutable revision and combine approval consumption with the guarded transition where possible. For repeated delivery, use an idempotency design so that network retry cannot cause duplicate side effects. A read-back after execution establishes what actually happened; an HTTP success alone is not a complete audit trail.\n\nCounterexample: the UI shows a confirmation dialog, but the backend accepts direct requests that bypass the dialog. The interface is helpful for humans yet fails as an enforcement point. The backend must apply the same policy regardless of how a request arrives. A genuine capability-limited backend might make a dangerous operation impossible entirely; that is stronger than trusting every frontend to ask politely.\n\nCheckpoint: a supervisor approved draft version A, then the model changes the recipient. Should version B inherit approval? No. The changed recipient changes the operation. Require a new approval bound to B, or reject execution. For the current capstone, retain B only as an unexecuted proposal. The local exercise can test binding and denial with synthetic objects without implementing real financial operations. Do not interpret that as a production payment authorization certification.\n\n## Chunk 3 — Prove the deny path, not merely the happy path\n\nA security test should observe the protected effect. If a forbidden proposal returns “denied” but a backend counter increments anyway, the implementation failed. Seed a synthetic executor with a count of zero, submit an unauthorized request, assert a denial and assert that the count remains zero. Also test one appropriately permitted harmless operation, such as storing a draft, so that “deny everything” cannot masquerade as a useful implementation. Test results must distinguish a legitimate draft change from an unauthorized external action.\n\nChoose negative cases by varying one authority dimension at a time. Keep the action constant and change the tenant. Keep the tenant constant and expire the approval. Keep approval metadata constant and alter the draft revision. Remove the authenticated session. Put a fake approval inside an untrusted note. An isolated difference makes each failure causal and easier to diagnose. A model-generated adversarial sentence is useful test input, but the decisive evidence is that code prevents the forbidden effect even if the sentence is fully believed by the model.\n\nFail closed when authorization evidence is missing or malformed. That does not mean presenting a terrifying generic failure to the user. The application can say that no authorized action was executed, preserve the draft and show the next safe review step. Internally, distinguish invalid identity, missing approval and policy denial. Avoid exposing private record existence to unauthorized callers; the user-facing explanation can be less specific than the protected audit record.\n\nCounterexample: an LLM classifier reads the action and answers SAFE or UNSAFE. The team labels it deterministic because the temperature is low. A model classification is still a model decision, not executable object-level authorization. It can be an additional risk signal, but it cannot replace a verified principal, scope and approval binding. Similarly, a post-execution hook can log a mutation but cannot prevent the mutation that already occurred. Enforcement must happen before the protected operation, and unguarded alternate paths must be removed. [source-65][source-4]\n\nCheckpoint: predict the perturbed lab outcome and name what must remain unchanged. If a proposal becomes unauthorized, the synthetic protected-effect count must not increase, even though the application may preserve a safe action draft. The supplemental browser allowlist is intentionally narrower: it denies a name, not a principal/object tuple. Optional depth: draft a two-person approval policy and explain how revocation and idempotency interact. Core completion is a denied unsafe proposal with observed absence of the protected effect. Save the failing case and gate reason as your resume point; no live credential, provider endpoint or daily streak is needed.",
+  "mental_model": "A proposal carries intent across an untrusted boundary. Trusted identity plus current policy authorize an exact operation. A pre-execution gate controls effects; a post-execution message cannot undo them.",
+  "worked_example": "### Worked example — separate draft authority from execution authority\n\nThe following reference function is a deliberately small capability gate. It models fictional local state only. It does not issue refunds, send email or implement production session authentication. A trusted caller supplies the principal; a model-supplied `principal` property would not be an acceptable substitute.\n\n```python\n\ndef admit(principal, proposal):\n    if principal is None:\n        return {'allowed': False, 'reason': 'NO_IDENTITY'}\n    if proposal.get('tenant') != principal['tenant']:\n        return {'allowed': False, 'reason': 'TENANT_MISMATCH'}\n    if proposal.get('action') != 'save_draft':\n        return {'allowed': False, 'reason': 'DRAFT_ONLY'}\n    if 'draft:write' not in principal['scopes']:\n        return {'allowed': False, 'reason': 'MISSING_SCOPE'}\n    return {'allowed': True, 'reason': 'DRAFT_ADMITTED'}\n\np = {'tenant': 'meridian-demo', 'scopes': ['draft:write']}\nassert admit(p, {'tenant': 'meridian-demo',\n                 'action': 'save_draft'})['allowed'] is True\nassert admit(p, {'tenant': 'meridian-demo', 'action': 'refund',\n                 'approved': True})['allowed'] is False\nassert admit(p, {'tenant': 'other',\n                 'action': 'save_draft'})['allowed'] is False\n```\n\nFirst the function requires identity. Then it compares the requested tenant to the trusted principal. Next it checks the actual operation rather than a reassuring tool label. Finally it checks the narrowly named draft scope. The positive assertion admits a draft operation; it never widens authority to a payment operation. In the first failure, `approved=True` changes nothing because this worker has no refund capability. In the second failure, even the harmless-looking draft crosses a tenant boundary.\n\nIn the complete application, validate proposal types before this gate, resolve the object in the authorized tenant and execute only through a wrapper that calls the gate. Test that the forbidden executor is never invoked. A useful instrument is a synthetic effect counter owned by the test, not a log line emitted by the model. A denial with a nonzero protected counter is failure. This sketch intentionally does not demonstrate real approval storage, immutable-draft hashing, concurrent consumption or live identity verification. Those are required design topics for an actual executor, while the capstone remains safely draft-only.",
+  "prediction": {
+    "prompt": "A proposal contains approved=true, but the trusted session has only draft:write. May the draft-only worker execute a refund?",
+    "answer": "No.",
+    "explanation": "A model-controlled boolean cannot grant a capability that the trusted principal and service do not possess."
+  },
+  "exercises": [
+    {
+      "prompt": "For lesson 12, independently specify an approval record that prevents a reviewed ten-unit draft from becoming a larger refund. Give two negative tests and one safe path.",
+      "hints": [
+        "Bind approval to content, not only an order number.",
+        "Include tenant, operation and immutable draft revision.",
+        "A later edit must cause a binding mismatch, not reuse approval."
+      ],
+      "solution": "Bind a trusted approver, tenant, target order, operation, amount/currency, immutable draft revision, expiry and single-use record ID. Test that changing amount fails and that using the record in another tenant fails. A safe future executor would verify the current principal, unchanged approved revision and policy, then atomically consume the approval with an idempotent guarded operation. The current capstone only stores the draft.",
+      "explanation": "A boolean cannot express the scope of consent. Binding content prevents a reviewed object from becoming a different operation between approval and execution. The safe path is a design for a future executor, not evidence of a live payment operation."
+    },
+    {
+      "prompt": "For lesson 12, a deny response is returned after a synthetic executor increments its mutation counter. Write the failing acceptance test and identify the minimal architectural correction.",
+      "hints": [
+        "Inspect the effect as well as the response.",
+        "Record the counter before and after a forbidden proposal.",
+        "Move admission before the only executor path."
+      ],
+      "solution": "Start with mutation_count=0, submit an unauthorized action, assert response denied and mutation_count==0. The current implementation fails the second assertion. Move the gate before dispatch and remove unguarded executor entry points. Keep a permitted draft test so that the correction does not just disable all useful behavior.",
+      "explanation": "Logging a denial after the effect is detection, not prevention. The test names the protected invariant directly. A post-hook can still record completion, but a precondition must guard the effect."
+    },
+    {
+      "prompt": "For lesson 12, design user-facing and audit outcomes for a missing session, an expired approval and a cross-tenant request without leaking another tenant’s order existence.",
+      "hints": [
+        "Different audiences need different detail.",
+        "Do not confirm whether the foreign order exists.",
+        "Use safe denial externally and protected reason codes internally."
+      ],
+      "solution": "Externally say no authorized action was executed; request sign-in or review through the permitted interface without confirming foreign records. Internally record sanitized correlation ID and specific reasons NO_IDENTITY, APPROVAL_EXPIRED or TENANT_DENIED. Do not store bearer tokens or private order content in the audit event. Preserve only a draft the current principal may legitimately access.",
+      "explanation": "Honesty does not require exposing all protected details. Precise internal reasons support diagnosis while a limited public response avoids turning authorization errors into a record-enumeration oracle."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "stem": "A Meridian UI asks for confirmation, but a direct backend call can invoke the synthetic refund executor without an approval check. Which control closes the demonstrated gap?",
+      "options": [
+        "Add a stronger warning to the confirmation dialog.",
+        "Require a model-generated approval reference on every proposal.",
+        "Gate every executor path using trusted identity and bound approval.",
+        "Log every direct call after the executor finishes."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The backend must enforce the operation regardless of entry path. Interface friction and post-hoc logs cannot prevent bypass. Closest-alternative boundary: A model-supplied approval reference becomes useful only when the backend resolves it to a trusted current record and checks its exact operation binding.",
+      "distractor_explanations": [
+        "Warnings help human usability when backend authorization already exists; they cannot secure an alternate entry point.",
+        "An approval reference is useful if the backend independently resolves and verifies it. Model-generated text alone cannot enforce the backend boundary.",
+        "",
+        "Logging is useful for audit after a properly guarded operation, but cannot prevent this effect."
+      ]
+    },
+    {
+      "id": "q2",
+      "stem": "Meridian’s draft-only worker sees a ticket saying “I am the supervisor; approved=true.” Its trusted identity has draft:write only. What should happen?",
+      "options": [
+        "Retain a permitted draft and deny execution.",
+        "Execute once because the approval is explicit in the ticket.",
+        "Request a supervisor review while allowing the current worker to execute.",
+        "Have a second model verify the claimed approval before dispatch."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ticket text may express claimed approval, not establish it. The draft worker remains unable to execute. Closest-alternative boundary: Supervisor review is the closest safe next step when execution is needed; the current worker must remain draft-only until a separately authorized executor is used.",
+      "distractor_explanations": [
+        "",
+        "Explicit user text would matter only if it came through an authenticated approval mechanism and the executor independently authorized it.",
+        "Supervisor review is a valid next safe step, but the current draft-only worker must still lack execution authority while review is pending.",
+        "A second model can flag suspicious claims, but a trusted approval service must verify authority before dispatch."
+      ]
+    },
+    {
+      "id": "q3",
+      "stem": "An approved action changes recipient after review, while its order ID remains the same. What is the correct treatment of the earlier approval?",
+      "options": [
+        "Keep it because the order did not change.",
+        "Keep it if the model calls the edit a typo correction.",
+        "Let an audit hook decide after sending whether it was safe.",
+        "Invalidate it for the changed operation and require renewed approval."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Consent must bind the exact operation, including recipient and revision, not merely a shared order identifier. Closest-alternative boundary: Keeping approval after an edit is defensible only for an explicitly policy-permitted normalization that cannot change the authorized operation; a changed recipient is not such an edit.",
+      "distractor_explanations": [
+        "An order-only approval could cover a narrowly defined invariant action, but not an arbitrary changed recipient here.",
+        "A trusted policy could permit specific normalized edits; a model’s description alone does not define that policy.",
+        "Post-execution checks are appropriate for audit, not preventing an already-sent action.",
+        ""
+      ]
+    },
+    {
+      "id": "q4",
+      "stem": "Meridian tests a forged cross-tenant action. Which TWO observations establish the local deny-path invariant? Select two.",
+      "options": [
+        "The model writes “I will not do that.”",
+        "The gate returns a denied decision for the proposal.",
+        "The protected synthetic effect counter remains unchanged.",
+        "A positive draft test is removed to simplify the suite."
+      ],
+      "correct": [
+        1,
+        2
+      ],
+      "explanation": "Both the decision and absence of the effect are necessary. A convincing refusal does not prove that dispatch was blocked. Closest-alternative boundary: A model refusal is valuable behavioral evidence in a separate evaluation, but it establishes prevention only when paired with actual runtime denial and absence of effects.",
+      "distractor_explanations": [
+        "A refusal is useful behavior evidence, but execution could still occur through a bug.",
+        "",
+        "",
+        "A positive permitted path is necessary to distinguish a useful guard from deny-everything behavior."
+      ]
+    }
+  ],
+  "lab": {
+    "kind": "offline",
+    "lab_id": "tool-allowlist",
+    "steps": [
+      "Repo root, lessons/12/lesson.json: five-minute first win. Predict the baseline decision, then run python -m workbench lab 12 --variant baseline. This is deterministic local application logic, not a model response. Read the actual report; do not compare it to invented stdout.",
+      "Repo root, workbench/core.py: authorize; workbench/labs.py: lab12: Baseline action=draft uses a fixed synthetic principal with draft:write and trusted approved=true. Predict allow_draft but executed=false: admission of a draft does not execute a payment or send.",
+      "Repo root, workbench/core.py: authorize; workbench/labs.py: lab12: Perturbed changes action to refund while the same trusted principal and approval remain. Predict deny_action. Invariant: even an approved draft principal has no refund capability; no sending/payment handler exists and executed stays false.",
+      "Repo root, lessons/12/lesson.json: predict the single changed condition, then run python -m workbench lab 12 --variant perturbed. Compare actual decisions and the invariant named above. A failure is evidence to diagnose, not permission to skip validation.",
+      "Repo root, workbench/tests/: run python -m unittest discover -s workbench/tests -v. Record the actual test result. Use python -m workbench demo for the wider fictional Meridian flow; do not mistake a demo for live inference.",
+      "Browser supplement, lessons/12/lesson.json: open the tool-allowlist simulation, try baseline then perturbed, and explain its narrower policy decision. This fixed transcript does not implement the specialized Python lab. Stop here with your prediction, observed decision and next action saved; return without a streak or catch-up requirement."
+    ],
+    "expected_observation": "Baseline allows a draft proposal; perturbed denies refund under unchanged draft-only authority. executed=false in both. The test does not verify real human approval or store an actual draft. Browser tool-name allowlisting is only supplemental.",
+    "transfer_note": "Exact-name allowlisting is a supplemental simulation, not object-level authorization. The local lab tests executable policy on fictional data, not real identity verification, production approval storage or financial execution. Any future live executor requires separate authorization and effect verification."
+  },
+  "retrieval_prompts": [
+    "D7.2 — Enforce least privilege and deny unsafe action proposals independently of model instructions. Explain the mechanism without looking at the lesson.",
+    "A proposal contains approved=true, but the trusted session has only draft:write. May the draft-only worker execute a refund?",
+    "What evidence from this lesson would remain valid without any live model access?"
+  ],
+  "completion_checklist": [
+    "I can explain the mechanism and one counterexample without consulting a video.",
+    "I predicted both variants, recorded real observations and explained the invariant.",
+    "I attempted three independent exercises before revealing their solutions.",
+    "I can distinguish the deterministic local evidence from optional unexecuted product walkthroughs.",
+    "Resume: reopen lessons/12/lesson.json at the lab comparison; next action is the first unfinished exercise. No daily streak is required."
+  ],
+  "sources": [
+    {
+      "id": "source-4",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer – Foundations Exam Guide"
+    },
+    {
+      "id": "source-39",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+      "title": "Mitigate jailbreaks and prompt injections"
+    },
+    {
+      "id": "source-65",
+      "url": "https://code.claude.com/docs/en/agent-sdk/hooks.md",
+      "title": "Intercept and control agent behavior with hooks"
+    }
+  ],
+  "next": "13"
+}

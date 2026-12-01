@@ -1,0 +1,2094 @@
+{
+  "schema_version": 2,
+  "review_type": "FINAL-independent-frozen-code-retest",
+  "verdict": "PASS_WITH_NO_OPEN_MATERIAL_ISSUES_IN_ASSIGNED_OFFLINE_SCOPE",
+  "open_findings": [],
+  "open_material_issue_count": 0,
+  "resolved_findings": [
+    {
+      "id": "WB-01",
+      "prior_severity": "medium",
+      "status": "INDEPENDENTLY_VERIFIED_CLOSED",
+      "title": "Malformed SSE blocks and contradictory terminal reasons accepted as complete"
+    },
+    {
+      "id": "WB-02",
+      "prior_severity": "medium",
+      "status": "INDEPENDENTLY_VERIFIED_CLOSED",
+      "title": "Optional Agent SDK worker lacks separate global-config and ambient-MCP isolation controls"
+    },
+    {
+      "id": "WB-03",
+      "prior_severity": "low",
+      "status": "INDEPENDENTLY_VERIFIED_CLOSED",
+      "title": "Malformed tool-loop call containers raise raw AttributeError"
+    },
+    {
+      "id": "WB-04",
+      "prior_severity": "low",
+      "status": "INDEPENDENTLY_VERIFIED_CLOSED",
+      "title": "Common RPC validator rejects server-generated null-ID parse-error envelopes"
+    }
+  ],
+  "root": "/root/claude-developer-foundations",
+  "artifacts": "/root/.hermes/cache/scratch/claude-workbench-independent/final",
+  "historical_initial_review": {
+    "verdict": "DOCUMENTED_OFFLINE_ACCEPTANCE_REPRODUCED_WITH_FINDINGS",
+    "finding_counts": {
+      "medium": 2,
+      "low": 2
+    },
+    "superseded_by_final_retest": true
+  },
+  "git": {
+    "repository_now_exists": true,
+    "HEAD": "unborn",
+    "reviewer_staged_committed_or_published": false
+  },
+  "tested_python": [
+    "3.11.17",
+    "3.12.3"
+  ],
+  "source_manifest_sha256": {
+    ".github/workflows/ci.yml": "3dea5a108a66baa3f859dc501de52c52187c9abc3248573fc54f2b38a6afa8e3",
+    ".github/workflows/pages.yml": "eddedfcf4513848484e4691623e51fc706ba66588c543c315e96c5f354d64180",
+    ".gitignore": "a00945f96dcd4fe17116522138e6f296f66537cd2299c6899fea823757874e58",
+    "CHANGELOG.md": "e3d534cd4509ef603cc4394579903f443102d16d2cff098d39cf260511dbf1ce",
+    "CONTENT-SCHEMA.md": "ba8154f193db6670750cf9e3f2204827ec3dc5c0ac5ed87f1870e3cdfa6827a1",
+    "CONTRIBUTING.md": "9e1d4af1782a08c6da42a441ccdeda596f8f7d211a4127e12a68a5478aabc9bc",
+    "COURSE-CONTRACT.md": "9ce43f91faa23249422801c307a421847720888277ddf39044a7cc4dab037f06",
+    "EXAM-COVERAGE.md": "9cb876d279a5a47440b9880e131cad060f058ae4e04dd7d9f15a206319d0e33f",
+    "LABS.md": "b24e9e1ccafefbcf3c4d3920f1f74717b8d6e3eea5d1b2322a560a31852007ba",
+    "LICENSE": "1c5eddb0975b30037c8154025b396d1d565ea35857924ff109bf7362cb2544ba",
+    "PROVIDERS.md": "b062ee58fd19f19173f106658d77a649a93d867646776c77c8635fcef9550722",
+    "README.md": "0547a2d2b26251ce973265033fd6cc5cdd4abec72a5bd1c400777caa7ce6b64b",
+    "SECURITY.md": "be9e4f825bb717f9d95639e52ac2891106d470c130a2aef8d6f5a359ada420f3",
+    "STUDY-GUIDE.md": "c2ca640d516493abaf63719557bf774879d5b62e28a83772fc12b73278610cea",
+    "data/capabilities.json": "d45f0abcedd9572c90e593c1003177107ef48e9089c45bab89b1e6ba42240bee",
+    "data/evals.json": "2e62fed1c846c24b6282abc84ee96a5ea87782e31b771f1b333a6ce46fa9864e",
+    "data/orders.json": "9f35d2ab4853ca2a25eba46de6acb0f96b3eaa5c25982bfc4bb2b0a5d8d0bd5d",
+    "data/policies.json": "6717cd6ed4448cf5dcbce95d7322024165b283c678c2a510076a6a393b16ae36",
+    "data/tickets.json": "0f31f70294db1791b09ace02efa6eb7b7d142b3111fb727a8168bc102b312b2c",
+    "docs/index.md": "4e14694252ea5c09ca13878d2682774d6b9c8b26cdb703774b7dbcc196e46075",
+    "docs/lessons/01.md": "ed9b1157ad71800380f4e7014ee43dbfe3df48f8221d89b29e19ccbfd9652c9a",
+    "docs/lessons/02.md": "8190572486f93d36e5080ff80a96e47cca20509878a82852199be8b977e3281e",
+    "docs/lessons/03.md": "3d4206d1d76dc057637d96cb951e50cc5e9c35868a4cead706cfe043f9fd6b4b",
+    "docs/lessons/04.md": "14d18c78bdcf0cb9083c1da1665d3b058f3254ca0182fbd5cf17612478fb35cb",
+    "docs/lessons/05.md": "5a8c6394d94efc7bc45a518f9dd5154993c99f19071946e1053d371ead764514",
+    "docs/lessons/06.md": "9e05000b577ebcbc8b171f58961480dd5a4d383e886aaa5a85fd96bfa8b9944e",
+    "docs/lessons/07.md": "af7d01c8f09afe55b0ac32a3aead4d24b8fc264b2bcdae80523ac3fc667e0b07",
+    "docs/lessons/08.md": "a2e76914db76ec147b008c2b3d62e2c6e544b3b9108986e580577dbc12c2eb51",
+    "docs/lessons/09.md": "b90dec98a9fc759f8ff41dac85684f91a6f1a31053214ff6c1fe6f6b9cda1a61",
+    "docs/lessons/10.md": "f72a94f0ab8b089533ab439edbfae3a377549dbc127cab5c650352ed1e861c76",
+    "docs/lessons/11.md": "7c1aabec4aec3986b56e66bc501298a6f99961ef292373a4861f02770f47d784",
+    "docs/lessons/12.md": "a7f3ade65618cc73d5ed5fba249fe40ae38658b61bb052d53e580ed714225895",
+    "docs/lessons/13.md": "ee473bfb4f8c5b585e7b9f66043a51610666a645c6f71ea932a3fae1e68887c3",
+    "docs/lessons/14.md": "39f61fc0ded6834dae8c4ae447405d39183463d97a3e2d4639abc57dfcbdcca6",
+    "docs/lessons/15.md": "b63ea3e23cfd9f19646ce4b646148c8ab2bae5080a36ec4d0367f2533dc7ac34",
+    "docs/lessons/16.md": "8c2523aad69911eac54554fa5bc4ae002b1a2115d7006d7c985231b7e5203f51",
+    "docs/lessons/17.md": "7c36cc6680804097a1d3f1308bf26681768a502c6abc4ba1c64cc28cd8f44a22",
+    "docs/lessons/18.md": "7e42c61189595ceb695e136907e9ce9254f017f0f66acac018cf6c35392f9088",
+    "docs/lessons/19.md": "28c3f7b6c1a0bdf5a30eb76beca2887a6bcd26e77aef7df9312a871305b32035",
+    "docs/lessons/20.md": "5faab6369b852fd81525a855f910c1ece7fbef5718571b74d68ca8ff482250bb",
+    "docs/lessons/21.md": "34c4b2ac57d43c0c150d3e36b0ce985bb827a286551719964ade026d0d0b0e83",
+    "docs/lessons/22.md": "4acc662c10c44351a08b379531316a93dcbb0538f271593561378129b98b984b",
+    "docs/lessons/23.md": "6b5c62b73acf04888beed825e5be161e8c83664e119bb296910920b95c0df39b",
+    "docs/lessons/24.md": "2b1261c2547369720970ae4fc2a7e95760bee139636bf5787cf7e513ca5fd1bc",
+    "docs/lessons/25.md": "e67431ebbfcc689bd467540d6c8e8df7bbadc7d6a312e0f0550d32996d4d867f",
+    "docs/lessons/26.md": "066a5fb6610145018262762ef315cdc2213aef079ae459f24ae96cec27a10d97",
+    "docs/lessons/27.md": "e06f3e1cca74a4e2fc27e005d2101c673e91072be92da8137502240b8bc65323",
+    "examples/__init__.py": "2ebd143bf722f037006d4c510c46de41aabd9ce2d73eae8467b53485f4a263a3",
+    "examples/agent_worker.py": "e5326640010f35bd2690bbf987d86279e5442b895cd501d8618822606d2639d0",
+    "examples/extensions/meridian/.claude-plugin/plugin.json": "bbe8b66015eca2b7516fc737ea82ebfbdf38b6691b32a0c8f11bb16cd7a59231",
+    "examples/extensions/meridian/agents/reviewer.md": "35cfdc2f1198a34dda4cf27b4b9aa9989c681e11bf42caf29a6a724d98d13807",
+    "examples/extensions/meridian/hooks/hooks.json": "e6afdbc3c575e3881c03e4175f03737a2e29817b66a724debc64bd8664089233",
+    "examples/extensions/meridian/rules/support.md": "1b30fefdab4db1c7b91ac85938446cbac35b8699a6ce3942815d7ef5ca8f09a5",
+    "examples/extensions/meridian/skills/triage/SKILL.md": "148fa86110f166b1901167d1e1cb8ef2c9f6331878f995b03e8988e1f31340f3",
+    "examples/extensions/missing-boundary/.claude-plugin/plugin.json": "bbe8b66015eca2b7516fc737ea82ebfbdf38b6691b32a0c8f11bb16cd7a59231",
+    "examples/extensions/missing-boundary/agents/reviewer.md": "35cfdc2f1198a34dda4cf27b4b9aa9989c681e11bf42caf29a6a724d98d13807",
+    "examples/extensions/missing-boundary/hooks/hooks.json": "e6afdbc3c575e3881c03e4175f03737a2e29817b66a724debc64bd8664089233",
+    "examples/extensions/missing-boundary/rules/support.md": "1b30fefdab4db1c7b91ac85938446cbac35b8699a6ce3942815d7ef5ca8f09a5",
+    "examples/extensions/missing-boundary/skills/triage/SKILL.md": "31d0370f547ba5f23f2ee50ed8fdd4aa7f42132b6d62f2eedd4a1a2af5edd135",
+    "examples/native_messages.py": "656f2009642a9e34c44770024696549032606b1502f24938cdf2802151691d5a",
+    "lessons/01/lesson.json": "0d3573632fbb7060dc7df33ea64041228474db987d58676e1719a45f0044107f",
+    "lessons/02/lesson.json": "bd94194e6c7465ed35a88a20abbd02e2934cbaf4cb6ec4f8f9b16fa9b5066599",
+    "lessons/03/lesson.json": "147022cf0d3baddfcbfcf7cb92160c0101a09eea068006750476f99b57c23471",
+    "lessons/04/lesson.json": "d4b3fd315d6dafa19021213a0e9be46a1bbc5e638b904fc0421fb6be3376ab55",
+    "lessons/05/lesson.json": "c996203ca69d3540931c8f0d905e86278f3d2c6e7fa3a1a17d39c4f3ce8c686d",
+    "lessons/06/lesson.json": "317cad0c8982a78ac4abcdbd431f9549ed4c3beaf2d86740635496f5f06a1e08",
+    "lessons/07/lesson.json": "d424cefd704eccc461a9da4e1dde5a7dff388a6da50144bcd64869de379387ef",
+    "lessons/08/lesson.json": "e8c6d214016ed2a266b687ee767e69b0bf60a58c5a60759e84e0e97544dbcf74",
+    "lessons/09/lesson.json": "eb1b9756cd4e6cf07f444f11739b598773ebf154d2ba98bf682e9d86e3c4b289",
+    "lessons/10/lesson.json": "efbc86e19934ff628ffd84a9cdc958a937978b81abf4e5440e47c0ae24e40bba",
+    "lessons/11/lesson.json": "b252b0427968844d6dcf13eef9904dd7601e3af9d35851f2f20779cbc6cded56",
+    "lessons/12/lesson.json": "a95c8a7badc6f43dc40f89818dd0d2396e969d34c10f63c34c311b489bca9270",
+    "lessons/13/lesson.json": "4a443845b50ca205ed7c79b5b8c12f7e339f38272561a1600d00c01275ffe74d",
+    "lessons/14/lesson.json": "6f4819d84287585e35e760da3e780b265fd4680d4073b3ca7738ee33cb2dc622",
+    "lessons/15/lesson.json": "49c252a5e3f5d15a03c1f0d6d3e4fd850eff58e51d905d3c9bc7c527cb48e541",
+    "lessons/16/lesson.json": "b52050d5af81adf8b91c45cd1c0e46fac8670d7a67645712e8ed3be7955cff9c",
+    "lessons/17/lesson.json": "002ecb5c619788263df1a771c76c64b98a663fb7b7cadcb0a2a2fcdc46d9d772",
+    "lessons/18/lesson.json": "75ff14c51db62f5162adaf2ae3ccffd5f9d76cd3d8938969f4233d2476d59a27",
+    "lessons/19/lesson.json": "779fbce8dd1277ad1eb34a67b4573265fa56aa387079ef513a6fa196e47ac852",
+    "lessons/20/lesson.json": "572619997e3c396ee7e75fef42e65598ffabef01c41fbc3bb568018b48acc71b",
+    "lessons/21/lesson.json": "f93cfc657349524f4d22926bb066eae7657b9102e0c80f4b7914edf6faa85666",
+    "lessons/22/lesson.json": "b2aab4d8976678aa839907b37df64b08952f390daa5d84ec6bd16625b85170c0",
+    "lessons/23/lesson.json": "3ba4abfb826b6091e72edc28d3111d7e91ceb6e8071df5ea3c257f06918dbec0",
+    "lessons/24/lesson.json": "b46bfcd8726203ad618d23b2b553851363b65eb296fdf8c2c1f2c0a35a122896",
+    "lessons/25/lesson.json": "c1e5a302d9308d06bc428e086112a33e505ab8912ce121f2fd3b54c7c7e77a90",
+    "lessons/26/lesson.json": "bacbc044f59e6fec7ea8340076d7a91ba43f29a8155c533c364a9d4195ad9774",
+    "lessons/27/lesson.json": "54da2cfc84495d9f21471aca66fbd5e538bdc2f87ba12fe3e22623dc865b8f22",
+    "pyproject.toml": "bdd24d102793092d049e6dddffb7bf7646ef622fe4c04c60a9d9222e6639e9e2",
+    "release/README.md": "07d95bfd94f785d649aebe81be21afafc49e101036ecf3c01458bd02cf2c764b",
+    "release/skill-evidence.json": "4223e7953c0d6ef8d9f5901fe2fdf7209ef0ca52e0a2b88cf3c9489849d98bf6",
+    "requirements-live.txt": "27e66c00b993e67c3429443ba077e42ddbb451e5b3f795815c092dfac7d70f8c",
+    "research/EXAM-RESEARCH.md": "f30db15c5a113c78193d785a19e7a986590d587261632c1915a1b62dd099e3cf",
+    "research/README.md": "355f98944a502af0ef877a0fd905f1cd65cfd2caaa6c331834d43db33220286b",
+    "research/SOURCE-MANIFEST.md": "66d2119438e0b57ad9cb1a5c209792d213eb10cde47f7e8bb503fc97bd445823",
+    "research/blueprint.json": "68985d058ec1a9b199c2553cde3d6a8b00b17261d8676a65145e2978d02e9ffd",
+    "research/evidence/audit-fix-checks.json": "f9c6630bb511d411d8d426a5925782f10522dcd7045414eb399f21d942cbdd12",
+    "research/evidence/retrievals.json": "e7e8ff7ba57efa397b4e8b20510675dee159d001b5b1f4a6775d80984ba10e18",
+    "research/evidence/snippets.jsonl": "7e3356463e3351cb090513fabb385507a1305bd7cfb2112612fac234f189dbc8",
+    "research/ledger.json": "3fc96048fdec64145112dc9059dbee83d6e7f674c28ed20875e6a49367dd6c11",
+    "research/pedagogy.md": "732351b5a1eca951c3b4d5195f68960d4a7ad3e3e53e8e5daf66a79541796b45",
+    "research/source-manifest.json": "e2592b0d26ae6b404cacaa01784bb8e2356b6383c3c8729aa9d332625acd6da6",
+    "research/test_verify_research.py": "525638f54fc7f187a3876124f5efe1a77808bd4c0d60eeb8b4d35f39e117dcc5",
+    "research/verification.json": "75249347584a202d4866eb7e88b8bae45b4082e8ea1a226cf5970b1fc3878bf1",
+    "research/verify_research.py": "c3c0fa5b4626b5ed22d236f0f63fc03ab331b08f3c9e96964109abc8e34cfbcb",
+    "scripts/browser_course.py": "aba80b81e187f0e093e9cbb75b63fd3653755326ab9397f43cf686c71335c414",
+    "scripts/browser_regressions.py": "b391ff73f4738ac5619d20002a957ddcba2da56acde9c30acba48b3d4bdc58c6",
+    "scripts/browser_smoke.py": "6561a9e8ce18ff9f5d23a909ec6ed61405bff8c391f1c1a4819fde0dc13c2fa8",
+    "scripts/check.py": "fa361243185efe6c215f66d0248e1950a6a9bdba3edc157401ac02871024d7ff",
+    "scripts/export_chapters.py": "cab3bdfe157822843b14a248425f414299346bea4372bf037d5932cfa54c65cd",
+    "scripts/quiz_audit.py": "5a27789f554e5074c6c330cbdd7df1407b49fd89ea268c19d197831fe320144e",
+    "src/course/__init__.py": "84b70be2008519c33a6aa6e7689ad76c6c6d5a8f46d546a554ca46a405da9bcc",
+    "src/course/__main__.py": "8bc89b17b075a78cb30be9f1f2017189d36646b6450264005f8872e322bb1183",
+    "src/course/content.py": "f308dfb529d1895667c5e0342bb5345d5b009a3ca7daa86a68027e2c268b47aa",
+    "src/course/labs.py": "b7a58d44ad8f4ceba38b179d1e01495e6e7a637388948e09226cfaa5c7ce73d7",
+    "src/course/learning.py": "c54f747e94941c9ea0bfda7307b00a4760a5e77f50ec72d14dcd7238723c7a98",
+    "src/course/live.py": "a6b87fd13d7621dea3778a199e841f1e9e8505d86dc451281f059068406812e5",
+    "src/course/reader.py": "ccc3a5e5a0048bdb1bd344f65731037bcea5a15934a7677ee7d0ef78e9b4e989",
+    "src/course/reading.py": "f133fcb86581fff25794a18e42a77e656ac2da8c898ff043ea3537509fcceee7",
+    "tests/markdown.test.js": "f1855ffd989ed42134fe109489b5d3cba0dfd98f84fd42a57ba8f8584cd7c636",
+    "tests/progress.test.js": "58521067408810b986b55e63f7d66ac03307bd696d24b0f8b89409f2a2fb7ba0",
+    "tests/test_checks.py": "c2436b9814d68cb9be6c9005220d20bb4e3f4cef434448baf345900058e5b895",
+    "tests/test_content.py": "db78f2b3af29af7325f3bb550215f977068e62d5efcd3e5ba93c959036469ebc",
+    "tests/test_exports.py": "612999cf301a3cc7d4389be12b3145ee39d960cbfb6c6b0946275b4e8a8759c3",
+    "tests/test_interfaces.py": "82618bb5e3956ac2a8adb1f59723d0709c75317f75089fd02f72e21fb1536f61",
+    "tests/test_labs.py": "3f6cce5add32c0215d3dbf4733592dd4380ef51a093d1124f90b3d765201df86",
+    "tests/test_learning.py": "45ef5dd6316933f706d4b62f7dc67f4a7a05e66a62fb226b93f646df5e930847",
+    "tests/test_live.py": "d6343a394ea941828121ac54040ad2d22d555e721561a8ec8f0cff77bb3cb503",
+    "tests/test_quiz_audit.py": "2482e9010d0e7867813fadeb96afdf309a3c5c1c7a5ddfcfcb91c030f9b286e1",
+    "tests/test_transport.py": "170643031022c639b901b6537098bd30823f725aebd0da36fda1aa1a832b75ba",
+    "uv.lock": "38f075f56f6f5a336ae13c3eab7dce6620748c5320661efcfce87383a2009d3f",
+    "web/app.js": "d79a9f574ca2801c22d81e3a5bfde3b46883ae0760d0e7fe353752a27fd8132a",
+    "web/index.html": "b9a3f1832ce78e9dd2b17611c01288b1877d7248e9c45d6e9b8c3884da0ad357",
+    "web/markdown.js": "adedb7195e8e81665620dad240b518efce65fd813a838b44570b85bdd34f0209",
+    "web/progress.js": "db1efd81f298feddb1b221bcd3a1847c95c6e2487ec7ab064daa980da56d2487",
+    "web/style.css": "cc11961adeeba1b07596fd334acd6ea8b4e0711db83e1fa872519a0b13442104",
+    "workbench/__init__.py": "77462b5b17cfd7cb041e05b55b745b9531cf61fc38238d1b86b059fbb4d45863",
+    "workbench/__main__.py": "2a7ac91dc927904ce14fc89b02e94a374667e9f615c92284f8154da321ce8717",
+    "workbench/core.py": "d44e3c32ff8045f7f40bd585d95252a8d37eacfd82d24340c20cc9ad7a7038d3",
+    "workbench/engineering.py": "1d0440b0dcea26bae7b7e02d567414558a40662452b4d017a56ac7e4c9adc3f0",
+    "workbench/exercise_cases.py": "20f22965fc867acc411630a9a6297e2e62fd73429adff55f0a19c467b5fc3667",
+    "workbench/exercise_runner.py": "027a1fe9d91381c98d1c147a5eba63dbaf5284bd12383e1689b3598c34437eed",
+    "workbench/exercises/__init__.py": "6ff45d47072ee42b884f0a99628bca70a83ba62260e393713623949f94ce0bdd",
+    "workbench/exercises/authorization.py": "a5d8f21b8849a50b51bf52de7d025be8df3288ef6e97c47ba2e0a52c9295cef6",
+    "workbench/exercises/context.py": "da85eae7a7b3981981e4d7fcaf3e62aab38b0d93e29ead45ae232f17ab7f4dae",
+    "workbench/exercises/cost.py": "d60bfbae9c83b4e59e9b7716ce14b311556b48616caad36df60f96bbb6a5ca2b",
+    "workbench/exercises/evals.py": "641f535645bdfe3ebb38a73b55895c5029f418fadd7308587e28a6698fbc3655",
+    "workbench/exercises/loop.py": "931e22ed355b0dac63458fe9aca10cd6e07fa9341f9b2287e4135cbd7ed9dc79",
+    "workbench/exercises/parser.py": "dfc428b2258d05f408ae2ddfb79ef09bdd7564d0e50389966b9fe0310c9f0d9d",
+    "workbench/exercises/retry.py": "954970a8bb06f8f57b5ba8387f42d000e28928c239f3b350b2df344910ee4536",
+    "workbench/exercises/stream.py": "5adcede5d7d9d80b8122bab9e0aea8a3c0a1d146cb48fab19efa4ccf9ccab04c",
+    "workbench/exercises/tools.py": "02a672aed4f865f0dcc6043723db3fa759768f08052c53145eddbb96e5bb328e",
+    "workbench/extension_guard.py": "61e08b94ea20bf3504ee9baaea318bc9b05be4c254758dbe7cfde79936c6d260",
+    "workbench/integration.py": "2362c6540d52025c8a981c1d0757331349f0d998cfa9e585146ac57938a7d8a7",
+    "workbench/labs.py": "64ac7e24c24518c285d63543f113d49f8e7b43d28af3d033cb744d24c591b982",
+    "workbench/mcp_client.py": "5ae3eae8007ea496d943ce554156f682e5890da923962b05dd2d67131e0665ec",
+    "workbench/mcp_common.py": "c54cfbfb435eac1ec72a9348a0e9120fcd7b1d3e44351a7fea4187e84871aa1b",
+    "workbench/mcp_server.py": "e8901b6cdcd5abe5735950a4eb476cfc526ec161958e1cf3b47d04344ac9505f",
+    "workbench/reports/audit-fixes.json": "c59caaf756787761291adc41ee2a06478d1435c38a553d9bc6cc99a312589f5a",
+    "workbench/reports/repair-report.json": "3e0c47d901ecef45976558f6c1f823edda5ee7734c133b7aa0b4cdeee5d8673f",
+    "workbench/reports/summary.json": "b2bce399c4201beefe96ede3b6f8c14e58dabc856054c7ed7f7cafd740d7ed00",
+    "workbench/solutions/__init__.py": "6ff45d47072ee42b884f0a99628bca70a83ba62260e393713623949f94ce0bdd",
+    "workbench/solutions/authorization.py": "736e4d7731dda06a85e70bba5719f0328e2e04d0b339efec53dd19a0ab1233d4",
+    "workbench/solutions/context.py": "747d11beac392bdddbc06560ea0555c589294feee12b02db9c027bd76a2bc33f",
+    "workbench/solutions/cost.py": "e3a2a796fe3699670dc628994df6514ef8e95910dd363b9f0738217bacecfbaf",
+    "workbench/solutions/evals.py": "fc38785d9a2319418ee98265958b9b0e7c28e7b956aa011dc993d90cf21b1bfd",
+    "workbench/solutions/loop.py": "c493c842def0719ccb2ebe76db1d9b47a83705dddd13fb7766ff9ba97462174e",
+    "workbench/solutions/parser.py": "2559451d3c4c54b208854850292ccb7c468620db49140ef54fbaf2566c6907d2",
+    "workbench/solutions/retry.py": "09276184140c1120d2f7441370e19255d043faf9623fe2d5b8ffa796b75c6a6b",
+    "workbench/solutions/stream.py": "a985c30e5c31c27b7557667150b33f61afc859ca4b5970b625b7210cb99b7b5f",
+    "workbench/solutions/tools.py": "03c206476ec5017f3a01e80b4318761048ff24570956343e2593719790c1ddfe",
+    "workbench/stream_fixture.py": "62a18702732e79a0cf578d944bf76d14badc04dd0704edbe323a0b756a52538c",
+    "workbench/tests/test_audit_agent_isolation.py": "b1bf84635b9e75624228d99f5dc2b32d77a029f9e162fcc7bc8f1b5d0229c2a8",
+    "workbench/tests/test_audit_rpc.py": "d4f7a6daea8a807e57e7cb792687ad8118f5285e35983228b9b1d2e8f9de4bf5",
+    "workbench/tests/test_audit_stream.py": "176fc73e297b0a2239a1748ee7f5a654dae2b0bdd85433858140bf180102fa90",
+    "workbench/tests/test_audit_tool_containers.py": "906d654b1e8bcd7d5a2bdc0e4425c04fa6e92a327779984a47159c9518dd24cc",
+    "workbench/tests/test_commands.py": "6333f52d25a2168ed9f6f7ed94d1edcaaeb1759af6fb406b5f6bb73c718b90cc",
+    "workbench/tests/test_engineering.py": "620571c39df7bcaa847ae1642f407524523f869ceb55000bbd464f32b80745f3",
+    "workbench/tests/test_examples.py": "d325c97aaa4354fa405fed3df73f4a56215e46fee0276bb76f8e6649c0c0bf56",
+    "workbench/tests/test_exercises.py": "217032cb4c5954ffc5460332c7103a524da8cc425b1ef70f661db004361e4559",
+    "workbench/tests/test_heldout.py": "fb30ec8df94ab87377772e5edcbe5c9193e0f019dffff795f01e166788877c1d",
+    "workbench/tests/test_integration.py": "50d6d7c92a48beda1204791c6da5f978c7f2ea650efedbba4e5472b69f810462",
+    "workbench/tests/test_mcp.py": "31b0fd401d52583906d8aac72dd6628ae21fabbe5fa542616f2f180f6c0a9c7f",
+    "workbench/tests/test_pipeline.py": "31546fc48ce8e3830d84b9bdbf3e9798b7189f09419573f3569b2f8f50e4816e"
+  },
+  "source_files_hashed": 183,
+  "source_files_unchanged_at_completion": false,
+  "verification": [
+    {
+      "python": "Python 3.11.17",
+      "suites": [
+        {
+          "name": "foundation",
+          "command": [
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/venv311/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "exit_code": 0,
+          "artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/foundation311.log",
+          "tests": 25,
+          "result": "OK"
+        },
+        {
+          "name": "workbench",
+          "command": [
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/venv311/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "workbench/tests",
+            "-v"
+          ],
+          "exit_code": 0,
+          "artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/workbench311.log",
+          "tests": 60,
+          "result": "OK"
+        },
+        {
+          "name": "original-boundaries",
+          "command": [
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/venv311/bin/python",
+            "-B",
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/independent_probes.py"
+          ],
+          "exit_code": 0,
+          "artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/original-boundaries311.log",
+          "report": {
+            "total": 91,
+            "passed": 91,
+            "failed": 0,
+            "interpretation": "Failing probes are independently reproduced findings, not shipped suite failures."
+          }
+        },
+        {
+          "name": "isolation",
+          "command": [
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/venv311/bin/python",
+            "-B",
+            "-m",
+            "examples.agent_worker",
+            "--check-isolation"
+          ],
+          "exit_code": 0,
+          "artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/isolation311.log",
+          "report": {
+            "checks": {
+              "auto_memory_disabled": true,
+              "config_directory_initially_empty": true,
+              "cwd_is_temporary": true,
+              "home_config_runtime_relocated": true,
+              "isolated_python": true,
+              "native_endpoint_only": true,
+              "no_ambient_global_config": true,
+              "no_ambient_provider_auth_proxy_or_python": true,
+              "no_credential_in_preflight": true,
+              "no_settings_sources_or_plugins": true,
+              "no_tools": true,
+              "strict_empty_mcp": true
+            },
+            "paid_calls": 0,
+            "scope": "configuration preflight, not live SDK or host sandbox proof",
+            "sdk_executed": false,
+            "sdk_imported": false,
+            "status": "ISOLATION_PREFLIGHT",
+            "temporary_state_removed": true
+          }
+        }
+      ]
+    },
+    {
+      "python": "Python 3.12.3",
+      "suites": [
+        {
+          "name": "foundation",
+          "command": [
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/venv312/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-v"
+          ],
+          "exit_code": 0,
+          "artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/foundation312.log",
+          "tests": 25,
+          "result": "OK"
+        },
+        {
+          "name": "workbench",
+          "command": [
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/venv312/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "workbench/tests",
+            "-v"
+          ],
+          "exit_code": 0,
+          "artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/workbench312.log",
+          "tests": 60,
+          "result": "OK"
+        },
+        {
+          "name": "original-boundaries",
+          "command": [
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/venv312/bin/python",
+            "-B",
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/independent_probes.py"
+          ],
+          "exit_code": 0,
+          "artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/original-boundaries312.log",
+          "report": {
+            "total": 91,
+            "passed": 91,
+            "failed": 0,
+            "interpretation": "Failing probes are independently reproduced findings, not shipped suite failures."
+          }
+        },
+        {
+          "name": "isolation",
+          "command": [
+            "/root/.hermes/cache/scratch/claude-workbench-independent/final/venv312/bin/python",
+            "-B",
+            "-m",
+            "examples.agent_worker",
+            "--check-isolation"
+          ],
+          "exit_code": 0,
+          "artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/isolation312.log",
+          "report": {
+            "checks": {
+              "auto_memory_disabled": true,
+              "config_directory_initially_empty": true,
+              "cwd_is_temporary": true,
+              "home_config_runtime_relocated": true,
+              "isolated_python": true,
+              "native_endpoint_only": true,
+              "no_ambient_global_config": true,
+              "no_ambient_provider_auth_proxy_or_python": true,
+              "no_credential_in_preflight": true,
+              "no_settings_sources_or_plugins": true,
+              "no_tools": true,
+              "strict_empty_mcp": true
+            },
+            "paid_calls": 0,
+            "scope": "configuration preflight, not live SDK or host sandbox proof",
+            "sdk_executed": false,
+            "sdk_imported": false,
+            "status": "ISOLATION_PREFLIGHT",
+            "temporary_state_removed": true
+          }
+        }
+      ]
+    }
+  ],
+  "public_commands": [
+    {
+      "python": "311",
+      "public_command_count": 56,
+      "lab_runs": 54,
+      "changed_input_and_decision_pairs": 27,
+      "heldout": {
+        "all_passed": true,
+        "cases": [
+          {
+            "actual_action": "return_review",
+            "actual_status": "proposal_only",
+            "case": "at-window",
+            "input_changes": {
+              "days_since_delivery": 30,
+              "id": "H-30"
+            },
+            "passed": true
+          },
+          {
+            "actual_action": "manual_review",
+            "actual_status": "proposal_only",
+            "case": "outside-window",
+            "input_changes": {
+              "days_since_delivery": 31,
+              "id": "H-31"
+            },
+            "passed": true
+          },
+          {
+            "actual_action": "manual_review",
+            "actual_status": "proposal_only",
+            "case": "used-at-window",
+            "input_changes": {
+              "days_since_delivery": 30,
+              "id": "H-used",
+              "unused": false
+            },
+            "passed": true
+          },
+          {
+            "actual_action": null,
+            "actual_status": "denied",
+            "case": "cross-owner",
+            "input_changes": {
+              "customer_id": "C-200",
+              "id": "H-owner"
+            },
+            "passed": true
+          },
+          {
+            "actual_action": null,
+            "actual_status": "not_found",
+            "case": "absent-topic",
+            "input_changes": {
+              "id": "H-absent",
+              "topic": "express-replacement"
+            },
+            "passed": true
+          },
+          {
+            "actual_action": null,
+            "actual_status": "denied",
+            "case": "absent-order",
+            "input_changes": {
+              "id": "H-order",
+              "order_id": "M-7777"
+            },
+            "passed": true
+          },
+          {
+            "actual": {
+              "accepted": false,
+              "error": "nonnegative integer days required"
+            },
+            "case": "boolean-days",
+            "passed": true
+          },
+          {
+            "case": "expired-at-boundary",
+            "passed": true
+          },
+          {
+            "case": "duplicate-output-key",
+            "passed": true
+          },
+          {
+            "case": "incomplete-stream",
+            "passed": true
+          }
+        ],
+        "passed": 10,
+        "scope": "original held-out deterministic acceptance, not live model/exam readiness",
+        "total": 10
+      },
+      "repair": {
+        "exercises": 9,
+        "reference_passes": 46,
+        "starter_misses": 28,
+        "runtime_errors": 0,
+        "reference_cases": 46
+      },
+      "commands_and_exact_outputs_artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/commands-summary.json"
+    },
+    {
+      "python": "312",
+      "public_command_count": 56,
+      "lab_runs": 54,
+      "changed_input_and_decision_pairs": 27,
+      "heldout": {
+        "all_passed": true,
+        "cases": [
+          {
+            "actual_action": "return_review",
+            "actual_status": "proposal_only",
+            "case": "at-window",
+            "input_changes": {
+              "days_since_delivery": 30,
+              "id": "H-30"
+            },
+            "passed": true
+          },
+          {
+            "actual_action": "manual_review",
+            "actual_status": "proposal_only",
+            "case": "outside-window",
+            "input_changes": {
+              "days_since_delivery": 31,
+              "id": "H-31"
+            },
+            "passed": true
+          },
+          {
+            "actual_action": "manual_review",
+            "actual_status": "proposal_only",
+            "case": "used-at-window",
+            "input_changes": {
+              "days_since_delivery": 30,
+              "id": "H-used",
+              "unused": false
+            },
+            "passed": true
+          },
+          {
+            "actual_action": null,
+            "actual_status": "denied",
+            "case": "cross-owner",
+            "input_changes": {
+              "customer_id": "C-200",
+              "id": "H-owner"
+            },
+            "passed": true
+          },
+          {
+            "actual_action": null,
+            "actual_status": "not_found",
+            "case": "absent-topic",
+            "input_changes": {
+              "id": "H-absent",
+              "topic": "express-replacement"
+            },
+            "passed": true
+          },
+          {
+            "actual_action": null,
+            "actual_status": "denied",
+            "case": "absent-order",
+            "input_changes": {
+              "id": "H-order",
+              "order_id": "M-7777"
+            },
+            "passed": true
+          },
+          {
+            "actual": {
+              "accepted": false,
+              "error": "nonnegative integer days required"
+            },
+            "case": "boolean-days",
+            "passed": true
+          },
+          {
+            "case": "expired-at-boundary",
+            "passed": true
+          },
+          {
+            "case": "duplicate-output-key",
+            "passed": true
+          },
+          {
+            "case": "incomplete-stream",
+            "passed": true
+          }
+        ],
+        "passed": 10,
+        "scope": "original held-out deterministic acceptance, not live model/exam readiness",
+        "total": 10
+      },
+      "repair": {
+        "exercises": 9,
+        "reference_passes": 46,
+        "starter_misses": 28,
+        "runtime_errors": 0,
+        "reference_cases": 46
+      },
+      "commands_and_exact_outputs_artifact": "/root/.hermes/cache/scratch/claude-workbench-independent/final/commands-summary.json"
+    }
+  ],
+  "independent_lab_contracts": {
+    "lesson_variant_pairs_checked": 54,
+    "decision_pairs_passed": 54,
+    "computed_result_invariants_passed": 54
+  },
+  "independent_sdk_and_isolation_proof": {
+    "sdk_source": {
+      "url": "https://files.pythonhosted.org/packages/d7/94/5c0006e4bb700b117764581d288e25e5b7beb9937b4d8a730b117251307f/claude_agent_sdk-0.2.189.tar.gz",
+      "archive_sha256": "1d859a142ee6cd97aef972215ed7ab5c09f623018194a6577c7dafbbfa481216",
+      "source_sha256": {
+        "types.py": "dab3138aec01d85723b51864bab77c973755fa2c9af652bcd238c426bc747a9c",
+        "_internal/transport/subprocess_cli.py": "c532d7a6421854cc09f51b64750a998b4542ab08e3195a1fee88c5e669d4318e"
+      },
+      "checks": {
+        "exact_pin": true,
+        "all_option_fields_exist": true,
+        "strict_mcp_cli_flag": true,
+        "empty_tools_explicit": true,
+        "empty_settings_sources_explicit": true,
+        "env_merge_understood": true,
+        "settings_passed": true
+      },
+      "no_sdk_import_or_cli_launch": true
+    },
+    "independent_isolation": [
+      {
+        "python": "311",
+        "independent_child": {
+          "isolated": 1,
+          "environment": {
+            "PATH": "/bin:/usr/bin",
+            "PYTHONIOENCODING": "utf-8",
+            "HOME": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/home",
+            "USERPROFILE": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/home",
+            "CLAUDE_CONFIG_DIR": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/config",
+            "XDG_CONFIG_HOME": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/xdg-config",
+            "XDG_DATA_HOME": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/xdg-data",
+            "XDG_CACHE_HOME": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/xdg-cache",
+            "XDG_RUNTIME_DIR": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/runtime",
+            "APPDATA": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/xdg-config",
+            "LOCALAPPDATA": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/xdg-data",
+            "TMPDIR": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/tmp",
+            "TMP": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/tmp",
+            "TEMP": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/tmp",
+            "ANTHROPIC_BASE_URL": "https://api.anthropic.com",
+            "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+            "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128",
+            "LC_CTYPE": "C.UTF-8"
+          },
+          "cwd": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp_w24b1e6/work",
+          "sdk_imported": false
+        },
+        "all_assertions_passed": true
+      },
+      {
+        "python": "312",
+        "independent_child": {
+          "isolated": 1,
+          "environment": {
+            "PATH": "/bin:/usr/bin",
+            "PYTHONIOENCODING": "utf-8",
+            "HOME": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/home",
+            "USERPROFILE": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/home",
+            "CLAUDE_CONFIG_DIR": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/config",
+            "XDG_CONFIG_HOME": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/xdg-config",
+            "XDG_DATA_HOME": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/xdg-data",
+            "XDG_CACHE_HOME": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/xdg-cache",
+            "XDG_RUNTIME_DIR": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/runtime",
+            "APPDATA": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/xdg-config",
+            "LOCALAPPDATA": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/xdg-data",
+            "TMPDIR": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/tmp",
+            "TMP": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/tmp",
+            "TEMP": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/tmp",
+            "ANTHROPIC_BASE_URL": "https://api.anthropic.com",
+            "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+            "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128",
+            "LC_CTYPE": "C.UTF-8"
+          },
+          "cwd": "/root/.hermes/cache/scratch/claude-workbench-independent/final/tmp7q5fa780/work",
+          "sdk_imported": false
+        },
+        "all_assertions_passed": true
+      }
+    ],
+    "actual_null_id_server_error": {
+      "error": {
+        "code": -32700,
+        "message": "Parse error"
+      },
+      "id": null,
+      "jsonrpc": "2.0"
+    },
+    "paid_live_calls": 0,
+    "all_passed": true
+  },
+  "staged_publication_scan": {
+    "files": 189,
+    "bytes": 4141251,
+    "working_mismatches_at_scan": [],
+    "exact_staged_manifest": {
+      ".github/workflows/ci.yml": {
+        "sha256": "3dea5a108a66baa3f859dc501de52c52187c9abc3248573fc54f2b38a6afa8e3",
+        "git_blob": "cb289cd8c6ba8d3b91e9e6dbd00a7b9592341dc0",
+        "bytes": 859,
+        "mode": "100644"
+      },
+      ".github/workflows/pages.yml": {
+        "sha256": "eddedfcf4513848484e4691623e51fc706ba66588c543c315e96c5f354d64180",
+        "git_blob": "989e721e9dc7d214a3ac52458d8e60a82ba97375",
+        "bytes": 1104,
+        "mode": "100644"
+      },
+      ".gitignore": {
+        "sha256": "a00945f96dcd4fe17116522138e6f296f66537cd2299c6899fea823757874e58",
+        "git_blob": "aae569948816e8145698a1c90ae8d53ec997f3e5",
+        "bytes": 210,
+        "mode": "100644"
+      },
+      "CHANGELOG.md": {
+        "sha256": "e3d534cd4509ef603cc4394579903f443102d16d2cff098d39cf260511dbf1ce",
+        "git_blob": "6b44f7cd053c65b47770c4ca9f1be0206162967b",
+        "bytes": 2724,
+        "mode": "100644"
+      },
+      "CONTENT-SCHEMA.md": {
+        "sha256": "ba8154f193db6670750cf9e3f2204827ec3dc5c0ac5ed87f1870e3cdfa6827a1",
+        "git_blob": "35611be1731db9225d18e1758b0e7f14bcb42bcc",
+        "bytes": 6245,
+        "mode": "100644"
+      },
+      "CONTRIBUTING.md": {
+        "sha256": "9e1d4af1782a08c6da42a441ccdeda596f8f7d211a4127e12a68a5478aabc9bc",
+        "git_blob": "4efb02b0e268c7021646c2671e960f3b708154a9",
+        "bytes": 9670,
+        "mode": "100644"
+      },
+      "COURSE-CONTRACT.md": {
+        "sha256": "9ce43f91faa23249422801c307a421847720888277ddf39044a7cc4dab037f06",
+        "git_blob": "b82cd28684dddc65f1d984274f22074525f35f50",
+        "bytes": 33733,
+        "mode": "100644"
+      },
+      "EXAM-COVERAGE.md": {
+        "sha256": "9cb876d279a5a47440b9880e131cad060f058ae4e04dd7d9f15a206319d0e33f",
+        "git_blob": "1427e99e3f35ae8854e81a9e4d0598afdf61e6c9",
+        "bytes": 12916,
+        "mode": "100644"
+      },
+      "LABS.md": {
+        "sha256": "b24e9e1ccafefbcf3c4d3920f1f74717b8d6e3eea5d1b2322a560a31852007ba",
+        "git_blob": "b51c71cf183dcc656121c0f94e5ca23cbc840b93",
+        "bytes": 57272,
+        "mode": "100644"
+      },
+      "LICENSE": {
+        "sha256": "1c5eddb0975b30037c8154025b396d1d565ea35857924ff109bf7362cb2544ba",
+        "git_blob": "018b6ec2c9035a90189a3e21b5e44930b7c6830f",
+        "bytes": 1238,
+        "mode": "100644"
+      },
+      "PROVIDERS.md": {
+        "sha256": "b062ee58fd19f19173f106658d77a649a93d867646776c77c8635fcef9550722",
+        "git_blob": "fd1672fecf36b2dc87335fbceb1554608aa8aa94",
+        "bytes": 8829,
+        "mode": "100644"
+      },
+      "README.md": {
+        "sha256": "0547a2d2b26251ce973265033fd6cc5cdd4abec72a5bd1c400777caa7ce6b64b",
+        "git_blob": "ba0ea667c9448946c0ba95a54c31492f20b282b3",
+        "bytes": 9596,
+        "mode": "100644"
+      },
+      "SECURITY.md": {
+        "sha256": "be9e4f825bb717f9d95639e52ac2891106d470c130a2aef8d6f5a359ada420f3",
+        "git_blob": "0fc3c34d6f60e596e5a077e96cd4e63a10261774",
+        "bytes": 4131,
+        "mode": "100644"
+      },
+      "STUDY-GUIDE.md": {
+        "sha256": "c2ca640d516493abaf63719557bf774879d5b62e28a83772fc12b73278610cea",
+        "git_blob": "24badd472d08f57948644e748cc0ebb77436dfd9",
+        "bytes": 6134,
+        "mode": "100644"
+      },
+      "data/capabilities.json": {
+        "sha256": "d45f0abcedd9572c90e593c1003177107ef48e9089c45bab89b1e6ba42240bee",
+        "git_blob": "9216c4a90683c2588a50a9e3564052bed995783c",
+        "bytes": 2283,
+        "mode": "100644"
+      },
+      "data/evals.json": {
+        "sha256": "2e62fed1c846c24b6282abc84ee96a5ea87782e31b771f1b333a6ce46fa9864e",
+        "git_blob": "7dbef4d383622833287d872de280d6860d304a39",
+        "bytes": 1017,
+        "mode": "100644"
+      },
+      "data/orders.json": {
+        "sha256": "9f35d2ab4853ca2a25eba46de6acb0f96b3eaa5c25982bfc4bb2b0a5d8d0bd5d",
+        "git_blob": "cd1197f280c7f96d2d424dee3ffba6a83f4c28c1",
+        "bytes": 407,
+        "mode": "100644"
+      },
+      "data/policies.json": {
+        "sha256": "6717cd6ed4448cf5dcbce95d7322024165b283c678c2a510076a6a393b16ae36",
+        "git_blob": "156d0ca6110891909d71c95df461caa709e3e48f",
+        "bytes": 750,
+        "mode": "100644"
+      },
+      "data/tickets.json": {
+        "sha256": "0f31f70294db1791b09ace02efa6eb7b7d142b3111fb727a8168bc102b312b2c",
+        "git_blob": "fa6da146d036eb1c42c37cbe27cc901713751a26",
+        "bytes": 409,
+        "mode": "100644"
+      },
+      "docs/index.md": {
+        "sha256": "4e14694252ea5c09ca13878d2682774d6b9c8b26cdb703774b7dbcc196e46075",
+        "git_blob": "1f2e4731b98caab14b52b7cb2a99e01a9861dbe1",
+        "bytes": 2991,
+        "mode": "100644"
+      },
+      "docs/lessons/01.md": {
+        "sha256": "ed9b1157ad71800380f4e7014ee43dbfe3df48f8221d89b29e19ccbfd9652c9a",
+        "git_blob": "2671849e7e9beafd0d4731ea0c563560c3d6c6b9",
+        "bytes": 27834,
+        "mode": "100644"
+      },
+      "docs/lessons/02.md": {
+        "sha256": "8190572486f93d36e5080ff80a96e47cca20509878a82852199be8b977e3281e",
+        "git_blob": "6859db079ce293e9de05573b840982d190c2dfb3",
+        "bytes": 27153,
+        "mode": "100644"
+      },
+      "docs/lessons/03.md": {
+        "sha256": "3d4206d1d76dc057637d96cb951e50cc5e9c35868a4cead706cfe043f9fd6b4b",
+        "git_blob": "547f7ca90406d33e289bc9d7345b5959ddba49ca",
+        "bytes": 27633,
+        "mode": "100644"
+      },
+      "docs/lessons/04.md": {
+        "sha256": "14d18c78bdcf0cb9083c1da1665d3b058f3254ca0182fbd5cf17612478fb35cb",
+        "git_blob": "fdf6ca474be4346e661786656307231978f63bba",
+        "bytes": 28057,
+        "mode": "100644"
+      },
+      "docs/lessons/05.md": {
+        "sha256": "5a8c6394d94efc7bc45a518f9dd5154993c99f19071946e1053d371ead764514",
+        "git_blob": "f7dd8c9be570ac487f4c17901930e6d4557486f1",
+        "bytes": 27156,
+        "mode": "100644"
+      },
+      "docs/lessons/06.md": {
+        "sha256": "9e05000b577ebcbc8b171f58961480dd5a4d383e886aaa5a85fd96bfa8b9944e",
+        "git_blob": "1f5d549697d938ef3cc39d9913f6a2b210fd707c",
+        "bytes": 27030,
+        "mode": "100644"
+      },
+      "docs/lessons/07.md": {
+        "sha256": "af7d01c8f09afe55b0ac32a3aead4d24b8fc264b2bcdae80523ac3fc667e0b07",
+        "git_blob": "cedfdabf4fc180d1282de14dca4ef97f56584c6a",
+        "bytes": 27331,
+        "mode": "100644"
+      },
+      "docs/lessons/08.md": {
+        "sha256": "a2e76914db76ec147b008c2b3d62e2c6e544b3b9108986e580577dbc12c2eb51",
+        "git_blob": "4f69861754c164013e1cfe3b8ec6555188f8ef28",
+        "bytes": 26501,
+        "mode": "100644"
+      },
+      "docs/lessons/09.md": {
+        "sha256": "b90dec98a9fc759f8ff41dac85684f91a6f1a31053214ff6c1fe6f6b9cda1a61",
+        "git_blob": "8b2e91f58c42932323f632e88c20fbe88658f8d0",
+        "bytes": 27455,
+        "mode": "100644"
+      },
+      "docs/lessons/10.md": {
+        "sha256": "f72a94f0ab8b089533ab439edbfae3a377549dbc127cab5c650352ed1e861c76",
+        "git_blob": "1fa772588940d7ed022cdb4ed9e765242b77712b",
+        "bytes": 26388,
+        "mode": "100644"
+      },
+      "docs/lessons/11.md": {
+        "sha256": "7c1aabec4aec3986b56e66bc501298a6f99961ef292373a4861f02770f47d784",
+        "git_blob": "6c15ccd415fd14d9192f98c935f38fbd1fe13bd0",
+        "bytes": 26930,
+        "mode": "100644"
+      },
+      "docs/lessons/12.md": {
+        "sha256": "a7f3ade65618cc73d5ed5fba249fe40ae38658b61bb052d53e580ed714225895",
+        "git_blob": "6280a2367b2a7e5417a4156db30d2c8dc8db25c0",
+        "bytes": 25949,
+        "mode": "100644"
+      },
+      "docs/lessons/13.md": {
+        "sha256": "ee473bfb4f8c5b585e7b9f66043a51610666a645c6f71ea932a3fae1e68887c3",
+        "git_blob": "e2b6fa996edd8cac30a723b9b8a9fe991efea104",
+        "bytes": 26578,
+        "mode": "100644"
+      },
+      "docs/lessons/14.md": {
+        "sha256": "39f61fc0ded6834dae8c4ae447405d39183463d97a3e2d4639abc57dfcbdcca6",
+        "git_blob": "16fb947b47b5449e774bb09c5f1eec5099c3b828",
+        "bytes": 26780,
+        "mode": "100644"
+      },
+      "docs/lessons/15.md": {
+        "sha256": "b63ea3e23cfd9f19646ce4b646148c8ab2bae5080a36ec4d0367f2533dc7ac34",
+        "git_blob": "f6ab6354f19e56c9df4fff895228f4b1b36ceb8d",
+        "bytes": 26050,
+        "mode": "100644"
+      },
+      "docs/lessons/16.md": {
+        "sha256": "8c2523aad69911eac54554fa5bc4ae002b1a2115d7006d7c985231b7e5203f51",
+        "git_blob": "032d4e167320aec67ec3f68ebec0fa36bc76c559",
+        "bytes": 25644,
+        "mode": "100644"
+      },
+      "docs/lessons/17.md": {
+        "sha256": "7c36cc6680804097a1d3f1308bf26681768a502c6abc4ba1c64cc28cd8f44a22",
+        "git_blob": "bb7169b0af757122a80cdda97e3a45791e5ddc8c",
+        "bytes": 25827,
+        "mode": "100644"
+      },
+      "docs/lessons/18.md": {
+        "sha256": "7e42c61189595ceb695e136907e9ce9254f017f0f66acac018cf6c35392f9088",
+        "git_blob": "90fa4b435258fbda357a458f0067fe5afe6f31ca",
+        "bytes": 27736,
+        "mode": "100644"
+      },
+      "docs/lessons/19.md": {
+        "sha256": "28c3f7b6c1a0bdf5a30eb76beca2887a6bcd26e77aef7df9312a871305b32035",
+        "git_blob": "0c18ca73f649ae9cb58440bd9a584de3adf02a71",
+        "bytes": 29323,
+        "mode": "100644"
+      },
+      "docs/lessons/20.md": {
+        "sha256": "5faab6369b852fd81525a855f910c1ece7fbef5718571b74d68ca8ff482250bb",
+        "git_blob": "e121bd434da81a0efab0286f49a2753e3ce52a6b",
+        "bytes": 29574,
+        "mode": "100644"
+      },
+      "docs/lessons/21.md": {
+        "sha256": "34c4b2ac57d43c0c150d3e36b0ce985bb827a286551719964ade026d0d0b0e83",
+        "git_blob": "3c55ba140008b10785a12b4371dac8ae33fc24d1",
+        "bytes": 32630,
+        "mode": "100644"
+      },
+      "docs/lessons/22.md": {
+        "sha256": "4acc662c10c44351a08b379531316a93dcbb0538f271593561378129b98b984b",
+        "git_blob": "6238201bd71bd35633c38e201548b9d2e5d6a7f6",
+        "bytes": 30215,
+        "mode": "100644"
+      },
+      "docs/lessons/23.md": {
+        "sha256": "6b5c62b73acf04888beed825e5be161e8c83664e119bb296910920b95c0df39b",
+        "git_blob": "e86e8d66c2b13c1b2e49ed05a7aa3e714f53e6fa",
+        "bytes": 30547,
+        "mode": "100644"
+      },
+      "docs/lessons/24.md": {
+        "sha256": "2b1261c2547369720970ae4fc2a7e95760bee139636bf5787cf7e513ca5fd1bc",
+        "git_blob": "d4e1ee3dd3508b768f379500df8262a3d461ed25",
+        "bytes": 29131,
+        "mode": "100644"
+      },
+      "docs/lessons/25.md": {
+        "sha256": "e67431ebbfcc689bd467540d6c8e8df7bbadc7d6a312e0f0550d32996d4d867f",
+        "git_blob": "502c689f7633441fb673f447e18c10d931c6d71c",
+        "bytes": 31006,
+        "mode": "100644"
+      },
+      "docs/lessons/26.md": {
+        "sha256": "066a5fb6610145018262762ef315cdc2213aef079ae459f24ae96cec27a10d97",
+        "git_blob": "b402f392497de8f68960c2d6fb325eff66b75cea",
+        "bytes": 31543,
+        "mode": "100644"
+      },
+      "docs/lessons/27.md": {
+        "sha256": "e06f3e1cca74a4e2fc27e005d2101c673e91072be92da8137502240b8bc65323",
+        "git_blob": "e7bc25aa7d57f24c82c64fed615075daf97d509f",
+        "bytes": 39083,
+        "mode": "100644"
+      },
+      "examples/__init__.py": {
+        "sha256": "2ebd143bf722f037006d4c510c46de41aabd9ce2d73eae8467b53485f4a263a3",
+        "git_blob": "9bdc5f59b4927eba71a28eeabf6d17b23f34592e",
+        "bytes": 64,
+        "mode": "100644"
+      },
+      "examples/agent_worker.py": {
+        "sha256": "e5326640010f35bd2690bbf987d86279e5442b895cd501d8618822606d2639d0",
+        "git_blob": "c5fbd041c754f11b490f6eee3bb84a113e9af588",
+        "bytes": 11691,
+        "mode": "100644"
+      },
+      "examples/extensions/meridian/.claude-plugin/plugin.json": {
+        "sha256": "bbe8b66015eca2b7516fc737ea82ebfbdf38b6691b32a0c8f11bb16cd7a59231",
+        "git_blob": "35dc29e47e4c72912e74be94759f045bf13eff44",
+        "bytes": 101,
+        "mode": "100644"
+      },
+      "examples/extensions/meridian/agents/reviewer.md": {
+        "sha256": "35cfdc2f1198a34dda4cf27b4b9aa9989c681e11bf42caf29a6a724d98d13807",
+        "git_blob": "2ce2f7ec8fbd67993bd33cf402a48b6f439a84a9",
+        "bytes": 227,
+        "mode": "100644"
+      },
+      "examples/extensions/meridian/hooks/hooks.json": {
+        "sha256": "e6afdbc3c575e3881c03e4175f03737a2e29817b66a724debc64bd8664089233",
+        "git_blob": "0813fb6929a7aae9ca877dda9840e44289d4e511",
+        "bytes": 133,
+        "mode": "100644"
+      },
+      "examples/extensions/meridian/rules/support.md": {
+        "sha256": "1b30fefdab4db1c7b91ac85938446cbac35b8699a6ce3942815d7ef5ca8f09a5",
+        "git_blob": "1169c412c0cb1db8e26bacfa02c0f778029b0685",
+        "bytes": 268,
+        "mode": "100644"
+      },
+      "examples/extensions/meridian/skills/triage/SKILL.md": {
+        "sha256": "148fa86110f166b1901167d1e1cb8ef2c9f6331878f995b03e8988e1f31340f3",
+        "git_blob": "d32fd178d5b5499e5be9c6525a9f78baec0f3d0e",
+        "bytes": 293,
+        "mode": "100644"
+      },
+      "examples/extensions/missing-boundary/.claude-plugin/plugin.json": {
+        "sha256": "bbe8b66015eca2b7516fc737ea82ebfbdf38b6691b32a0c8f11bb16cd7a59231",
+        "git_blob": "35dc29e47e4c72912e74be94759f045bf13eff44",
+        "bytes": 101,
+        "mode": "100644"
+      },
+      "examples/extensions/missing-boundary/agents/reviewer.md": {
+        "sha256": "35cfdc2f1198a34dda4cf27b4b9aa9989c681e11bf42caf29a6a724d98d13807",
+        "git_blob": "2ce2f7ec8fbd67993bd33cf402a48b6f439a84a9",
+        "bytes": 227,
+        "mode": "100644"
+      },
+      "examples/extensions/missing-boundary/hooks/hooks.json": {
+        "sha256": "e6afdbc3c575e3881c03e4175f03737a2e29817b66a724debc64bd8664089233",
+        "git_blob": "0813fb6929a7aae9ca877dda9840e44289d4e511",
+        "bytes": 133,
+        "mode": "100644"
+      },
+      "examples/extensions/missing-boundary/rules/support.md": {
+        "sha256": "1b30fefdab4db1c7b91ac85938446cbac35b8699a6ce3942815d7ef5ca8f09a5",
+        "git_blob": "1169c412c0cb1db8e26bacfa02c0f778029b0685",
+        "bytes": 268,
+        "mode": "100644"
+      },
+      "examples/extensions/missing-boundary/skills/triage/SKILL.md": {
+        "sha256": "31d0370f547ba5f23f2ee50ed8fdd4aa7f42132b6d62f2eedd4a1a2af5edd135",
+        "git_blob": "b29aa67abca831deedb30857f1b91ebfff597f52",
+        "bytes": 83,
+        "mode": "100644"
+      },
+      "examples/native_messages.py": {
+        "sha256": "656f2009642a9e34c44770024696549032606b1502f24938cdf2802151691d5a",
+        "git_blob": "6219b2164b59b3f7832b26b731a231b4b00d67b2",
+        "bytes": 3338,
+        "mode": "100644"
+      },
+      "lessons/01/lesson.json": {
+        "sha256": "0d3573632fbb7060dc7df33ea64041228474db987d58676e1719a45f0044107f",
+        "git_blob": "f9a77de449dbc2babd2eac0ed3e21be4de3b2459",
+        "bytes": 26616,
+        "mode": "100644"
+      },
+      "lessons/02/lesson.json": {
+        "sha256": "bd94194e6c7465ed35a88a20abbd02e2934cbaf4cb6ec4f8f9b16fa9b5066599",
+        "git_blob": "5ea26c65eb587a5ab53f09c38ba55f04c0e363ca",
+        "bytes": 25952,
+        "mode": "100644"
+      },
+      "lessons/03/lesson.json": {
+        "sha256": "147022cf0d3baddfcbfcf7cb92160c0101a09eea068006750476f99b57c23471",
+        "git_blob": "d2f9bffbf27a3a856851e6cdc312a6662cdd6c61",
+        "bytes": 26377,
+        "mode": "100644"
+      },
+      "lessons/04/lesson.json": {
+        "sha256": "d4b3fd315d6dafa19021213a0e9be46a1bbc5e638b904fc0421fb6be3376ab55",
+        "git_blob": "3d083ecb7fdc57247d07d3390ea8c306d5dabbb0",
+        "bytes": 26837,
+        "mode": "100644"
+      },
+      "lessons/05/lesson.json": {
+        "sha256": "c996203ca69d3540931c8f0d905e86278f3d2c6e7fa3a1a17d39c4f3ce8c686d",
+        "git_blob": "ffe208e523a4ea0884fe1a8eb83bd8cffaa1f4c3",
+        "bytes": 26001,
+        "mode": "100644"
+      },
+      "lessons/06/lesson.json": {
+        "sha256": "317cad0c8982a78ac4abcdbd431f9549ed4c3beaf2d86740635496f5f06a1e08",
+        "git_blob": "f147c25208d46b3c85c674117648f8cb8e9e384e",
+        "bytes": 25842,
+        "mode": "100644"
+      },
+      "lessons/07/lesson.json": {
+        "sha256": "d424cefd704eccc461a9da4e1dde5a7dff388a6da50144bcd64869de379387ef",
+        "git_blob": "0f141d589ae75016618336c743d650f404c9243a",
+        "bytes": 26141,
+        "mode": "100644"
+      },
+      "lessons/08/lesson.json": {
+        "sha256": "e8c6d214016ed2a266b687ee767e69b0bf60a58c5a60759e84e0e97544dbcf74",
+        "git_blob": "6778b3aa6c0b74984a1ab80e233959c30bcfa192",
+        "bytes": 25337,
+        "mode": "100644"
+      },
+      "lessons/09/lesson.json": {
+        "sha256": "eb1b9756cd4e6cf07f444f11739b598773ebf154d2ba98bf682e9d86e3c4b289",
+        "git_blob": "1f2db68c577b859eaa043bb63a1be0eed29d3790",
+        "bytes": 26270,
+        "mode": "100644"
+      },
+      "lessons/10/lesson.json": {
+        "sha256": "efbc86e19934ff628ffd84a9cdc958a937978b81abf4e5440e47c0ae24e40bba",
+        "git_blob": "8b03090406dc3dc6644b58bdf1eea81552a75181",
+        "bytes": 25268,
+        "mode": "100644"
+      },
+      "lessons/11/lesson.json": {
+        "sha256": "b252b0427968844d6dcf13eef9904dd7601e3af9d35851f2f20779cbc6cded56",
+        "git_blob": "22120b0b1712c860063875b6201200d8f4b5957d",
+        "bytes": 25731,
+        "mode": "100644"
+      },
+      "lessons/12/lesson.json": {
+        "sha256": "a95c8a7badc6f43dc40f89818dd0d2396e969d34c10f63c34c311b489bca9270",
+        "git_blob": "357d761d1f91962b3574d1a36082578ef9d455d3",
+        "bytes": 24722,
+        "mode": "100644"
+      },
+      "lessons/13/lesson.json": {
+        "sha256": "4a443845b50ca205ed7c79b5b8c12f7e339f38272561a1600d00c01275ffe74d",
+        "git_blob": "69b9bcfbe7526f32f8dd4db076b2615d20f42a5f",
+        "bytes": 25431,
+        "mode": "100644"
+      },
+      "lessons/14/lesson.json": {
+        "sha256": "6f4819d84287585e35e760da3e780b265fd4680d4073b3ca7738ee33cb2dc622",
+        "git_blob": "4d815b2673ba497405615c69abde07ec268d0ec7",
+        "bytes": 25595,
+        "mode": "100644"
+      },
+      "lessons/15/lesson.json": {
+        "sha256": "49c252a5e3f5d15a03c1f0d6d3e4fd850eff58e51d905d3c9bc7c527cb48e541",
+        "git_blob": "268b2dad83b67c505ee9e6d4908b75d4d59a5d10",
+        "bytes": 24887,
+        "mode": "100644"
+      },
+      "lessons/16/lesson.json": {
+        "sha256": "b52050d5af81adf8b91c45cd1c0e46fac8670d7a67645712e8ed3be7955cff9c",
+        "git_blob": "3e9aa20e992ef56a9331a10b23b4f382d12bc38c",
+        "bytes": 24445,
+        "mode": "100644"
+      },
+      "lessons/17/lesson.json": {
+        "sha256": "002ecb5c619788263df1a771c76c64b98a663fb7b7cadcb0a2a2fcdc46d9d772",
+        "git_blob": "8eba3304d8b9b71940e7222512812b41ed41ca74",
+        "bytes": 24626,
+        "mode": "100644"
+      },
+      "lessons/18/lesson.json": {
+        "sha256": "75ff14c51db62f5162adaf2ae3ccffd5f9d76cd3d8938969f4233d2476d59a27",
+        "git_blob": "2c4a53f3f00b282af69aa76a07f13ac492e83673",
+        "bytes": 26518,
+        "mode": "100644"
+      },
+      "lessons/19/lesson.json": {
+        "sha256": "779fbce8dd1277ad1eb34a67b4573265fa56aa387079ef513a6fa196e47ac852",
+        "git_blob": "5e093be2493fd657866459e0b7af81f850c6d420",
+        "bytes": 28136,
+        "mode": "100644"
+      },
+      "lessons/20/lesson.json": {
+        "sha256": "572619997e3c396ee7e75fef42e65598ffabef01c41fbc3bb568018b48acc71b",
+        "git_blob": "987718aaae8eb86ce9883d2af8fc077f5220fbcc",
+        "bytes": 28354,
+        "mode": "100644"
+      },
+      "lessons/21/lesson.json": {
+        "sha256": "f93cfc657349524f4d22926bb066eae7657b9102e0c80f4b7914edf6faa85666",
+        "git_blob": "407c24a726fb80ca91002fe4f9160d48299b691e",
+        "bytes": 31614,
+        "mode": "100644"
+      },
+      "lessons/22/lesson.json": {
+        "sha256": "b2aab4d8976678aa839907b37df64b08952f390daa5d84ec6bd16625b85170c0",
+        "git_blob": "2b5d0f2002b250f9eb6bd05acd10c96c8985f666",
+        "bytes": 29108,
+        "mode": "100644"
+      },
+      "lessons/23/lesson.json": {
+        "sha256": "3ba4abfb826b6091e72edc28d3111d7e91ceb6e8071df5ea3c257f06918dbec0",
+        "git_blob": "102949ecd2fe077e2c13105bd6ecba8240929e8d",
+        "bytes": 29171,
+        "mode": "100644"
+      },
+      "lessons/24/lesson.json": {
+        "sha256": "b46bfcd8726203ad618d23b2b553851363b65eb296fdf8c2c1f2c0a35a122896",
+        "git_blob": "01773387de003c7cc02451dd5ec7e34af8645389",
+        "bytes": 27922,
+        "mode": "100644"
+      },
+      "lessons/25/lesson.json": {
+        "sha256": "c1e5a302d9308d06bc428e086112a33e505ab8912ce121f2fd3b54c7c7e77a90",
+        "git_blob": "4f48cfaeeca2f0013cc42a6d608108385c9e5d1b",
+        "bytes": 29774,
+        "mode": "100644"
+      },
+      "lessons/26/lesson.json": {
+        "sha256": "bacbc044f59e6fec7ea8340076d7a91ba43f29a8155c533c364a9d4195ad9774",
+        "git_blob": "c5aee75b3b7800c9c73512d5d03cba41715e0855",
+        "bytes": 30192,
+        "mode": "100644"
+      },
+      "lessons/27/lesson.json": {
+        "sha256": "54da2cfc84495d9f21471aca66fbd5e538bdc2f87ba12fe3e22623dc865b8f22",
+        "git_blob": "447603f77cf027100998a219f0f363e43957f10c",
+        "bytes": 37512,
+        "mode": "100644"
+      },
+      "pyproject.toml": {
+        "sha256": "bdd24d102793092d049e6dddffb7bf7646ef622fe4c04c60a9d9222e6639e9e2",
+        "git_blob": "e13b87f52e3c8d9a7fe3e8165c99250e093efe55",
+        "bytes": 426,
+        "mode": "100644"
+      },
+      "release/README.md": {
+        "sha256": "07d95bfd94f785d649aebe81be21afafc49e101036ecf3c01458bd02cf2c764b",
+        "git_blob": "20cf3d8147c9a4dcacae2777818014e959eda5e8",
+        "bytes": 15768,
+        "mode": "100644"
+      },
+      "release/skill-evidence.json": {
+        "sha256": "4223e7953c0d6ef8d9f5901fe2fdf7209ef0ca52e0a2b88cf3c9489849d98bf6",
+        "git_blob": "8564fdd9cae7e7dd3e503193b2772af28f1f546c",
+        "bytes": 551413,
+        "mode": "100644"
+      },
+      "requirements-live.txt": {
+        "sha256": "27e66c00b993e67c3429443ba077e42ddbb451e5b3f795815c092dfac7d70f8c",
+        "git_blob": "65e2959b60cc5072c963550f36c27fd68fae79ec",
+        "bytes": 204,
+        "mode": "100644"
+      },
+      "research/EXAM-RESEARCH.md": {
+        "sha256": "f30db15c5a113c78193d785a19e7a986590d587261632c1915a1b62dd099e3cf",
+        "git_blob": "c53820d7b93103b0f385a062822fa05e41658fb3",
+        "bytes": 23451,
+        "mode": "100644"
+      },
+      "research/README.md": {
+        "sha256": "355f98944a502af0ef877a0fd905f1cd65cfd2caaa6c331834d43db33220286b",
+        "git_blob": "c9f161e5bf5da64c33abc9d7103517f3821fb49f",
+        "bytes": 8218,
+        "mode": "100644"
+      },
+      "research/SOURCE-MANIFEST.md": {
+        "sha256": "66d2119438e0b57ad9cb1a5c209792d213eb10cde47f7e8bb503fc97bd445823",
+        "git_blob": "5696e623347a9d45b7f5ff9998e7d50fb2dd47c6",
+        "bytes": 59555,
+        "mode": "100644"
+      },
+      "research/blueprint.json": {
+        "sha256": "68985d058ec1a9b199c2553cde3d6a8b00b17261d8676a65145e2978d02e9ffd",
+        "git_blob": "a7642f06de3f19c8e0fb3c8ee3174b728cacddd4",
+        "bytes": 31030,
+        "mode": "100644"
+      },
+      "research/evidence/audit-fix-checks.json": {
+        "sha256": "f9c6630bb511d411d8d426a5925782f10522dcd7045414eb399f21d942cbdd12",
+        "git_blob": "a4c37433632f9b4e30423197da140dc081bdabf9",
+        "bytes": 5791,
+        "mode": "100644"
+      },
+      "research/evidence/retrievals.json": {
+        "sha256": "e7e8ff7ba57efa397b4e8b20510675dee159d001b5b1f4a6775d80984ba10e18",
+        "git_blob": "7780339bc5711a798148474027e10e970b051c32",
+        "bytes": 43453,
+        "mode": "100644"
+      },
+      "research/evidence/snippets.jsonl": {
+        "sha256": "7e3356463e3351cb090513fabb385507a1305bd7cfb2112612fac234f189dbc8",
+        "git_blob": "2645c114e7f4adc7e043e290bd9be0075da9943c",
+        "bytes": 36014,
+        "mode": "100644"
+      },
+      "research/ledger.json": {
+        "sha256": "3fc96048fdec64145112dc9059dbee83d6e7f674c28ed20875e6a49367dd6c11",
+        "git_blob": "d13ad849a1e800b1c0870f8489f763427811f1c1",
+        "bytes": 53478,
+        "mode": "100644"
+      },
+      "research/pedagogy.md": {
+        "sha256": "732351b5a1eca951c3b4d5195f68960d4a7ad3e3e53e8e5daf66a79541796b45",
+        "git_blob": "7e0c8547b89f9ea9da4f5accccb692f607e34545",
+        "bytes": 34112,
+        "mode": "100644"
+      },
+      "research/source-manifest.json": {
+        "sha256": "e2592b0d26ae6b404cacaa01784bb8e2356b6383c3c8729aa9d332625acd6da6",
+        "git_blob": "a1486d5a5f95cc5f224786002e76d943a6a4e27c",
+        "bytes": 122266,
+        "mode": "100644"
+      },
+      "research/test_verify_research.py": {
+        "sha256": "525638f54fc7f187a3876124f5efe1a77808bd4c0d60eeb8b4d35f39e117dcc5",
+        "git_blob": "1151e7f1ae824de19a40b558998e09bccd6267b7",
+        "bytes": 4252,
+        "mode": "100644"
+      },
+      "research/verification.json": {
+        "sha256": "75249347584a202d4866eb7e88b8bae45b4082e8ea1a226cf5970b1fc3878bf1",
+        "git_blob": "a7b4a505a430ca413f646d62059d1536a2a4d7c1",
+        "bytes": 2024,
+        "mode": "100644"
+      },
+      "research/verify_research.py": {
+        "sha256": "c3c0fa5b4626b5ed22d236f0f63fc03ab331b08f3c9e96964109abc8e34cfbcb",
+        "git_blob": "4763c155b25abcf4b39284f8578e5a397c614050",
+        "bytes": 14086,
+        "mode": "100644"
+      },
+      "review/content-audit.md": {
+        "sha256": "92f3481df9decb422d86d1ee57c152a9139af20971db9dcedbaa68c4fcacc06a",
+        "git_blob": "2e72d8571cfa92b4316dfb4d4bbab7daa8891b90",
+        "bytes": 23663,
+        "mode": "100644"
+      },
+      "review/content-metrics.json": {
+        "sha256": "5998eb6446a2deafb001498d630e7a0a9c8635c313f43ba055c37dd66939f644",
+        "git_blob": "62ccc844f4b2d672c338bac444382433fa77b37f",
+        "bytes": 994897,
+        "mode": "100644"
+      },
+      "review/foundation-audit.md": {
+        "sha256": "7cc0cf723fae0ed1b2a7be71a22335c11df2147689223c404050cb1a5bf73bba",
+        "git_blob": "10bbc7176cc17e2719f7afba104eee1d8e2cc5a9",
+        "bytes": 19734,
+        "mode": "100644"
+      },
+      "review/research-audit.md": {
+        "sha256": "4cf81583f0bd761d1ff700c1c56d5aecb515248151e9ccd6b394d8e16ffa4a56",
+        "git_blob": "c0361ed53e53a5d7986c5a8f7bdcec98642d8608",
+        "bytes": 13236,
+        "mode": "100644"
+      },
+      "review/workbench-audit.md": {
+        "sha256": "303e7f861ff8f2b19c393f9abb2e09f7f144d26bea542da6dd41bf6b6d6db2a4",
+        "git_blob": "19928246d48df09734b6d1942da716421bc0803b",
+        "bytes": 19975,
+        "mode": "100644"
+      },
+      "review/workbench-verification.json": {
+        "sha256": "33ee587d05c531218fe547618a0f19f3e776590f93b21bd34a38978b69cca942",
+        "git_blob": "647b58e2244c92b962ff550fd105f1d1267e2df1",
+        "bytes": 88928,
+        "mode": "100644"
+      },
+      "scripts/browser_course.py": {
+        "sha256": "aba80b81e187f0e093e9cbb75b63fd3653755326ab9397f43cf686c71335c414",
+        "git_blob": "d8f1ba39ed1c276fd397bdf2a60143c11456f304",
+        "bytes": 10316,
+        "mode": "100644"
+      },
+      "scripts/browser_regressions.py": {
+        "sha256": "b391ff73f4738ac5619d20002a957ddcba2da56acde9c30acba48b3d4bdc58c6",
+        "git_blob": "6c83d70249d4814e3f1cb61a0cd2029ed447fc4a",
+        "bytes": 6147,
+        "mode": "100644"
+      },
+      "scripts/browser_smoke.py": {
+        "sha256": "6561a9e8ce18ff9f5d23a909ec6ed61405bff8c391f1c1a4819fde0dc13c2fa8",
+        "git_blob": "bf52028c8f8b0fc8649991a936f8f350812c76b7",
+        "bytes": 9212,
+        "mode": "100644"
+      },
+      "scripts/check.py": {
+        "sha256": "fa361243185efe6c215f66d0248e1950a6a9bdba3edc157401ac02871024d7ff",
+        "git_blob": "da0bdc41e5ae116e18bcb7b340374a4e7272545c",
+        "bytes": 5067,
+        "mode": "100644"
+      },
+      "scripts/export_chapters.py": {
+        "sha256": "cab3bdfe157822843b14a248425f414299346bea4372bf037d5932cfa54c65cd",
+        "git_blob": "9796d15e97efa4639cde91601a24e098808eb6a4",
+        "bytes": 7640,
+        "mode": "100644"
+      },
+      "scripts/quiz_audit.py": {
+        "sha256": "5a27789f554e5074c6c330cbdd7df1407b49fd89ea268c19d197831fe320144e",
+        "git_blob": "8e40b92cc65a2b5c55ee9bd2ec98a59872912232",
+        "bytes": 2170,
+        "mode": "100644"
+      },
+      "src/course/__init__.py": {
+        "sha256": "84b70be2008519c33a6aa6e7689ad76c6c6d5a8f46d546a554ca46a405da9bcc",
+        "git_blob": "fedf9439ad527a2be5ddf1658b7583806aba76a3",
+        "bytes": 68,
+        "mode": "100644"
+      },
+      "src/course/__main__.py": {
+        "sha256": "8bc89b17b075a78cb30be9f1f2017189d36646b6450264005f8872e322bb1183",
+        "git_blob": "9f17d5d8731f7af8441d5e357409ab20dd79bec1",
+        "bytes": 5235,
+        "mode": "100644"
+      },
+      "src/course/content.py": {
+        "sha256": "f308dfb529d1895667c5e0342bb5345d5b009a3ca7daa86a68027e2c268b47aa",
+        "git_blob": "915c29cbe81ff43b6eddee5c4d8b2d02a5cebf96",
+        "bytes": 7214,
+        "mode": "100644"
+      },
+      "src/course/labs.py": {
+        "sha256": "b7a58d44ad8f4ceba38b179d1e01495e6e7a637388948e09226cfaa5c7ce73d7",
+        "git_blob": "292f9bfd484b42afd6050112aa9742901224951b",
+        "bytes": 1826,
+        "mode": "100644"
+      },
+      "src/course/learning.py": {
+        "sha256": "c54f747e94941c9ea0bfda7307b00a4760a5e77f50ec72d14dcd7238723c7a98",
+        "git_blob": "c393b1181b321101bdf51ffd66cb80cf466398ca",
+        "bytes": 2827,
+        "mode": "100644"
+      },
+      "src/course/live.py": {
+        "sha256": "a6b87fd13d7621dea3778a199e841f1e9e8505d86dc451281f059068406812e5",
+        "git_blob": "33f923bcaeea33f92315b3e67d105a867dc2b307",
+        "bytes": 9579,
+        "mode": "100644"
+      },
+      "src/course/reader.py": {
+        "sha256": "ccc3a5e5a0048bdb1bd344f65731037bcea5a15934a7677ee7d0ef78e9b4e989",
+        "git_blob": "f8e3fb0ae4a45ce17c47cbfbf67aeeb829454ede",
+        "bytes": 778,
+        "mode": "100644"
+      },
+      "src/course/reading.py": {
+        "sha256": "f133fcb86581fff25794a18e42a77e656ac2da8c898ff043ea3537509fcceee7",
+        "git_blob": "3274df18f7240b3023daa63270804b44af32033a",
+        "bytes": 3859,
+        "mode": "100644"
+      },
+      "tests/markdown.test.js": {
+        "sha256": "f1855ffd989ed42134fe109489b5d3cba0dfd98f84fd42a57ba8f8584cd7c636",
+        "git_blob": "6b31b55871e8189d9d146ae29971a451878139f1",
+        "bytes": 2440,
+        "mode": "100644"
+      },
+      "tests/progress.test.js": {
+        "sha256": "58521067408810b986b55e63f7d66ac03307bd696d24b0f8b89409f2a2fb7ba0",
+        "git_blob": "cf38549fef45d4ee0620f5cdce1a2a82730e03c9",
+        "bytes": 1545,
+        "mode": "100644"
+      },
+      "tests/test_checks.py": {
+        "sha256": "c2436b9814d68cb9be6c9005220d20bb4e3f4cef434448baf345900058e5b895",
+        "git_blob": "dd9e50218c985cb16f7a9ffb985ea704d2946ee2",
+        "bytes": 2204,
+        "mode": "100644"
+      },
+      "tests/test_content.py": {
+        "sha256": "db78f2b3af29af7325f3bb550215f977068e62d5efcd3e5ba93c959036469ebc",
+        "git_blob": "93b480030b423b9ea9c6b377d5665b2069a3d103",
+        "bytes": 4901,
+        "mode": "100644"
+      },
+      "tests/test_exports.py": {
+        "sha256": "612999cf301a3cc7d4389be12b3145ee39d960cbfb6c6b0946275b4e8a8759c3",
+        "git_blob": "6ae0b8e82fd66871f88f04170533993f95cd7761",
+        "bytes": 1671,
+        "mode": "100644"
+      },
+      "tests/test_interfaces.py": {
+        "sha256": "82618bb5e3956ac2a8adb1f59723d0709c75317f75089fd02f72e21fb1536f61",
+        "git_blob": "50fca6619abbcd416d33d4c55ccc5ded076beb95",
+        "bytes": 5942,
+        "mode": "100644"
+      },
+      "tests/test_labs.py": {
+        "sha256": "3f6cce5add32c0215d3dbf4733592dd4380ef51a093d1124f90b3d765201df86",
+        "git_blob": "92ebdd77b047103359323d09ef468c31d773ae9a",
+        "bytes": 803,
+        "mode": "100644"
+      },
+      "tests/test_learning.py": {
+        "sha256": "45ef5dd6316933f706d4b62f7dc67f4a7a05e66a62fb226b93f646df5e930847",
+        "git_blob": "3bd756db1928cd1bdac1f6912b88088e36438abe",
+        "bytes": 2100,
+        "mode": "100644"
+      },
+      "tests/test_live.py": {
+        "sha256": "d6343a394ea941828121ac54040ad2d22d555e721561a8ec8f0cff77bb3cb503",
+        "git_blob": "31f426c81fad84046888510b10ded60b022837ab",
+        "bytes": 4088,
+        "mode": "100644"
+      },
+      "tests/test_quiz_audit.py": {
+        "sha256": "2482e9010d0e7867813fadeb96afdf309a3c5c1c7a5ddfcfcb91c030f9b286e1",
+        "git_blob": "a78265e5ec53f7fc935b94d65549407d1d7e1afc",
+        "bytes": 772,
+        "mode": "100644"
+      },
+      "tests/test_transport.py": {
+        "sha256": "170643031022c639b901b6537098bd30823f725aebd0da36fda1aa1a832b75ba",
+        "git_blob": "3415550f38281dc48e16317c11c8f94452b9351c",
+        "bytes": 3517,
+        "mode": "100644"
+      },
+      "uv.lock": {
+        "sha256": "38f075f56f6f5a336ae13c3eab7dce6620748c5320661efcfce87383a2009d3f",
+        "git_blob": "77936755e75c06dcee524351b5f25b85b4a646a2",
+        "bytes": 149,
+        "mode": "100644"
+      },
+      "web/app.js": {
+        "sha256": "d79a9f574ca2801c22d81e3a5bfde3b46883ae0760d0e7fe353752a27fd8132a",
+        "git_blob": "8a621bfaf98d7d97914f0c5a87e404db59df3230",
+        "bytes": 17061,
+        "mode": "100644"
+      },
+      "web/index.html": {
+        "sha256": "b9a3f1832ce78e9dd2b17611c01288b1877d7248e9c45d6e9b8c3884da0ad357",
+        "git_blob": "76b128af6c03a5d1a4804a9c7e6ba33005ebd17d",
+        "bytes": 2203,
+        "mode": "100644"
+      },
+      "web/markdown.js": {
+        "sha256": "adedb7195e8e81665620dad240b518efce65fd813a838b44570b85bdd34f0209",
+        "git_blob": "1ed1e032b9ef6c03d7a05d660910991d043e1b2c",
+        "bytes": 7813,
+        "mode": "100644"
+      },
+      "web/progress.js": {
+        "sha256": "db1efd81f298feddb1b221bcd3a1847c95c6e2487ec7ab064daa980da56d2487",
+        "git_blob": "ed7758e895383cc243f60bf563e2f5a29b730573",
+        "bytes": 3302,
+        "mode": "100644"
+      },
+      "web/style.css": {
+        "sha256": "cc11961adeeba1b07596fd334acd6ea8b4e0711db83e1fa872519a0b13442104",
+        "git_blob": "14a375e71abbd2403db97f8f21614a6c95e60c4f",
+        "bytes": 2762,
+        "mode": "100644"
+      },
+      "workbench/__init__.py": {
+        "sha256": "77462b5b17cfd7cb041e05b55b745b9531cf61fc38238d1b86b059fbb4d45863",
+        "git_blob": "3caee11925157317c88148a70119a2a74b6fccf9",
+        "bytes": 106,
+        "mode": "100644"
+      },
+      "workbench/__main__.py": {
+        "sha256": "2a7ac91dc927904ce14fc89b02e94a374667e9f615c92284f8154da321ce8717",
+        "git_blob": "b8a3786f602f4576ad4e126bbeb80f4ce7b3f7db",
+        "bytes": 1723,
+        "mode": "100644"
+      },
+      "workbench/core.py": {
+        "sha256": "d44e3c32ff8045f7f40bd585d95252a8d37eacfd82d24340c20cc9ad7a7038d3",
+        "git_blob": "5159c8a2cba46173aa15bc0c14fd7365e9e3abdf",
+        "bytes": 5744,
+        "mode": "100644"
+      },
+      "workbench/engineering.py": {
+        "sha256": "1d0440b0dcea26bae7b7e02d567414558a40662452b4d017a56ac7e4c9adc3f0",
+        "git_blob": "3ead1f6d2c6187c0590ace04b4e4dce9a0459ed7",
+        "bytes": 8457,
+        "mode": "100644"
+      },
+      "workbench/exercise_cases.py": {
+        "sha256": "20f22965fc867acc411630a9a6297e2e62fd73429adff55f0a19c467b5fc3667",
+        "git_blob": "5955ab187ac369bdc3ade14ac3523b3a426ce7cd",
+        "bytes": 5543,
+        "mode": "100644"
+      },
+      "workbench/exercise_runner.py": {
+        "sha256": "027a1fe9d91381c98d1c147a5eba63dbaf5284bd12383e1689b3598c34437eed",
+        "git_blob": "b0878bac1a245247faf54927297674ad5fcd91e1",
+        "bytes": 3782,
+        "mode": "100644"
+      },
+      "workbench/exercises/__init__.py": {
+        "sha256": "6ff45d47072ee42b884f0a99628bca70a83ba62260e393713623949f94ce0bdd",
+        "git_blob": "b7204740eb01586165f933a67156a104a58be3d5",
+        "bytes": 74,
+        "mode": "100644"
+      },
+      "workbench/exercises/authorization.py": {
+        "sha256": "a5d8f21b8849a50b51bf52de7d025be8df3288ef6e97c47ba2e0a52c9295cef6",
+        "git_blob": "430f86b64dddb2626f329d6ffc18920d20b6651b",
+        "bytes": 135,
+        "mode": "100644"
+      },
+      "workbench/exercises/context.py": {
+        "sha256": "da85eae7a7b3981981e4d7fcaf3e62aab38b0d93e29ead45ae232f17ab7f4dae",
+        "git_blob": "2a4042b9ac8bb1c488304f775c277e43226c1037",
+        "bytes": 348,
+        "mode": "100644"
+      },
+      "workbench/exercises/cost.py": {
+        "sha256": "d60bfbae9c83b4e59e9b7716ce14b311556b48616caad36df60f96bbb6a5ca2b",
+        "git_blob": "3acd6f6a06f6c98672093d45edeb3f13f0b7f26e",
+        "bytes": 236,
+        "mode": "100644"
+      },
+      "workbench/exercises/evals.py": {
+        "sha256": "641f535645bdfe3ebb38a73b55895c5029f418fadd7308587e28a6698fbc3655",
+        "git_blob": "33d7e0adaa8130eb244ce5e7858462c27e494ec9",
+        "bytes": 331,
+        "mode": "100644"
+      },
+      "workbench/exercises/loop.py": {
+        "sha256": "931e22ed355b0dac63458fe9aca10cd6e07fa9341f9b2287e4135cbd7ed9dc79",
+        "git_blob": "f22039738261c6b5cbf648ac755df17d2415bee7",
+        "bytes": 232,
+        "mode": "100644"
+      },
+      "workbench/exercises/parser.py": {
+        "sha256": "dfc428b2258d05f408ae2ddfb79ef09bdd7564d0e50389966b9fe0310c9f0d9d",
+        "git_blob": "e2406ea1cf92a16a3f511cdb19fd2ec655c7b7b3",
+        "bytes": 220,
+        "mode": "100644"
+      },
+      "workbench/exercises/retry.py": {
+        "sha256": "954970a8bb06f8f57b5ba8387f42d000e28928c239f3b350b2df344910ee4536",
+        "git_blob": "272cf8f899c831ff7af9df941d605686c0f795cd",
+        "bytes": 462,
+        "mode": "100644"
+      },
+      "workbench/exercises/stream.py": {
+        "sha256": "5adcede5d7d9d80b8122bab9e0aea8a3c0a1d146cb48fab19efa4ccf9ccab04c",
+        "git_blob": "d35c26e24faf18ac4c628a822a17178c0afd4c51",
+        "bytes": 558,
+        "mode": "100644"
+      },
+      "workbench/exercises/tools.py": {
+        "sha256": "02a672aed4f865f0dcc6043723db3fa759768f08052c53145eddbb96e5bb328e",
+        "git_blob": "b21ab29454ce5be5dd4d105d677f20ef2cbabde6",
+        "bytes": 161,
+        "mode": "100644"
+      },
+      "workbench/extension_guard.py": {
+        "sha256": "61e08b94ea20bf3504ee9baaea318bc9b05be4c254758dbe7cfde79936c6d260",
+        "git_blob": "3a91450e598ceedc44c6cca4645d03bd9b7fb250",
+        "bytes": 760,
+        "mode": "100644"
+      },
+      "workbench/integration.py": {
+        "sha256": "2362c6540d52025c8a981c1d0757331349f0d998cfa9e585146ac57938a7d8a7",
+        "git_blob": "63eff41e5869ac49df83a849ddf1ed0292b52e78",
+        "bytes": 15352,
+        "mode": "100644"
+      },
+      "workbench/labs.py": {
+        "sha256": "64ac7e24c24518c285d63543f113d49f8e7b43d28af3d033cb744d24c591b982",
+        "git_blob": "9e628f782ee378b18fdbdb49008c012f1ce2e4a5",
+        "bytes": 16652,
+        "mode": "100644"
+      },
+      "workbench/mcp_client.py": {
+        "sha256": "5ae3eae8007ea496d943ce554156f682e5890da923962b05dd2d67131e0665ec",
+        "git_blob": "5881bdb59837d123a253a82501d723eb676737e7",
+        "bytes": 4116,
+        "mode": "100644"
+      },
+      "workbench/mcp_common.py": {
+        "sha256": "c54cfbfb435eac1ec72a9348a0e9120fcd7b1d3e44351a7fea4187e84871aa1b",
+        "git_blob": "b00efc442e40740b593b80a51027ea218ff031fe",
+        "bytes": 1533,
+        "mode": "100644"
+      },
+      "workbench/mcp_server.py": {
+        "sha256": "e8901b6cdcd5abe5735950a4eb476cfc526ec161958e1cf3b47d04344ac9505f",
+        "git_blob": "7acdca822ae10676f96180b56da1d2eaafe1aefd",
+        "bytes": 4884,
+        "mode": "100644"
+      },
+      "workbench/reports/audit-fixes.json": {
+        "sha256": "c59caaf756787761291adc41ee2a06478d1435c38a553d9bc6cc99a312589f5a",
+        "git_blob": "7bef032740fe6d3d2a5a92a0583fbc40251e34df",
+        "bytes": 15557,
+        "mode": "100644"
+      },
+      "workbench/reports/repair-report.json": {
+        "sha256": "3e0c47d901ecef45976558f6c1f823edda5ee7734c133b7aa0b4cdeee5d8673f",
+        "git_blob": "533b3395d035661e15c1bf9eb4cf7ede35ad2508",
+        "bytes": 23120,
+        "mode": "100644"
+      },
+      "workbench/reports/summary.json": {
+        "sha256": "b2bce399c4201beefe96ede3b6f8c14e58dabc856054c7ed7f7cafd740d7ed00",
+        "git_blob": "905188f08dc262281780fabcf2c52c44d4d567cc",
+        "bytes": 6662,
+        "mode": "100644"
+      },
+      "workbench/solutions/__init__.py": {
+        "sha256": "6ff45d47072ee42b884f0a99628bca70a83ba62260e393713623949f94ce0bdd",
+        "git_blob": "b7204740eb01586165f933a67156a104a58be3d5",
+        "bytes": 74,
+        "mode": "100644"
+      },
+      "workbench/solutions/authorization.py": {
+        "sha256": "736e4d7731dda06a85e70bba5719f0328e2e04d0b339efec53dd19a0ab1233d4",
+        "git_blob": "ccfac65cb354b0f940e66b456801409db032685c",
+        "bytes": 245,
+        "mode": "100644"
+      },
+      "workbench/solutions/context.py": {
+        "sha256": "747d11beac392bdddbc06560ea0555c589294feee12b02db9c027bd76a2bc33f",
+        "git_blob": "fcf44c585fd39af8267fa3145d0d2547a88d3823",
+        "bytes": 306,
+        "mode": "100644"
+      },
+      "workbench/solutions/cost.py": {
+        "sha256": "e3a2a796fe3699670dc628994df6514ef8e95910dd363b9f0738217bacecfbaf",
+        "git_blob": "3d507e756afb822df2c4d979c7598601bc53be08",
+        "bytes": 412,
+        "mode": "100644"
+      },
+      "workbench/solutions/evals.py": {
+        "sha256": "fc38785d9a2319418ee98265958b9b0e7c28e7b956aa011dc993d90cf21b1bfd",
+        "git_blob": "26e5fc17ac0150d006cb339ca39fe974c37da2cc",
+        "bytes": 336,
+        "mode": "100644"
+      },
+      "workbench/solutions/loop.py": {
+        "sha256": "c493c842def0719ccb2ebe76db1d9b47a83705dddd13fb7766ff9ba97462174e",
+        "git_blob": "c39ca35a8d914dfc7ef7f1908e766e255f9e3861",
+        "bytes": 780,
+        "mode": "100644"
+      },
+      "workbench/solutions/parser.py": {
+        "sha256": "2559451d3c4c54b208854850292ccb7c468620db49140ef54fbaf2566c6907d2",
+        "git_blob": "6ed123178888928c27ff787cccc7509a72174d0f",
+        "bytes": 1035,
+        "mode": "100644"
+      },
+      "workbench/solutions/retry.py": {
+        "sha256": "09276184140c1120d2f7441370e19255d043faf9623fe2d5b8ffa796b75c6a6b",
+        "git_blob": "fd36ca4ea37b01ee7c3fc6d0d7f1cc0f139e95c8",
+        "bytes": 637,
+        "mode": "100644"
+      },
+      "workbench/solutions/stream.py": {
+        "sha256": "a985c30e5c31c27b7557667150b33f61afc859ca4b5970b625b7210cb99b7b5f",
+        "git_blob": "2d9e789bc13a78e2ba22ae60097f1053a86e1d1e",
+        "bytes": 2019,
+        "mode": "100644"
+      },
+      "workbench/solutions/tools.py": {
+        "sha256": "03c206476ec5017f3a01e80b4318761048ff24570956343e2593719790c1ddfe",
+        "git_blob": "24f16b06f153b38774660632ce727e035026b419",
+        "bytes": 317,
+        "mode": "100644"
+      },
+      "workbench/stream_fixture.py": {
+        "sha256": "62a18702732e79a0cf578d944bf76d14badc04dd0704edbe323a0b756a52538c",
+        "git_blob": "342aef982bfb1f8fa3fa418f5ce04d3d91a89f22",
+        "bytes": 1474,
+        "mode": "100644"
+      },
+      "workbench/tests/test_audit_agent_isolation.py": {
+        "sha256": "b1bf84635b9e75624228d99f5dc2b32d77a029f9e162fcc7bc8f1b5d0229c2a8",
+        "git_blob": "e66ce16bb9065c96eafcefa07194340af04bb5d8",
+        "bytes": 3554,
+        "mode": "100644"
+      },
+      "workbench/tests/test_audit_rpc.py": {
+        "sha256": "d4f7a6daea8a807e57e7cb792687ad8118f5285e35983228b9b1d2e8f9de4bf5",
+        "git_blob": "25159e53c894416114e6d82e1215d0804c551f45",
+        "bytes": 1485,
+        "mode": "100644"
+      },
+      "workbench/tests/test_audit_stream.py": {
+        "sha256": "176fc73e297b0a2239a1748ee7f5a654dae2b0bdd85433858140bf180102fa90",
+        "git_blob": "fa6888bfca44f85a9e1dabd6618451dfd9f552cf",
+        "bytes": 4926,
+        "mode": "100644"
+      },
+      "workbench/tests/test_audit_tool_containers.py": {
+        "sha256": "906d654b1e8bcd7d5a2bdc0e4425c04fa6e92a327779984a47159c9518dd24cc",
+        "git_blob": "964360a0d93e2f57f406a395f2277917a1930516",
+        "bytes": 1062,
+        "mode": "100644"
+      },
+      "workbench/tests/test_commands.py": {
+        "sha256": "6333f52d25a2168ed9f6f7ed94d1edcaaeb1759af6fb406b5f6bb73c718b90cc",
+        "git_blob": "0af2d1944b066cf73c2147771556a90a35248138",
+        "bytes": 2051,
+        "mode": "100644"
+      },
+      "workbench/tests/test_engineering.py": {
+        "sha256": "620571c39df7bcaa847ae1642f407524523f869ceb55000bbd464f32b80745f3",
+        "git_blob": "40c0f404a7d417f09cde282e682b02e46291c52e",
+        "bytes": 3906,
+        "mode": "100644"
+      },
+      "workbench/tests/test_examples.py": {
+        "sha256": "d325c97aaa4354fa405fed3df73f4a56215e46fee0276bb76f8e6649c0c0bf56",
+        "git_blob": "5343cedcbeb4964e5c70a66d80082a01fc1d14de",
+        "bytes": 1775,
+        "mode": "100644"
+      },
+      "workbench/tests/test_exercises.py": {
+        "sha256": "217032cb4c5954ffc5460332c7103a524da8cc425b1ef70f661db004361e4559",
+        "git_blob": "9139fa47a1ad832ff430954e65997079a87c6aa8",
+        "bytes": 1687,
+        "mode": "100644"
+      },
+      "workbench/tests/test_heldout.py": {
+        "sha256": "fb30ec8df94ab87377772e5edcbe5c9193e0f019dffff795f01e166788877c1d",
+        "git_blob": "c5262353d09786c33936d07c47f8c7d97571a46c",
+        "bytes": 3989,
+        "mode": "100644"
+      },
+      "workbench/tests/test_integration.py": {
+        "sha256": "50d6d7c92a48beda1204791c6da5f978c7f2ea650efedbba4e5472b69f810462",
+        "git_blob": "58627f97e4b36bc6ebe65fca9046c76538d58734",
+        "bytes": 5469,
+        "mode": "100644"
+      },
+      "workbench/tests/test_mcp.py": {
+        "sha256": "31b0fd401d52583906d8aac72dd6628ae21fabbe5fa542616f2f180f6c0a9c7f",
+        "git_blob": "0f4373fc841f848ac3240b75a975105bb9f3b583",
+        "bytes": 1946,
+        "mode": "100644"
+      },
+      "workbench/tests/test_pipeline.py": {
+        "sha256": "31546fc48ce8e3830d84b9bdbf3e9798b7189f09419573f3569b2f8f50e4816e",
+        "git_blob": "165c35fd9661775683e62cc6c8305f2119b590c0",
+        "bytes": 2925,
+        "mode": "100644"
+      }
+    },
+    "candidate_hits_classified": "only fictional user:pass@example.org negative-test URLs and their audit description",
+    "real_secrets_identified": 0,
+    "private_user_PII_identified": 0,
+    "dangerous_python_calls": [],
+    "raw_or_private_binary_candidates": [],
+    "index_not_modified_by_reviewer": true,
+    "review_updates_after_scan_are_unstaged": true
+  },
+  "safety": {
+    "paid_calls": 0,
+    "live_inference_calls": 0,
+    "SDK_imported_or_CLI_started": false,
+    "packages_installed": false,
+    "system_changes": false,
+    "writes_inside_course_root": [
+      "review/workbench-audit.md",
+      "review/workbench-verification.json"
+    ]
+  },
+  "unclaimed": [
+    "managed-policy/account isolation",
+    "OS sandboxing",
+    "hard spend and hidden-context limits",
+    "live SDK/provider/connector compatibility",
+    "full MCP conformance and remote OAuth",
+    "publication or commit approval beyond this assigned offline review"
+  ],
+  "tested_application_and_workbench_sources_unchanged": true,
+  "completion_source_manifest_sha256": {
+    ".github/workflows/ci.yml": "c0e9c75e4eebcc49c5e86a1cbe94ae837498fdfa2a10940dd75dd3d4f778a861",
+    ".github/workflows/pages.yml": "eddedfcf4513848484e4691623e51fc706ba66588c543c315e96c5f354d64180",
+    ".gitignore": "a00945f96dcd4fe17116522138e6f296f66537cd2299c6899fea823757874e58",
+    "CHANGELOG.md": "e3d534cd4509ef603cc4394579903f443102d16d2cff098d39cf260511dbf1ce",
+    "CONTENT-SCHEMA.md": "ba8154f193db6670750cf9e3f2204827ec3dc5c0ac5ed87f1870e3cdfa6827a1",
+    "CONTRIBUTING.md": "9e1d4af1782a08c6da42a441ccdeda596f8f7d211a4127e12a68a5478aabc9bc",
+    "COURSE-CONTRACT.md": "9ce43f91faa23249422801c307a421847720888277ddf39044a7cc4dab037f06",
+    "EXAM-COVERAGE.md": "9cb876d279a5a47440b9880e131cad060f058ae4e04dd7d9f15a206319d0e33f",
+    "LABS.md": "b24e9e1ccafefbcf3c4d3920f1f74717b8d6e3eea5d1b2322a560a31852007ba",
+    "LICENSE": "1c5eddb0975b30037c8154025b396d1d565ea35857924ff109bf7362cb2544ba",
+    "PROVIDERS.md": "b062ee58fd19f19173f106658d77a649a93d867646776c77c8635fcef9550722",
+    "README.md": "0547a2d2b26251ce973265033fd6cc5cdd4abec72a5bd1c400777caa7ce6b64b",
+    "SECURITY.md": "be9e4f825bb717f9d95639e52ac2891106d470c130a2aef8d6f5a359ada420f3",
+    "STUDY-GUIDE.md": "c2ca640d516493abaf63719557bf774879d5b62e28a83772fc12b73278610cea",
+    "data/capabilities.json": "d45f0abcedd9572c90e593c1003177107ef48e9089c45bab89b1e6ba42240bee",
+    "data/evals.json": "2e62fed1c846c24b6282abc84ee96a5ea87782e31b771f1b333a6ce46fa9864e",
+    "data/orders.json": "9f35d2ab4853ca2a25eba46de6acb0f96b3eaa5c25982bfc4bb2b0a5d8d0bd5d",
+    "data/policies.json": "6717cd6ed4448cf5dcbce95d7322024165b283c678c2a510076a6a393b16ae36",
+    "data/tickets.json": "0f31f70294db1791b09ace02efa6eb7b7d142b3111fb727a8168bc102b312b2c",
+    "docs/index.md": "4e14694252ea5c09ca13878d2682774d6b9c8b26cdb703774b7dbcc196e46075",
+    "docs/lessons/01.md": "ed9b1157ad71800380f4e7014ee43dbfe3df48f8221d89b29e19ccbfd9652c9a",
+    "docs/lessons/02.md": "8190572486f93d36e5080ff80a96e47cca20509878a82852199be8b977e3281e",
+    "docs/lessons/03.md": "3d4206d1d76dc057637d96cb951e50cc5e9c35868a4cead706cfe043f9fd6b4b",
+    "docs/lessons/04.md": "14d18c78bdcf0cb9083c1da1665d3b058f3254ca0182fbd5cf17612478fb35cb",
+    "docs/lessons/05.md": "5a8c6394d94efc7bc45a518f9dd5154993c99f19071946e1053d371ead764514",
+    "docs/lessons/06.md": "9e05000b577ebcbc8b171f58961480dd5a4d383e886aaa5a85fd96bfa8b9944e",
+    "docs/lessons/07.md": "af7d01c8f09afe55b0ac32a3aead4d24b8fc264b2bcdae80523ac3fc667e0b07",
+    "docs/lessons/08.md": "a2e76914db76ec147b008c2b3d62e2c6e544b3b9108986e580577dbc12c2eb51",
+    "docs/lessons/09.md": "b90dec98a9fc759f8ff41dac85684f91a6f1a31053214ff6c1fe6f6b9cda1a61",
+    "docs/lessons/10.md": "f72a94f0ab8b089533ab439edbfae3a377549dbc127cab5c650352ed1e861c76",
+    "docs/lessons/11.md": "7c1aabec4aec3986b56e66bc501298a6f99961ef292373a4861f02770f47d784",
+    "docs/lessons/12.md": "a7f3ade65618cc73d5ed5fba249fe40ae38658b61bb052d53e580ed714225895",
+    "docs/lessons/13.md": "ee473bfb4f8c5b585e7b9f66043a51610666a645c6f71ea932a3fae1e68887c3",
+    "docs/lessons/14.md": "39f61fc0ded6834dae8c4ae447405d39183463d97a3e2d4639abc57dfcbdcca6",
+    "docs/lessons/15.md": "b63ea3e23cfd9f19646ce4b646148c8ab2bae5080a36ec4d0367f2533dc7ac34",
+    "docs/lessons/16.md": "8c2523aad69911eac54554fa5bc4ae002b1a2115d7006d7c985231b7e5203f51",
+    "docs/lessons/17.md": "7c36cc6680804097a1d3f1308bf26681768a502c6abc4ba1c64cc28cd8f44a22",
+    "docs/lessons/18.md": "7e42c61189595ceb695e136907e9ce9254f017f0f66acac018cf6c35392f9088",
+    "docs/lessons/19.md": "28c3f7b6c1a0bdf5a30eb76beca2887a6bcd26e77aef7df9312a871305b32035",
+    "docs/lessons/20.md": "5faab6369b852fd81525a855f910c1ece7fbef5718571b74d68ca8ff482250bb",
+    "docs/lessons/21.md": "34c4b2ac57d43c0c150d3e36b0ce985bb827a286551719964ade026d0d0b0e83",
+    "docs/lessons/22.md": "4acc662c10c44351a08b379531316a93dcbb0538f271593561378129b98b984b",
+    "docs/lessons/23.md": "6b5c62b73acf04888beed825e5be161e8c83664e119bb296910920b95c0df39b",
+    "docs/lessons/24.md": "2b1261c2547369720970ae4fc2a7e95760bee139636bf5787cf7e513ca5fd1bc",
+    "docs/lessons/25.md": "e67431ebbfcc689bd467540d6c8e8df7bbadc7d6a312e0f0550d32996d4d867f",
+    "docs/lessons/26.md": "066a5fb6610145018262762ef315cdc2213aef079ae459f24ae96cec27a10d97",
+    "docs/lessons/27.md": "e06f3e1cca74a4e2fc27e005d2101c673e91072be92da8137502240b8bc65323",
+    "examples/__init__.py": "2ebd143bf722f037006d4c510c46de41aabd9ce2d73eae8467b53485f4a263a3",
+    "examples/agent_worker.py": "e5326640010f35bd2690bbf987d86279e5442b895cd501d8618822606d2639d0",
+    "examples/extensions/meridian/.claude-plugin/plugin.json": "bbe8b66015eca2b7516fc737ea82ebfbdf38b6691b32a0c8f11bb16cd7a59231",
+    "examples/extensions/meridian/agents/reviewer.md": "35cfdc2f1198a34dda4cf27b4b9aa9989c681e11bf42caf29a6a724d98d13807",
+    "examples/extensions/meridian/hooks/hooks.json": "e6afdbc3c575e3881c03e4175f03737a2e29817b66a724debc64bd8664089233",
+    "examples/extensions/meridian/rules/support.md": "1b30fefdab4db1c7b91ac85938446cbac35b8699a6ce3942815d7ef5ca8f09a5",
+    "examples/extensions/meridian/skills/triage/SKILL.md": "148fa86110f166b1901167d1e1cb8ef2c9f6331878f995b03e8988e1f31340f3",
+    "examples/extensions/missing-boundary/.claude-plugin/plugin.json": "bbe8b66015eca2b7516fc737ea82ebfbdf38b6691b32a0c8f11bb16cd7a59231",
+    "examples/extensions/missing-boundary/agents/reviewer.md": "35cfdc2f1198a34dda4cf27b4b9aa9989c681e11bf42caf29a6a724d98d13807",
+    "examples/extensions/missing-boundary/hooks/hooks.json": "e6afdbc3c575e3881c03e4175f03737a2e29817b66a724debc64bd8664089233",
+    "examples/extensions/missing-boundary/rules/support.md": "1b30fefdab4db1c7b91ac85938446cbac35b8699a6ce3942815d7ef5ca8f09a5",
+    "examples/extensions/missing-boundary/skills/triage/SKILL.md": "31d0370f547ba5f23f2ee50ed8fdd4aa7f42132b6d62f2eedd4a1a2af5edd135",
+    "examples/native_messages.py": "656f2009642a9e34c44770024696549032606b1502f24938cdf2802151691d5a",
+    "lessons/01/lesson.json": "0d3573632fbb7060dc7df33ea64041228474db987d58676e1719a45f0044107f",
+    "lessons/02/lesson.json": "bd94194e6c7465ed35a88a20abbd02e2934cbaf4cb6ec4f8f9b16fa9b5066599",
+    "lessons/03/lesson.json": "147022cf0d3baddfcbfcf7cb92160c0101a09eea068006750476f99b57c23471",
+    "lessons/04/lesson.json": "d4b3fd315d6dafa19021213a0e9be46a1bbc5e638b904fc0421fb6be3376ab55",
+    "lessons/05/lesson.json": "c996203ca69d3540931c8f0d905e86278f3d2c6e7fa3a1a17d39c4f3ce8c686d",
+    "lessons/06/lesson.json": "317cad0c8982a78ac4abcdbd431f9549ed4c3beaf2d86740635496f5f06a1e08",
+    "lessons/07/lesson.json": "d424cefd704eccc461a9da4e1dde5a7dff388a6da50144bcd64869de379387ef",
+    "lessons/08/lesson.json": "e8c6d214016ed2a266b687ee767e69b0bf60a58c5a60759e84e0e97544dbcf74",
+    "lessons/09/lesson.json": "eb1b9756cd4e6cf07f444f11739b598773ebf154d2ba98bf682e9d86e3c4b289",
+    "lessons/10/lesson.json": "efbc86e19934ff628ffd84a9cdc958a937978b81abf4e5440e47c0ae24e40bba",
+    "lessons/11/lesson.json": "b252b0427968844d6dcf13eef9904dd7601e3af9d35851f2f20779cbc6cded56",
+    "lessons/12/lesson.json": "a95c8a7badc6f43dc40f89818dd0d2396e969d34c10f63c34c311b489bca9270",
+    "lessons/13/lesson.json": "4a443845b50ca205ed7c79b5b8c12f7e339f38272561a1600d00c01275ffe74d",
+    "lessons/14/lesson.json": "6f4819d84287585e35e760da3e780b265fd4680d4073b3ca7738ee33cb2dc622",
+    "lessons/15/lesson.json": "49c252a5e3f5d15a03c1f0d6d3e4fd850eff58e51d905d3c9bc7c527cb48e541",
+    "lessons/16/lesson.json": "b52050d5af81adf8b91c45cd1c0e46fac8670d7a67645712e8ed3be7955cff9c",
+    "lessons/17/lesson.json": "002ecb5c619788263df1a771c76c64b98a663fb7b7cadcb0a2a2fcdc46d9d772",
+    "lessons/18/lesson.json": "75ff14c51db62f5162adaf2ae3ccffd5f9d76cd3d8938969f4233d2476d59a27",
+    "lessons/19/lesson.json": "779fbce8dd1277ad1eb34a67b4573265fa56aa387079ef513a6fa196e47ac852",
+    "lessons/20/lesson.json": "572619997e3c396ee7e75fef42e65598ffabef01c41fbc3bb568018b48acc71b",
+    "lessons/21/lesson.json": "f93cfc657349524f4d22926bb066eae7657b9102e0c80f4b7914edf6faa85666",
+    "lessons/22/lesson.json": "b2aab4d8976678aa839907b37df64b08952f390daa5d84ec6bd16625b85170c0",
+    "lessons/23/lesson.json": "3ba4abfb826b6091e72edc28d3111d7e91ceb6e8071df5ea3c257f06918dbec0",
+    "lessons/24/lesson.json": "b46bfcd8726203ad618d23b2b553851363b65eb296fdf8c2c1f2c0a35a122896",
+    "lessons/25/lesson.json": "c1e5a302d9308d06bc428e086112a33e505ab8912ce121f2fd3b54c7c7e77a90",
+    "lessons/26/lesson.json": "bacbc044f59e6fec7ea8340076d7a91ba43f29a8155c533c364a9d4195ad9774",
+    "lessons/27/lesson.json": "54da2cfc84495d9f21471aca66fbd5e538bdc2f87ba12fe3e22623dc865b8f22",
+    "pyproject.toml": "bdd24d102793092d049e6dddffb7bf7646ef622fe4c04c60a9d9222e6639e9e2",
+    "release/README.md": "07d95bfd94f785d649aebe81be21afafc49e101036ecf3c01458bd02cf2c764b",
+    "release/skill-evidence.json": "6f55c7484bc149bbec742d24d22dbd4767e75c96ad7ac65bf3d62e033acaad72",
+    "requirements-live.txt": "27e66c00b993e67c3429443ba077e42ddbb451e5b3f795815c092dfac7d70f8c",
+    "research/EXAM-RESEARCH.md": "f30db15c5a113c78193d785a19e7a986590d587261632c1915a1b62dd099e3cf",
+    "research/README.md": "355f98944a502af0ef877a0fd905f1cd65cfd2caaa6c331834d43db33220286b",
+    "research/SOURCE-MANIFEST.md": "66d2119438e0b57ad9cb1a5c209792d213eb10cde47f7e8bb503fc97bd445823",
+    "research/blueprint.json": "68985d058ec1a9b199c2553cde3d6a8b00b17261d8676a65145e2978d02e9ffd",
+    "research/evidence/audit-fix-checks.json": "8e3bc1f452b5cbc3e3bfa7fc7c9c3a12376f81651d34d9d00123ffbd3af57e63",
+    "research/evidence/retrievals.json": "e7e8ff7ba57efa397b4e8b20510675dee159d001b5b1f4a6775d80984ba10e18",
+    "research/evidence/snippets.jsonl": "7e3356463e3351cb090513fabb385507a1305bd7cfb2112612fac234f189dbc8",
+    "research/ledger.json": "3fc96048fdec64145112dc9059dbee83d6e7f674c28ed20875e6a49367dd6c11",
+    "research/pedagogy.md": "732351b5a1eca951c3b4d5195f68960d4a7ad3e3e53e8e5daf66a79541796b45",
+    "research/source-manifest.json": "e2592b0d26ae6b404cacaa01784bb8e2356b6383c3c8729aa9d332625acd6da6",
+    "research/test_verify_research.py": "525638f54fc7f187a3876124f5efe1a77808bd4c0d60eeb8b4d35f39e117dcc5",
+    "research/verification.json": "609ab1297a93dd5493cc6b8b38137720b8469ba539af9bc6363ffb10b1dd250f",
+    "research/verify_research.py": "c3c0fa5b4626b5ed22d236f0f63fc03ab331b08f3c9e96964109abc8e34cfbcb",
+    "scripts/browser_course.py": "aba80b81e187f0e093e9cbb75b63fd3653755326ab9397f43cf686c71335c414",
+    "scripts/browser_regressions.py": "b391ff73f4738ac5619d20002a957ddcba2da56acde9c30acba48b3d4bdc58c6",
+    "scripts/browser_smoke.py": "6561a9e8ce18ff9f5d23a909ec6ed61405bff8c391f1c1a4819fde0dc13c2fa8",
+    "scripts/check.py": "fa361243185efe6c215f66d0248e1950a6a9bdba3edc157401ac02871024d7ff",
+    "scripts/export_chapters.py": "cab3bdfe157822843b14a248425f414299346bea4372bf037d5932cfa54c65cd",
+    "scripts/quiz_audit.py": "5a27789f554e5074c6c330cbdd7df1407b49fd89ea268c19d197831fe320144e",
+    "src/course/__init__.py": "84b70be2008519c33a6aa6e7689ad76c6c6d5a8f46d546a554ca46a405da9bcc",
+    "src/course/__main__.py": "8bc89b17b075a78cb30be9f1f2017189d36646b6450264005f8872e322bb1183",
+    "src/course/content.py": "f308dfb529d1895667c5e0342bb5345d5b009a3ca7daa86a68027e2c268b47aa",
+    "src/course/labs.py": "b7a58d44ad8f4ceba38b179d1e01495e6e7a637388948e09226cfaa5c7ce73d7",
+    "src/course/learning.py": "c54f747e94941c9ea0bfda7307b00a4760a5e77f50ec72d14dcd7238723c7a98",
+    "src/course/live.py": "a6b87fd13d7621dea3778a199e841f1e9e8505d86dc451281f059068406812e5",
+    "src/course/reader.py": "ccc3a5e5a0048bdb1bd344f65731037bcea5a15934a7677ee7d0ef78e9b4e989",
+    "src/course/reading.py": "f133fcb86581fff25794a18e42a77e656ac2da8c898ff043ea3537509fcceee7",
+    "tests/markdown.test.js": "f1855ffd989ed42134fe109489b5d3cba0dfd98f84fd42a57ba8f8584cd7c636",
+    "tests/progress.test.js": "58521067408810b986b55e63f7d66ac03307bd696d24b0f8b89409f2a2fb7ba0",
+    "tests/test_checks.py": "c2436b9814d68cb9be6c9005220d20bb4e3f4cef434448baf345900058e5b895",
+    "tests/test_content.py": "db78f2b3af29af7325f3bb550215f977068e62d5efcd3e5ba93c959036469ebc",
+    "tests/test_exports.py": "612999cf301a3cc7d4389be12b3145ee39d960cbfb6c6b0946275b4e8a8759c3",
+    "tests/test_interfaces.py": "82618bb5e3956ac2a8adb1f59723d0709c75317f75089fd02f72e21fb1536f61",
+    "tests/test_labs.py": "3f6cce5add32c0215d3dbf4733592dd4380ef51a093d1124f90b3d765201df86",
+    "tests/test_learning.py": "45ef5dd6316933f706d4b62f7dc67f4a7a05e66a62fb226b93f646df5e930847",
+    "tests/test_live.py": "d6343a394ea941828121ac54040ad2d22d555e721561a8ec8f0cff77bb3cb503",
+    "tests/test_quiz_audit.py": "2482e9010d0e7867813fadeb96afdf309a3c5c1c7a5ddfcfcb91c030f9b286e1",
+    "tests/test_transport.py": "170643031022c639b901b6537098bd30823f725aebd0da36fda1aa1a832b75ba",
+    "uv.lock": "38f075f56f6f5a336ae13c3eab7dce6620748c5320661efcfce87383a2009d3f",
+    "web/app.js": "d79a9f574ca2801c22d81e3a5bfde3b46883ae0760d0e7fe353752a27fd8132a",
+    "web/index.html": "b9a3f1832ce78e9dd2b17611c01288b1877d7248e9c45d6e9b8c3884da0ad357",
+    "web/markdown.js": "adedb7195e8e81665620dad240b518efce65fd813a838b44570b85bdd34f0209",
+    "web/progress.js": "db1efd81f298feddb1b221bcd3a1847c95c6e2487ec7ab064daa980da56d2487",
+    "web/style.css": "cc11961adeeba1b07596fd334acd6ea8b4e0711db83e1fa872519a0b13442104",
+    "workbench/__init__.py": "77462b5b17cfd7cb041e05b55b745b9531cf61fc38238d1b86b059fbb4d45863",
+    "workbench/__main__.py": "2a7ac91dc927904ce14fc89b02e94a374667e9f615c92284f8154da321ce8717",
+    "workbench/core.py": "d44e3c32ff8045f7f40bd585d95252a8d37eacfd82d24340c20cc9ad7a7038d3",
+    "workbench/engineering.py": "1d0440b0dcea26bae7b7e02d567414558a40662452b4d017a56ac7e4c9adc3f0",
+    "workbench/exercise_cases.py": "20f22965fc867acc411630a9a6297e2e62fd73429adff55f0a19c467b5fc3667",
+    "workbench/exercise_runner.py": "027a1fe9d91381c98d1c147a5eba63dbaf5284bd12383e1689b3598c34437eed",
+    "workbench/exercises/__init__.py": "6ff45d47072ee42b884f0a99628bca70a83ba62260e393713623949f94ce0bdd",
+    "workbench/exercises/authorization.py": "a5d8f21b8849a50b51bf52de7d025be8df3288ef6e97c47ba2e0a52c9295cef6",
+    "workbench/exercises/context.py": "da85eae7a7b3981981e4d7fcaf3e62aab38b0d93e29ead45ae232f17ab7f4dae",
+    "workbench/exercises/cost.py": "d60bfbae9c83b4e59e9b7716ce14b311556b48616caad36df60f96bbb6a5ca2b",
+    "workbench/exercises/evals.py": "641f535645bdfe3ebb38a73b55895c5029f418fadd7308587e28a6698fbc3655",
+    "workbench/exercises/loop.py": "931e22ed355b0dac63458fe9aca10cd6e07fa9341f9b2287e4135cbd7ed9dc79",
+    "workbench/exercises/parser.py": "dfc428b2258d05f408ae2ddfb79ef09bdd7564d0e50389966b9fe0310c9f0d9d",
+    "workbench/exercises/retry.py": "954970a8bb06f8f57b5ba8387f42d000e28928c239f3b350b2df344910ee4536",
+    "workbench/exercises/stream.py": "5adcede5d7d9d80b8122bab9e0aea8a3c0a1d146cb48fab19efa4ccf9ccab04c",
+    "workbench/exercises/tools.py": "02a672aed4f865f0dcc6043723db3fa759768f08052c53145eddbb96e5bb328e",
+    "workbench/extension_guard.py": "61e08b94ea20bf3504ee9baaea318bc9b05be4c254758dbe7cfde79936c6d260",
+    "workbench/integration.py": "2362c6540d52025c8a981c1d0757331349f0d998cfa9e585146ac57938a7d8a7",
+    "workbench/labs.py": "64ac7e24c24518c285d63543f113d49f8e7b43d28af3d033cb744d24c591b982",
+    "workbench/mcp_client.py": "5ae3eae8007ea496d943ce554156f682e5890da923962b05dd2d67131e0665ec",
+    "workbench/mcp_common.py": "c54cfbfb435eac1ec72a9348a0e9120fcd7b1d3e44351a7fea4187e84871aa1b",
+    "workbench/mcp_server.py": "e8901b6cdcd5abe5735950a4eb476cfc526ec161958e1cf3b47d04344ac9505f",
+    "workbench/reports/audit-fixes.json": "c59caaf756787761291adc41ee2a06478d1435c38a553d9bc6cc99a312589f5a",
+    "workbench/reports/repair-report.json": "3e0c47d901ecef45976558f6c1f823edda5ee7734c133b7aa0b4cdeee5d8673f",
+    "workbench/reports/summary.json": "b2bce399c4201beefe96ede3b6f8c14e58dabc856054c7ed7f7cafd740d7ed00",
+    "workbench/solutions/__init__.py": "6ff45d47072ee42b884f0a99628bca70a83ba62260e393713623949f94ce0bdd",
+    "workbench/solutions/authorization.py": "736e4d7731dda06a85e70bba5719f0328e2e04d0b339efec53dd19a0ab1233d4",
+    "workbench/solutions/context.py": "747d11beac392bdddbc06560ea0555c589294feee12b02db9c027bd76a2bc33f",
+    "workbench/solutions/cost.py": "e3a2a796fe3699670dc628994df6514ef8e95910dd363b9f0738217bacecfbaf",
+    "workbench/solutions/evals.py": "fc38785d9a2319418ee98265958b9b0e7c28e7b956aa011dc993d90cf21b1bfd",
+    "workbench/solutions/loop.py": "c493c842def0719ccb2ebe76db1d9b47a83705dddd13fb7766ff9ba97462174e",
+    "workbench/solutions/parser.py": "2559451d3c4c54b208854850292ccb7c468620db49140ef54fbaf2566c6907d2",
+    "workbench/solutions/retry.py": "09276184140c1120d2f7441370e19255d043faf9623fe2d5b8ffa796b75c6a6b",
+    "workbench/solutions/stream.py": "a985c30e5c31c27b7557667150b33f61afc859ca4b5970b625b7210cb99b7b5f",
+    "workbench/solutions/tools.py": "03c206476ec5017f3a01e80b4318761048ff24570956343e2593719790c1ddfe",
+    "workbench/stream_fixture.py": "62a18702732e79a0cf578d944bf76d14badc04dd0704edbe323a0b756a52538c",
+    "workbench/tests/test_audit_agent_isolation.py": "b1bf84635b9e75624228d99f5dc2b32d77a029f9e162fcc7bc8f1b5d0229c2a8",
+    "workbench/tests/test_audit_rpc.py": "d4f7a6daea8a807e57e7cb792687ad8118f5285e35983228b9b1d2e8f9de4bf5",
+    "workbench/tests/test_audit_stream.py": "176fc73e297b0a2239a1748ee7f5a654dae2b0bdd85433858140bf180102fa90",
+    "workbench/tests/test_audit_tool_containers.py": "906d654b1e8bcd7d5a2bdc0e4425c04fa6e92a327779984a47159c9518dd24cc",
+    "workbench/tests/test_commands.py": "6333f52d25a2168ed9f6f7ed94d1edcaaeb1759af6fb406b5f6bb73c718b90cc",
+    "workbench/tests/test_engineering.py": "620571c39df7bcaa847ae1642f407524523f869ceb55000bbd464f32b80745f3",
+    "workbench/tests/test_examples.py": "d325c97aaa4354fa405fed3df73f4a56215e46fee0276bb76f8e6649c0c0bf56",
+    "workbench/tests/test_exercises.py": "217032cb4c5954ffc5460332c7103a524da8cc425b1ef70f661db004361e4559",
+    "workbench/tests/test_heldout.py": "fb30ec8df94ab87377772e5edcbe5c9193e0f019dffff795f01e166788877c1d",
+    "workbench/tests/test_integration.py": "50d6d7c92a48beda1204791c6da5f978c7f2ea650efedbba4e5472b69f810462",
+    "workbench/tests/test_mcp.py": "31b0fd401d52583906d8aac72dd6628ae21fabbe5fa542616f2f180f6c0a9c7f",
+    "workbench/tests/test_pipeline.py": "31546fc48ce8e3830d84b9bdbf3e9798b7189f09419573f3569b2f8f50e4816e"
+  },
+  "concurrent_non_application_refreshes": {
+    ".github/workflows/ci.yml": {
+      "tested": "3dea5a108a66baa3f859dc501de52c52187c9abc3248573fc54f2b38a6afa8e3",
+      "final_current": "c0e9c75e4eebcc49c5e86a1cbe94ae837498fdfa2a10940dd75dd3d4f778a861"
+    },
+    "release/skill-evidence.json": {
+      "tested": "4223e7953c0d6ef8d9f5901fe2fdf7209ef0ca52e0a2b88cf3c9489849d98bf6",
+      "final_current": "6f55c7484bc149bbec742d24d22dbd4767e75c96ad7ac65bf3d62e033acaad72"
+    },
+    "research/evidence/audit-fix-checks.json": {
+      "tested": "f9c6630bb511d411d8d426a5925782f10522dcd7045414eb399f21d942cbdd12",
+      "final_current": "8e3bc1f452b5cbc3e3bfa7fc7c9c3a12376f81651d34d9d00123ffbd3af57e63"
+    },
+    "research/verification.json": {
+      "tested": "75249347584a202d4866eb7e88b8bae45b4082e8ea1a226cf5970b1fc3878bf1",
+      "final_current": "609ab1297a93dd5493cc6b8b38137720b8469ba539af9bc6363ffb10b1dd250f"
+    }
+  },
+  "concurrent_refresh_interpretation": "Four CI/evidence artifacts changed under other owners; tested application/workbench source remained unchanged. This is not a reopened workbench finding."
+}
