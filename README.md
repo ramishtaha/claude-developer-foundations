@@ -4,9 +4,11 @@ An independent, original, text-first course for learning to build bounded, testa
 
 **START HERE:** get one useful result without a key. Run the first offline workbench case, inspect what changed, then open the local reader. There are no required videos, paid assets, cloud deployments, streaks or fixed study calendar.
 
-**Read immediately on GitHub:** [course contents and all 27 generated chapters](docs/index.md). The Markdown chapters are generated read-only exports of lesson JSON, with hints/answers in GitHub disclosures; no local server is needed just to read. **Browser reader:** the manual GitHub Pages workflow is ready, but publication/setup is not yet verified. After the maintainer enables Pages and explicitly runs it, the intended URL is `https://ramishtaha.github.io/claude-developer-foundations/`—not a claim that this site is live now.
+**[Open the interactive course — no installation required](https://ramishtaha.github.io/claude-developer-foundations/)**. The hosted reader is published and verified, including mobile layout, hidden hints, wrong-answer feedback and retry. Progress stays in your browser; Python labs still require the local setup below.
 
-The curriculum contains **27 authored lessons in 9 modules**, mapped by design to the **24 named skills** in the Claude Certified Developer – Foundations guide effective **December 7, 2026**. That is a scope target, not a claim that every authored lesson or skill has passed acceptance. See [coverage and verification status](EXAM-COVERAGE.md). The course is being assembled; strict validation intentionally fails on absent or incomplete lesson references rather than inserting placeholder lessons.
+**Prefer GitHub?** Read the [course contents and all 27 generated chapters](docs/index.md). These read-only exports of lesson JSON hide hints/answers in disclosures; no local server is needed just to read.
+
+The curriculum contains **27 authored lessons in 9 modules**, covering the **24 named skills** in the Claude Certified Developer – Foundations guide effective **December 7, 2026**. Independent content, platform and offline-code reviews passed. That verifies authored scope and bounded local practice—not live Claude proficiency or an exam outcome. See [coverage and verification status](EXAM-COVERAGE.md), the [review reports](review/) and [reproducible evidence](release/).
 
 ## Start here: seven commands
 
